@@ -1,0 +1,1 @@
+An attempt at a conceptual scheme for encoding the structure of activity propagation in networks into cellular complexes and maps between them, with the intention of applying TDA/FCA. PDF in the latex directory.

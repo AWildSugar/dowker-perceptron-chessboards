@@ -1,0 +1,2249 @@
+\documentclass[10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathrsfs}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\graphicspath{{figs/}{../../1_plain_filts/filtrations/figs/}}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[margin=1in]{geometry}
+\usepackage{fancyhdr}
+\usepackage{cmll}
+\usepackage{dsfont}
+\usepackage{enumitem}
+\usepackage{authblk}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage{lipsum}
+\usepackage{hyperref}
+\usepackage{biblatex}
+\addbibresource{references.bib}
+\addbibresource{filtrations_refs.bib}
+\addbibresource{scales_refs.bib}
+\addbibresource{config_refs.bib}
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburllcpenalty}{9000}
+\setcounter{biburlucpenalty}{9000}
+\usepackage{aliascnt}
+\usepackage[capitalise]{cleveref}
+\usepackage{mathabx}
+\usepackage{epigraph}
+\usepackage{stmaryrd}
+\setlength{\epigraphwidth}{0.7\textwidth}
+\renewcommand{\epigraphrule}{0.4pt}
+
+\usetikzlibrary{shapes, positioning, fit, backgrounds, arrows.meta}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Relations of Rectified Networks},
+    pdfauthor={Alexander Endre Sugar Fleischmann},
+}
+\setlength{\parindent}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{observation}{Observation}[section]
+
+\newaliascnt{definition}{theorem}
+\newaliascnt{corollary}{theorem}
+\newaliascnt{lemma}{theorem}
+
+
+\newtheorem{definition}[definition]{Definition}
+\newtheorem{corollary}[corollary]{Corollary}
+\newtheorem{lemma}[lemma]{Lemma}
+
+\aliascntresetthe{lemma}
+\aliascntresetthe{corollary}
+\aliascntresetthe{definition}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{assumption}{theorem}
+\newtheorem{assumption}[assumption]{Assumption}
+\aliascntresetthe{assumption}
+\crefname{assumption}{Assumption}{Assumptions}
+\newtheorem*{remark}{Remark}
+\newtheorem*{conjecture}{Conjecture}
+
+\definecolor{cNeg}{RGB}{220, 50, 50}  % Red for Negative
+\definecolor{cPos}{RGB}{50, 50, 220}  % Blue for Positive
+\definecolor{cStd}{RGB}{100, 100, 100} % Gray for Standard
+% Tube between two round sets, used in the polar figures.
+% #1 colour; (#2,#3) centre and #4 radius of one end; (#5,#6), #7 of the other.
+% Draws the two outer common tangents and shades the band between them.
+\newcommand{\polartube}[7]{%
+    \pgfmathsetmacro{\tubeDir}{atan2(#6-(#3),#5-(#2))}%
+    \pgfmathsetmacro{\tubeOff}{acos((#4-(#7))/veclen(#5-(#2),#6-(#3)))}%
+    \fill[#1, fill opacity=0.10]
+        ({#2+#4*cos(\tubeDir+\tubeOff)},{#3+#4*sin(\tubeDir+\tubeOff)}) --
+        ({#5+#7*cos(\tubeDir+\tubeOff)},{#6+#7*sin(\tubeDir+\tubeOff)}) --
+        ({#5+#7*cos(\tubeDir-\tubeOff)},{#6+#7*sin(\tubeDir-\tubeOff)}) --
+        ({#2+#4*cos(\tubeDir-\tubeOff)},{#3+#4*sin(\tubeDir-\tubeOff)}) -- cycle;
+    \draw[#1, line width=0.5pt]
+        ({#2+#4*cos(\tubeDir+\tubeOff)},{#3+#4*sin(\tubeDir+\tubeOff)}) --
+        ({#5+#7*cos(\tubeDir+\tubeOff)},{#6+#7*sin(\tubeDir+\tubeOff)})
+        ({#2+#4*cos(\tubeDir-\tubeOff)},{#3+#4*sin(\tubeDir-\tubeOff)}) --
+        ({#5+#7*cos(\tubeDir-\tubeOff)},{#6+#7*sin(\tubeDir-\tubeOff)});
+}
+
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\providecommand{\fcotimes}{\otimes}
+\providecommand{\fco}{\fcotimes}
+\providecommand{\Ictx}{\mathbb{I}}
+\newcommand{\bwd}[1]{{}^{\leftarrow}\!#1}
+\newcommand{\fwd}[1]{{}^{\rightarrow}\!#1}
+\newcommand{\bidir}[1]{{}^{\leftrightarrow}\!#1}
+
+
+\DeclareMathOperator{\op}{\mathrm{op}}
+\DeclareMathOperator{\vertop}{\mathrm{vert}}
+\DeclareMathOperator{\supp}{\mathrm{supp}}
+\DeclareMathOperator*{\hocolim}{hocolim}
+\DeclareMathOperator{\partop}{\mathrm{part}}
+\DeclareMathOperator{\AffComp}{\mathbf{App}}
+\DeclareMathOperator{\EffComp}{\mathbf{Sub}}
+\DeclareMathOperator{\LinRel}{\mathbf{LinRel}}
+
+\DeclareMathOperator{\Aff}{\mathrm{App}}
+\DeclareMathOperator{\Eff}{\mathrm{Sub}}
+\DeclareMathOperator{\ReLU}{\mathbf{ReLU}}
+\DeclareMathOperator{\act}{\mathbf{act}}
+\DeclareMathOperator{\sgn}{\mathrm{sgn}}
+
+% =================================================================
+% HEADER AND FOOTER
+% =================================================================
+\pagestyle{fancy}
+\fancyhf{} % Clear all header and footer fields
+\fancyhead[L]{\nouppercase{\leftmark}} % Section title on the left
+\fancyhead[R]{\nouppercase{\rightmark}} % Subsection title on the right
+\fancyfoot[C]{\thepage} % Page number in the center footer
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{15pt}
+% =================================================================
+% DOCUMENT METADATA
+% =================================================================
+\title{Formal Topological Constructions on Perceptrons}
+\author{Alexander E. Sugar}
+\date{\today}
+
+% =================================================================
+% BEGIN DOCUMENT
+% =================================================================
+\begin{document}
+
+\maketitle
+\begin{abstract}
+We consider notation for a set of concepts centered around Dowker duality, formal concept analysis, oriented matroids, applied category theory, etc, and use it to interpret recent results on ReLU neural networks that learn group composition. The main motivation was to find a cellular complex construction on a linear layer that when equipped with a (family of) filtration(s) would be interesting or interpretable with tools from topological data analysis (TDA). The result is suited to a combinatorial topological reading of the learned group composition network circuitry on symmetric groups as parts of chessboard complexes/coset nerves. We share with the hope others might find it interesting and extend the results with more sophisticated analysis.
+\end{abstract}
+\tableofcontents
+
+\section{Cell Complexes from Relations}
+\label{chap:relations}
+We assume significant knowledge of category theory, order theory, and algebraic topology. Everything under discussion is limited to the finite. The symbol $\pm$ will always be used to mean a pair of statements: one for the positive case and one for the negative. We use $\sqcup$ to denote tagged/formal disjoint union of sets and $\dot{\cup}$ to denote a union that is also disjoint.
+\subsection{Formal Concept Analysis}
+First recall that a \textbf{closure operator} on a set $G$ is a map $\varphi:\mathcal{P}(G)\to\mathcal{P}(G)$ that is monotone, extensive ($X \subseteq \varphi X$) and idempotent, and that \textbf{Galois connections} come in two flavors: covariant and contravariant~\cite{GALOIS_PRIMER}.
+\begin{definition}[Polarity or Derivation]
+    Given a relation $R \subseteq X \times Y$ define two monotone maps: the \textbf{lower polar} $L_{R}: (\mathcal{P}(X), \subseteq) \to (\mathcal{P}(Y), \supseteq)$ and the \textbf{upper polar} $U_{R}: (\mathcal{P}(Y), \supseteq) \to (\mathcal{P}(X), \subseteq)$:
+    \begin{align*}
+        L_{R}(A) &= \{y \in Y \mid \forall x \in A, (x, y) \in R\}, \\
+        U_{R}(B) &= \{x \in X \mid \forall y \in B, (x, y) \in R\} 
+    \end{align*}
+    These maps form an antitone Galois connection, so that for all $A \subseteq X$ and $B \subseteq Y$ 
+    \[
+        A\subseteq U_{R}(B) \Longleftrightarrow B\subseteq L_{R}(A) \text{ and } A \subseteq U_{R}(L_{R}(A)) \text{ and } B \subseteq L_{R}(U_{R}(B)).
+    \]
+\end{definition}
+These are referred to as a polarity in~\cite{GALOIS_PRIMER,MORI_CHU} and as derivation operators in FCA~\cite{WILLE}. In the FCA terminology elements of the `domain' $X$ are called objects and those of $Y$ attributes. Common alternative notation for the lower polar of $A \subseteq X$ is: $A'$, $A^R$, and $A^\uparrow$ corresponding to $B'$, $B^R$, and $B^\downarrow$ for $B \subseteq Y$. As a polarity the relation packages two closure operators:
+\[
+    A \longmapsto \overline{A}:=U_{R}L_{R}(A)\subseteq X,
+    \qquad
+    B \longmapsto \overline{B}:=L_{R}U_{R}(B)\subseteq Y.
+\]
+In Mori~\cite{MORI_CHU} this is defined for correspondences by extending $R: X \rightarrow \mathcal{P}(Y)$ with $(K \subseteq X) \mapsto \bigcap_{k \in K}R(k)$ and notated by $R^\circ$ instead of our $L_{R}$.  A subset of either set involved in the relation is called \textbf{closed} if it is a fixed point of the closure operator and a pair of closed subsets that map to each other define a \textbf{formal concept}.
+\begin{definition}[Formal Context]
+	Let $V$ be a set of values. A \textbf{$V$-formal context} is a triple $(X, Y, R)$ where $X$ is a set of objects, $Y$ is a set of attributes or states, and
+    \[
+        R:X\times Y\to V
+    \]
+    is an evaluation map. It is \textbf{binary} when $V=\mathbf{2}=\{0,1\}$ whence $R$ can be identified with the binary relation it is the characteristic function for.
+\end{definition}
+In the binary case the formal concept lattice about to be defined can be formed without any further structure.
+\begin{definition}[Formal Concept and Concept Lattice]
+    Let $\mathbb{K} = (X, Y, R)$ be a binary formal context. A \textbf{formal concept} of $\mathbb{K}$ is a pair $(A, B)$ with $A \subseteq X$ and $B \subseteq Y$ such that $L_{R}(A) = B$ and $U_{R}(B) = A$. $A$ is called the \textbf{extent} and $B$ is called the \textbf{intent} of $(A, B)$.
+    
+    The set of all concepts of a formal context $\mathbb{K}$ is denoted by $\mathfrak{B}(\mathbb{K})$. This set is ordered by the binary relation $\leq$ defined by:
+    \[
+    (A_1, B_1) \leq (A_2, B_2) \iff A_1 \subseteq A_2 \iff B_2 \subseteq B_1
+    \]
+    $(\mathfrak{B}(\mathbb{K}), \leq)$ is a complete lattice, called the \textbf{concept lattice} of $\mathbb{K}$.
+\end{definition}
+\begin{theorem}[Main theorem of concept lattices]
+\noindent\begin{enumerate}
+    \item $\mathfrak{B}(X, Y, R)$ is a complete lattice with infima and suprema given by:
+    \[
+    \bigwedge_{j \in J} \langle A_j, B_j \rangle = \left\langle \bigcap_{j \in J} A_j, \overline{\bigcup_{j \in J} B_j}\right\rangle,
+    \]
+    \[
+    \bigvee_{j \in J} \langle A_j, B_j \rangle = \left\langle \overline{\bigcup_{j \in J} A_j}, \bigcap_{j \in J} B_j \right\rangle.
+    \]
+    \item Moreover, an arbitrary complete lattice $\mathbf{L} = (\mathbf{L}, \leq)$ is isomorphic to $\mathfrak{B}(X, Y, R)$ iff there are mappings $\gamma : X \to \mathbf{L}$ and $\mu : Y \to \mathbf{L}$ such that:
+    \begin{enumerate}
+        \item[(i)] $\gamma(X)$ is $\bigvee$-dense in $\mathbf{L}$, and $\mu(Y)$ is $\bigwedge$-dense in $\mathbf{L}$;
+        \item[(ii)] $\gamma(x) \leq \mu(y)$ iff $\langle x, y \rangle \in R$.
+    \end{enumerate}
+	    \end{enumerate}
+\end{theorem}
+We will also need a weaker notion.
+\begin{definition}[Semiconcept]
+    Let $\mathbb{K} = (X, Y, R)$ be a formal context. A \textbf{semiconcept} of $\mathbb{K}$ is a pair $(A, B) \in \mathcal{P}(X) \times \mathcal{P}(Y)$ such that $A = U_{R}(B)$ or $B = L_{R}(A)$.
+\end{definition}
+
+\subsubsection{Operations on Contexts}
+We need two operations on contexts from \cite{WILLE} here; apposition and subposition are defined for families in \cref{def:apposed_subposed}. The \textbf{dual context} of $\mathbb{K} = (X, Y, R)$ is $\mathbb{K}^\dagger := (Y, X, R^\dagger)$, with $R^\dagger$ the converse relation.
+\begin{definition}[Semiproduct of Contexts]
+The \textbf{semiproduct} of $\mathbb{K}_1 = (X_1, Y_1, R_1)$ and $\mathbb{K}_2 = (X_2, Y_2, R_2)$ is
+\[
+\mathbb{K}_1 \boxtimes \mathbb{K}_2 := (X_1 \times X_2, Y_1 \sqcup Y_2, \nabla)
+\]
+with tagged attributes and incidence
+\[
+    (x_1, x_2) \nabla (i, y) :\iff x_i R_i y \qquad \text{for } (i,y) \in (\{1\}\times Y_1)\sqcup(\{2\}\times Y_2).
+\]
+\end{definition}
+Mori proves this is the product in his category of Chu correspondences~\cite{MORI_CHU}.
+\subsection{Finite Topology and Dowker Duality}
+We use abstract simplicial complexes, simplicial maps and regular CW complexes as in \cite{KOZLOV}, and fix only notation here. For a set $I$ write $\Delta I = \{\sigma\subseteq I \,\mid\,\sigma \text{ is non-empty and finite}\}$. A complex $K$ has vertex set $V(K)$, and $\mathbf{Face}(K)$ is the poset of its nonempty simplices, or cells, ordered by inclusion; $\mathbf{Face}_+(K):=\mathbf{Face}(K)\sqcup\{\emptyset\}$ adjoins the empty cell as a least element, also written $\hat{0}$. We write $K\cong K'$ for an isomorphism of simplicial complexes, a bijection of vertices that is simplicial in both directions. A \textbf{cellular map} is a monotone map $F: \mathbf{Face}(X) \to \mathbf{Face}(Y)$ that does not raise dimension, $\dim(F(\sigma)) \le \dim(\sigma)$ for every cell $\sigma$. A poset $P$ with a least element $\hat{0}$ and at least one other element is a \textbf{CW poset} if for every $x\neq\hat{0}$ the open interval $(\hat{0}, x)$ has order complex homeomorphic to a sphere, and the CW posets are exactly the posets $\mathbf{Face}_+(X)$ of regular CW complexes $X$ \cite{BJORNER_CW_POSETS}.
+\subsubsection{Dowker Duality}
+\begin{definition}[Dowker Complexes]
+If $X$ and $Y$ are sets and $R \subseteq X \times Y$ is a binary relation, the \textbf{Dowker complex with base X}, denoted $\mathcal{D}_R(X)$, is the abstract simplicial complex whose simplices are finite subsets of $X$ that are related to a common element in $Y$.
+\[
+\mathcal{D}_R(X) = \{ \sigma_X \subseteq X \mid \exists y \in Y \text{ such that } \sigma_X \times \{y\} \subseteq R \}.
+\]
+The \textbf{Dowker complex with base Y} is exactly dual:
+\[
+\mathcal{D}_R(Y) = \{ \sigma_Y \subseteq Y \mid \exists x \in X \text{ such that } \{x\} \times \sigma_Y \subseteq R \}.
+\] 
+\end{definition}
+Note that an element which is not related to anything does not become a vertex in the complex - the two sets of vertices are $X_R \subseteq X$ and $Y_R \subseteq Y$, with equality when $R$ is left-total and right-total, respectively. Dowker proved that the two complexes have isomorphic homology groups~\cite{DOWKER_1952}; they are in fact homotopy equivalent, naturally in the relation. 
+
+\begin{theorem}[Functorial Dowker Duality~\cite{YOON}]
+\label{thm:functorial_dowker}
+Let $A, A', X, X'$ be sets with maps $f_A: A \to A'$ and $f_X: X \to X'$. Let $R \subseteq A \times X$ and $R' \subseteq A' \times X'$ be relations such that $(a, x) \in R$ implies $(f_A(a), f_X(x)) \in R'$. Let $|f_A|: \mathcal{D}_R(A) \to \mathcal{D}_{R'}(A')$ and $|f_X|: \mathcal{D}_R(X) \to \mathcal{D}_{R'}(X')$ be the simplicial maps induced by the maps $f_A$ and $f_X$ on the vertex sets. There exist homotopy equivalences $\Gamma: \mathcal{D}_R(A) \to \mathcal{D}_R(X)$ and $\Gamma': \mathcal{D}_{R'}(A') \to \mathcal{D}_{R'}(X')$ such that the following diagram commutes up to homotopy:
+\[
+\begin{tikzcd}
+\mathcal{D}_R(A) \arrow[r, "\Gamma"] \arrow[d, "{|f_A|}"'] & \mathcal{D}_R(X) \arrow[d, "{|f_X|}"] \\
+\mathcal{D}_{R'}(A') \arrow[r, "\Gamma'"] & \mathcal{D}_{R'}(X')
+\end{tikzcd}
+\]
+\end{theorem}
+Downward-closed relations between face posets define relations between complexes:
+\begin{definition}[Simplicial Relation]
+A relation between simplicial complexes $K$ and $M$ is $R \subseteq \mathbf{Face}(K) \times \mathbf{Face}(M)$ such that if $\sigma R \tau$, $\sigma' \subseteq \sigma$, and $\tau' \subseteq \tau$, then $\sigma' R \tau'$ as well.
+\end{definition}
+Given a simplicial relation between complexes, we can construct two new complexes:
+\begin{definition}[Relational Complexes~\cite{YOON}]
+Let $K, M$ be simplicial complexes with disjoint vertex sets, and let $R$ be a simplicial relation between them.
+\begin{enumerate}
+    \item The \textbf{relational join complex} is the abstract simplicial complex:
+    \[
+    K \star_{R} M = K \cup M \cup \{ \sigma_K \cup \sigma_M \mid (\sigma_K, \sigma_M) \in R \}.
+    \]
+    Join simplices have dimension $\dim(\sigma \star \tau) = \dim(\sigma) + \dim(\tau) + 1$.
+
+    \item The \textbf{relational product complex} is the CW-complex:
+    \[
+    K \times_{R} M = \bigcup_{(\sigma, \tau) \in R} \sigma \times \tau.
+    \]
+    Product simplices have dimension $\dim(\sigma \times \tau) = \dim(\sigma) + \dim(\tau)$.
+\end{enumerate}
+\end{definition}
+We emphasize that relational products are in general not simplicial. For the relational product complex  $K \times_{R} M$ the boundary operator $\partial$ acting on a cell $\sigma \times \tau$ results in
+\[
+\partial(\sigma \times \tau) = (\partial_K \sigma \times \tau) + (-1)^{\dim \sigma} (\sigma \times \partial_M \tau)
+\]
+The content of Dowker duality can be stated as: when $K = \mathcal{D}_R(A)$ and $M = \mathcal{D}_R(X)$ for a set-relation $R \subseteq A \times X$, the induced simplicial relation $R$ (where $\sigma_A R \sigma_X$ iff $aRx$ for all $a \in \sigma_A, x \in \sigma_X$) is such that both relational constructions just defined are also homotopy equivalent to the original Dowker complexes~\cite{YOON}. For a general simplicial relation, the relationship is expressed by a double mapping cylinder over the product complex.
+\begin{theorem}[Relational Long Exact Sequence~\cite{YOON}]
+\label{thm:relational_les}
+Let $R \subseteq K \times M$ be a simplicial relation between simplicial complexes with disjoint vertex sets. The coordinate projections on product cells define cellular maps
+\[
+p_K:K\times_R M\to K,
+\qquad
+p_M:K\times_R M\to M.
+\]
+The realization $\|K\star_R M\|$ is homeomorphic to the double mapping cylinder
+\[
+\operatorname{DblCyl}(p_K,p_M)
+:=
+\|K\|\cup_{p_K}\bigl(\|K\times_R M\|\times[0,1]\bigr)\cup_{p_M}\|M\|,
+\]
+where $\|K\times_R M\|\times\{0\}$ is glued to $\|K\|$ by $p_K$ and $\|K\times_R M\|\times\{1\}$ is glued to $\|M\|$ by $p_M$. Consequently there is a natural long exact sequence
+\[
+\cdots \to H_{n}(K\times_R M)
+\xrightarrow{(p_{K*},-p_{M*})}
+H_{n}(K) \oplus H_{n}(M)
+\to H_{n}(K \star_{R} M)
+\to H_{n-1}(K\times_R M) \to \cdots .
+\]
+\end{theorem}
+For finite families we use the following direct generalization of the join construction.
+\begin{definition}[$I$-ary Relational Join]
+Let $I$ be finite, let $\{K_i\}_{i\in I}$ be abstract simplicial complexes with pairwise disjoint vertex sets, and let $S$ be an \textbf{$I$-ary simplicial relation}, i.e.\ a down-set $S\subseteq\prod_{i\in I}\mathbf{Face}_+(K_i)$: whenever $(\sigma_i)_{i\in I}\in S$ and $\tau_i\subseteq\sigma_i$ for every $i$ (allowing $\tau_i=\emptyset$), one has $(\tau_i)_{i\in I}\in S$. Write $\operatorname{supp}(\sigma_\bullet):=\{i\in I\mid\sigma_i\neq\emptyset\}$. The \textbf{$I$-ary relational join} over $S$ is the abstract simplicial complex
+\[
+\bigstar_{i\in I}^{S}K_i
+:=
+\left(\bigcup_i K_i\right)\cup
+\left\{\bigsqcup_{i\in\operatorname{supp}(\sigma_\bullet)}\sigma_i
+\;\middle|\;
+\sigma_\bullet\in S,\;|\operatorname{supp}(\sigma_\bullet)|\geq2\right\}.
+\]
+For a nonempty simplex $\sigma$, put $\sigma_i=\sigma\cap V(K_i)$. With $\dim\emptyset=-1$,
+\[
+\dim\sigma=\sum_{i\in I}\bigl(\dim\sigma_i+1\bigr)-1.
+\]
+Tuples with $|\operatorname{supp}(\sigma_\bullet)|\leq1$ contribute nothing beyond $\bigcup_i K_i$, and a relation specified only on full-support tuples (every coordinate nonempty) is understood via its down-closure in $\prod_i\mathbf{Face}_+(K_i)$, which adds no simplices not already present as faces. At $|I|=2$ this recovers the binary relational join.
+\end{definition}
+
+The same construction applies to regular cell complexes once related simplices are replaced by related cells.
+\begin{definition}[Cellular Relation and Relational Constructions]
+\label{def:cellular_relation}
+Let $K$ and $M$ be finite regular cell complexes. A \textbf{cellular relation} is a down-set
+\[
+S\subseteq \mathbf{Face}(K)\times\mathbf{Face}(M),
+\]
+so that $(\sigma,\tau)\in S$, $\sigma'\leq\sigma$, and $\tau'\leq\tau$ imply $(\sigma',\tau')\in S$. Its \textbf{cellular relational product} is the subcomplex
+\[
+K\times_S M
+=
+\bigcup_{(\sigma,\tau)\in S}\overline{\sigma}\times\overline{\tau}.
+\]
+The coordinate projections give cellular maps $p_K:K\times_S M\to K$ and $p_M:K\times_S M\to M$. The \textbf{cellular relational join} $K\star_S M$ is the double mapping cylinder of these projections. Equivalently, it is obtained by adjoining the join cell $\overline{\sigma}\star\overline{\tau}$ for every $(\sigma,\tau)\in S$; downward closure ensures that all of its boundary cells are present.
+\end{definition}
+\subsubsection{Prodsimplicial Dowker Duality}
+\label{subsec:prodsimplicial}
+Binary Dowker duality has a generalization to higher-order relations at the level of prod-complexes~\cite{HIGHER_DOWKER}. A \textbf{prod-complex} of \textbf{order $m$} on a list of finite sets $I_1,\dots,I_m$ is a downward-closed subset $P$ of the product poset $\Delta I_1\times\cdots\times\Delta I_m$, where $\Delta I_k$ is the complete simplex on $I_k$. An element $\sigma=(\sigma_1,\dots,\sigma_m)\in P$ is a \textbf{prod-simplex} of dimension $\dim(\sigma)=\sum_k\dim(\sigma_k)$, with vertex set $\sigma_1\times\cdots\times\sigma_m\subseteq I_1\times\cdots\times I_m$. In particular, a simplicial relation is a prod-complex, and the following generalizes the relational product complex just defined:
+\begin{definition}[Dowker relational product]
+Let $R \subseteq I_1 \times \dots \times I_m$ be an $m$-ary relation. The multiway Dowker relational product of $R$ is the prod-complex on $I_1,\dots,I_m$ defined:
+\[
+\mathcal{D}(R) = \{(\sigma_1, \dots, \sigma_m) \mid \sigma_1 \times \dots \times \sigma_m \subseteq R\} \subseteq \Delta I_1 \times \dots \times\Delta I_m.
+\]
+\end{definition}
+Such a complex has an obvious family of quotients and associated projections:
+\begin{definition}[Dowkerian quotient~\cite{HIGHER_DOWKER}]
+    Let $P$ be a prod-complex on $I_1,\dots,I_m$. The \textbf{$k$-th Dowkerian quotient} is the prod-complex of order $m-1$ obtained by deleting the $k$-th factor:
+    \[
+    P/I_k=\{(\sigma_1,\dots,\widehat{\sigma_k},\dots,\sigma_m)\mid(\sigma_1,\dots,\sigma_m)\in P\},
+    \]
+    with the \textbf{Dowkerian quotient map} $\psi_k:P\to P/I_k$ given on realizations by the coordinate projection that eliminates the $k$-th factor.
+\end{definition}
+In this setting there is the following generalization of binary Dowker duality.
+\begin{theorem}[Multiway Dowker Theorem~\cite{HIGHER_DOWKER}]
+\label{thm:multiway_dowker}
+	Let $R \subseteq I_1 \times \dots \times I_m$ be an $m$-ary relation. Then the geometric Dowkerian quotient map $|\psi_k|$ is a homotopy equivalence for all $k$.
+
+	\[
+	\begin{tikzcd}[column sep=large]
+	&& \lvert\mathcal{D}(R)\rvert
+	\arrow[dll, "{\lvert\psi_1\rvert}"', "\simeq"]
+	\arrow[dl, "{\lvert\psi_2\rvert}", "\simeq"']
+	\arrow[dr, "{\lvert\psi_{m-1}\rvert}"', "\simeq"]
+	\arrow[drr, "{\lvert\psi_m\rvert}", "\simeq"']
+	\\
+	\lvert\mathcal{D}(R)/I_1\rvert
+	& \lvert\mathcal{D}(R)/I_2\rvert
+	&& \lvert\mathcal{D}(R)/I_{m-1}\rvert
+	& \lvert\mathcal{D}(R)/I_m\rvert
+	\end{tikzcd}
+	\]
+\end{theorem}
+For a binary relation $R\subseteq X\times Y$, the Dowker relational product specializes to the relational product complex and its two Dowkerian quotients recover the Dowker complexes $\mathcal{D}(R)/Y=\mathcal{D}_R(X)$ and $\mathcal{D}(R)/X=\mathcal{D}_R(Y)$ and their homotopy equivalence (ignoring empty set discrepancies)~\cite{HIGHER_DOWKER,YOON}.
+\paragraph{Ternary Relations and Fibrations.}
+Recall the analysis of the seven homotopy types derived from a ternary relation and the associated homotopy fibers of the maps between them at the end of \cite{HIGHER_DOWKER}. We'll consider a ternary relation $\bar{R} \subseteq X \times Y \times V$ which is functional in $V$ - a multi-valued relation in FCA terms. For such a relation write $R = \{(x, y)\,|\exists v\in V\,(x, y, v) \in \bar{R}\}$, $V_{R} = \{v \in V | R^v \neq \emptyset \}$, and $R^v = \{(x, y) \in X \times Y\,|\,(x, y, v) \in \bar{R}\}$.
+\begin{definition}
+A ternary relation $\bar{R} \subseteq X \times Y \times V$ is functional in $V$ iff it satisfies $R = \dot{\cup}_v R^v$.
+\end{definition}
+Two of the homotopy types specialize: from functionality the Dowker product satisfies
+\[
+\mathcal{D}(\bar{R}) \cong \bigsqcup_{v \in V_R} \mathcal{D}(R^v) \times \{v\} \implies |\mathcal{D}(\bar{R})| \simeq \bigsqcup_{v \in V_R} |\mathcal{D}(R^v)|.
+\]
+And as discrete spaces $|\mathcal{D}(\bar{R})/(X, Y)| \simeq V_R$, writing $P/(I_k,I_l)$ for the quotient of a prod-complex by two of its factors.
+\subsubsection{Grothendieck Constructions and CW Posets}
+\label{subsec:grothendieck_cw_posets}
+\begin{definition}[Discrete Fibration of Posets]
+A monotone map $p:E\to B$ is a \textbf{discrete fibration} if, for every $e\in E$ and $b\leq p(e)$, there is a unique element $\widetilde b\leq e$ such that $p(\widetilde b)=b$.
+\end{definition}
+Equivalently, for every $e\in E$ the restriction
+\[
+p:\mathord\downarrow e\longrightarrow\mathord\downarrow p(e)
+\]
+is an isomorphism of posets. Let $K$ be a finite regular cell complex and $F:\mathbf{Face}(K)^{\op}\longrightarrow\mathbf{Pos}$ be a contravariant diagram such that every $F(\sigma)$ is the unaugmented face poset of a finite regular cell complex, possibly empty.
+\begin{definition}[Grothendieck construction of a poset diagram]
+The \textbf{Grothendieck construction} of $F$ is the poset
+\[
+\int_K F:=\left\{(\sigma,c)\ \middle|\
+\sigma\in\mathbf{Face}(K),\ c\in F(\sigma)\right\},
+\]
+with order relation
+\[
+(\tau,d)\leq(\sigma,c)
+\iff\tau\leq\sigma
+\quad\text{and}\quad
+d\leq F(\tau\leq\sigma)(c).
+\]
+\end{definition}
+The following describes a situation where this results in a cell complex. 
+\begin{proposition}[CW-poset realization]
+\label{prop:grothendieck_cw_realization}
+If every restriction map $F(\tau\leq\sigma)$ is a discrete fibration, then either $\int_KF$ is empty or its augmentation
+\[
+\left(\int_KF\right)_+:=\left(\int_KF\right)\sqcup\{\widehat 0\}
+\]
+is a CW poset. Equivalently, $\int_KF$ is the face poset of a finite regular cell complex. A cell $(\sigma,c)$ has
+\[
+\dim(\sigma,c)=\dim\sigma+\dim c
+\]
+and can be realized with closure $\overline{(\sigma,c)}\cong\overline\sigma\times\overline c$. Under this identification, its face over $\tau\leq\sigma$ and $d\leq F(\tau\leq\sigma)(c)$ is the product of $\overline\tau$ with the unique face of $\overline c$ that lifts $d$.
+\end{proposition}
+\begin{proof}
+The assertion is immediate when $\int_KF$ is empty. Otherwise, fix $(\sigma,c)$. Unique lifting gives an isomorphism
+\[
+\mathord\downarrow c\xrightarrow{\ \cong\ }
+\mathord\downarrow F(\tau\leq\sigma)(c)
+\]
+for every $\tau\leq\sigma$, and functoriality makes these isomorphisms compatible under successive restriction.  It follows that
+\[
+\mathord\downarrow(\sigma,c)
+\cong
+(\mathord\downarrow\sigma)\times(\mathord\downarrow c).
+\]
+The right-hand side is the face poset of $\overline\sigma\times\overline c$.  After adjoining $\widehat 0$, the open interval below $(\sigma,c)$ is therefore the face poset of the boundary of this product cell, whose order complex is a sphere of dimension $\dim\sigma+\dim c-1$.  Thus $\left(\int_KF\right)_+$ is a CW poset.  Björner's characterization of CW posets gives the asserted finite regular CW realization, and the displayed product of lower intervals gives its product grading.
+\end{proof}
+Thomason's homotopy-colimit theorem then gives~\cite{XIMENA_HOCOLIM,THOMASON_HOCOLIM}
+\[
+\left\|\int_KF\right\|\cong
+\left|N\!\left(\mathbf{Face}(\int_KF)\right)\right|
+\simeq
+\hocolim_{\mathbf{Face}(K)^{\op}}
+\left|N\!\left(F(\sigma)^{\op}\right)\right|.
+\]
+Consequently the CW-poset realization above is a regular-cell model for the homotopy colimit of the fiber complexes.
+\subsection{Relational Families}
+We will soon have several contexts, perhaps multi-valued, as well as relations between the contexts in some sense. There are frameworks for analyzing these situations, for example~\cite{RCA}. We use the two ways of combining a family of contexts over a shared set from \cite{WILLE}.
+\begin{definition}[Apposed and Subposed Formal Contexts]
+\label{def:apposed_subposed}
+    Let $I$ be an index set. We consider two dual methods of relational amalgamation:
+    \begin{enumerate}
+        \item Let $P = \{(X_i, Y, R_i)\}_{i \in I}$ be a family of contexts with a shared attribute set $Y$. Write $X_\sqcup := \bigsqcup_{i \in I} X_i$, and define the subposed relation $P_Y := \bigsqcup_{i \in I} R_i \subseteq X_\sqcup \times Y$. The \textbf{subposition} is the formal context $(X_\sqcup, Y, P_Y)$, where:
+        \[
+        (x, i) \, P_Y \, y \iff (x, y) \in R_i.
+        \]
+        \item Let $Q = \{(X, Y_i, R_i)\}_{i \in I}$ be a family of contexts with a shared object set $X$. Write $Y_\sqcup := \bigsqcup_{i \in I} Y_i$, and define the apposed relation $Q_X := \bigsqcup_{i \in I} R_i \subseteq X \times Y_\sqcup$. The \textbf{apposition} is the formal context $(X, Y_\sqcup, Q_X)$, where:
+        \[
+        x \, Q_X \, (y, i) \iff (x, y) \in R_i.
+        \]
+    \end{enumerate}
+\end{definition}
+For two contexts we write the apposition as $\mathbb{K}_1\mid\mathbb{K}_2$ and the subposition as a fraction $\frac{\mathbb{K}_1}{\mathbb{K}_2}$. These constructions take a family of relations and return a single one. We'll refer to these as the \textbf{half-tagged} relations for the family. The point is that the Dowker complexes for these half-tagged relations are simplicially isomorphic to the relational join of the following:
+\begin{definition}[General Polar Intersection Simplicial Relations]
+    Given the respective families, we define the $I$-ary simplicial polar intersection relations:
+    \begin{enumerate}
+        \item For subposed families $P = \{(X_i, Y, R_i)\}_{i \in I}$ the \textbf{subposed polar intersection relation} $P_\bowtie$ is defined on $\{\mathcal{D}_{R_i}(X_i)\}_{i \in I}$ by:
+        \[
+        (\epsilon_i)_{i \in I} \in P_{\bowtie} \iff \exists y \in Y \text{ s.t. } y \in \bigcap_{i \in I} L_{R_i}(\epsilon_i)
+        \]
+        \item For apposed families $Q = \{(X, Y_i, R_i)\}_{i \in I}$ the \textbf{apposed polar intersection relation} $Q_\bowtie$ is defined on $\{\mathcal{D}_{R_i}(Y_i)\}_{i \in I}$ by:
+        \[
+        (\alpha_i)_{i \in I} \in Q_{\bowtie} \iff \exists x \in X \text{ s.t. } x \in \bigcap_{i \in I} U_{R_i}(\alpha_i)
+        \]
+    \end{enumerate}
+\end{definition}
+\begin{proposition}
+    The Dowker complexes of the disjoint spaces for both constructions are simplicially isomorphic to the $I$-ary relational joins of their individual Dowker complexes over their respective polar intersection relations:
+    \[
+    \mathcal{D}_{Q_X}(Y_\sqcup) \cong \bigstar_{i \in I}^{Q_{\bowtie}} \mathcal{D}_{R_i}(Y_i) \quad \text{and} \quad \mathcal{D}_{P_Y}(X_\sqcup) \cong \bigstar_{i \in I}^{P_{\bowtie}} \mathcal{D}_{R_i}(X_i)
+    \]
+\end{proposition}
+On the other end of the Dowker duality is:
+\[
+\mathcal{D}_{Q_X}(X) = \bigcup_{i \in I} \mathcal{D}_{R_i}(X) \quad \text{and} \quad \mathcal{D}_{P_Y}(Y) = \bigcup_{i \in I} \mathcal{D}_{R_i}(Y)
+\]
+We'll use the following notation:
+\[
+\mathbf{App}^{\star}(Q):=\mathcal{D}_{Q_X}(Y_\sqcup)
+\cong \bigstar_{i \in I}^{Q_{\bowtie}} \mathcal{D}_{R_i}(Y_i)
+\quad \text{and} \quad
+\mathbf{Sub}^{\star}(P):=\mathcal{D}_{P_Y}(X_\sqcup)
+\cong \bigstar_{i \in I}^{P_{\bowtie}} \mathcal{D}_{R_i}(X_i),
+\]
+and then for their Dowker-dual complexes:
+\[
+\mathbf{Sub}^{\circ}(Q):=\mathcal{D}_{Q_X}(X)=\bigcup_{i\in I}\mathcal{D}_{R_i}(X)
+\quad \text{and} \quad
+\mathbf{App}^{\circ}(P):=\mathcal{D}_{P_Y}(Y)=\bigcup_{i\in I}\mathcal{D}_{R_i}(Y).
+\]
+\paragraph{Valent Relations.}
+\label{subsec:valent}
+In our case we'll have a family of contexts just like in RCA and they will all be multi-valued with respect to a fixed set $V$ we call a \textbf{valence}. Thus each context is a multi-valued context $(X_i, Y_i, V, R_i)$ which can be equivalently presented as a disjoint union $R_i \cong \sqcup_{v \in V} R_i^v$ or a relation $R_i \subseteq X_i \times Y_i \times V$ functional in $V$. These individual multi-valued relations will be called \textbf{primitive valent relations}. We state this for emphasis: 
+\begin{definition}[Valent Relations]
+    A \textbf{valent relation} from $X$ to $Y$ is a relation $R\subseteq X\times Y$ equipped with a finite pairwise-disjoint decomposition
+    \[
+    R=\dot{\cup}_{v\in V}R^v.
+    \]
+\end{definition}
+Such a relation is symmetrically apposable and subposable. If we treat $R$ as a relational family in $v \in V$ we can extend the notation we just defined:
+\begin{definition}[Notation for Valent Relations]
+    Let $R=\dot{\cup}_{v\in V}R^v\subseteq X\times Y$ be valent. Define
+    \[
+    X_R^\star:=\bigsqcup_{v\in V}X_{R^v},\qquad
+    Y_R^\star:=\bigsqcup_{v\in V}Y_{R^v}.
+    \]
+    Let $\iota_v^X:X_{R^v}\hookrightarrow X_R^\star$ and $\iota_v^Y:Y_{R^v}\hookrightarrow Y_R^\star$ be the coproduct inclusions, and let
+    \[
+    \hat{\pi}_X^R:X_R^\star\to X,
+    \qquad
+    \hat{\pi}_Y^R:Y_R^\star\to Y
+    \]
+    be the untagging projections. Treating $R$ as a family indexed by $V$ write
+    \begin{align*}
+        R_X&:=\{(x,\iota_v^Y(y))\mid (x,y)\in R^v\}\subseteq X\times Y_R^\star,\\
+        R_Y&:=\{(\iota_v^X(x),y)\mid (x,y)\in R^v\}\subseteq X_R^\star\times Y.
+    \end{align*}
+    and associated complexes
+    \begin{align*}
+        \mathbf{App}^\star(R)&:=\mathcal{D}_{R_X}(Y_R^\star),
+        &
+        \mathbf{Sub}^\circ(R)&:=\mathcal{D}_{R_X}(X)=\bigcup_{v \in V}\mathcal{D}_{R^v}(X),\\
+        \mathbf{Sub}^\star(R)&:=\mathcal{D}_{R_Y}(X_R^\star),
+        &
+        \mathbf{App}^\circ(R)&:=\mathcal{D}_{R_Y}(Y)=\bigcup_{v\in V}\mathcal{D}_{R^v}(Y).
+    \end{align*}
+    We also write
+    \[
+    \mathbf{Sub}(R):=\mathcal{D}_R(X),
+    \qquad
+    \mathbf{App}(R):=\mathcal{D}_R(Y).
+    \]
+    The maps $\hat{\pi}_Y^R$ and $\hat{\pi}_X^R$ induce simplicial projections
+    \[
+    \pi_Y^R:\mathbf{App}^\star(R)\to\mathbf{App}(R),
+    \qquad
+    \pi_X^R:\mathbf{Sub}^\star(R)\to\mathbf{Sub}(R).
+    \]
+\end{definition}
+We suppress the $R$ on the projections and the complexes when it is clear which is being used.
+\begin{proposition}
+\label{prop:valent_projection_fibration}
+    If $R=\dot{\cup}_{v\in V}R^v\subseteq X\times Y$ is valent, then the projection maps
+    \[
+    \pi_Y:\mathbf{App}^\star\to\mathbf{App}
+    \quad \text{and} \quad
+    \pi_X:\mathbf{Sub}^\star\to\mathbf{Sub}
+    \]
+    are injective on each simplex. Consequently, the induced maps on face posets are discrete fibrations, and
+    \[
+    \mathbf{App} \cong \mathbf{App}^\star/{\sim_{\pi_Y}}
+    \quad \text{and} \quad
+    \mathbf{Sub} \cong \mathbf{Sub}^\star/{\sim_{\pi_X}}.
+    \]
+\end{proposition}
+\begin{proof}
+    Restatements of pairwise disjointness of the valent decomposition.
+\end{proof}
+There is a diagram of complexes:
+\[
+\begin{tikzcd}[row sep=large, column sep=large]
+\mathbf{App}^\star \arrow[r, "\pi_Y"] \arrow[d, "\simeq"'] & \mathbf{App} \arrow[d, "\simeq"] & \mathbf{App}^\circ \arrow[l, hook', "\iota_Y"'] \\
+\mathbf{Sub}^\circ \arrow[r, hook, "\iota_X"] & \mathbf{Sub} & \mathbf{Sub}^\star\arrow[l, "\pi_X"'] \arrow[u, "\simeq"'] 
+\end{tikzcd}
+\]
+All this notation can instead be interpreted in terms of the ternary Dowker formalism. The diagram of seven homotopy types of \cite[Figure~13]{HIGHER_DOWKER}, for the ternary relation $\bar R$ of a valent $R$ and in our notation, is:
+
+\[
+\begin{tikzcd}[row sep=huge, column sep=huge]
+& \displaystyle\bigsqcup_{v\in V_R}\lvert\mathcal{D}(R^v)\rvert
+    \arrow[dl]
+    \arrow[d]
+    \arrow[dr]
+\\
+\substack{\lvert\mathbf{Sub}^{\circ}\rvert\\ \simeq \lvert\mathbf{App}^{\star}\rvert}
+    \arrow[d]
+    \arrow[dr]
+& \substack{\lvert\mathbf{App}^{\circ}\rvert\\ \simeq \lvert\mathbf{Sub}^{\star}\rvert}
+    \arrow[dl]
+    \arrow[dr]
+& V_R
+    \arrow[d]
+    \arrow[dl]
+\\
+\substack{\lvert\mathbf{Sub}\rvert\\ \simeq \lvert\mathbf{App}\rvert}
+& \lvert\mathcal{D}(R_{XV})\rvert
+& \lvert\mathcal{D}(R_{YV})\rvert
+\end{tikzcd}
+\]
+
+Here $R_{XV}$ and $R_{YV}$ are the projections of $\bar R$ to the two named factors.
+\subsection{Valent Hinges}
+\label{sec:valent_hinges}
+We now consider the main situation where we have a set $Y$ and a pair of families of primitive valent relations with $P$ incoming (mapping into $Y$) and $Q$ outgoing. We'll call this a \textbf{(valent) hinge} and write $\mathscr{H} = \{P, Q\}$ (\cref{fig:valent_hinge}). In the rest of this section we define two constructions on a hinge, the distal and the proximal complexes, which generalize the complexes $\mathbf{Sub}^\star(P)$ and $\mathbf{App}^\star(P)$ of a single valent relation $P$. The two constructions are homotopy equivalent if the valence is trivial ($|V| = 1$).
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+    ambient/.style={draw=cStd, fill=white, line width=0.6pt},
+    pt/.style={circle, fill, inner sep=1.1pt},
+    edge/.style={#1, line width=0.7pt},
+]
+% A hinge with V = {v_1, v_2}. Each relation is drawn as a
+% bipartite graph with edges coloured by valence (red v_1, blue v_2); the edges of
+% one colour are the primitive relation P_i^v, and P_i is the union of the colours.
+% ---------- the sets ----------
+\draw[ambient] (0,1.7) ellipse[x radius=0.5, y radius=0.95];
+\draw[ambient] (0,-1.7) ellipse[x radius=0.5, y radius=0.95];
+\draw[ambient] (5,0) ellipse[x radius=0.6, y radius=2.6];
+\draw[ambient] (10,1.7) ellipse[x radius=0.5, y radius=0.95];
+\draw[ambient] (10,-1.7) ellipse[x radius=0.5, y radius=0.95];
+\foreach \k/\h in {1/0.6, 2/0, 3/-0.6} {
+    \coordinate (a\k) at (0,1.7+\h);
+    \coordinate (b\k) at (0,-1.7+\h);
+    \coordinate (c\k) at (10,1.7+\h);
+    \coordinate (d\k) at (10,-1.7+\h);
+}
+\foreach \k/\h in {1/2.0, 2/1.0, 3/0, 4/-1.0, 5/-2.0}
+    \coordinate (y\k) at (5,\h);
+% ---------- the primitive relations, as edges ----------
+\draw[edge=cPos] (a1) -- (y1) (a1) -- (y2) (a2) -- (y2);              % P_1^{v_1}
+\draw[edge=cNeg] (a2) -- (y3) (a3) -- (y3);                           % P_1^{v_2}
+\draw[edge=cPos] (b1) -- (y3) (b1) -- (y4) (b2) -- (y4);              % P_2^{v_1}
+\draw[edge=cNeg] (b2) -- (y5) (b3) -- (y5);                           % P_2^{v_2}
+\draw[edge=cPos] (y1) -- (c1) (y2) -- (c1);                           % Q_1^{v_1}
+\draw[edge=cNeg] (y2) -- (c2) (y2) -- (c3) (y3) -- (c3);              % Q_1^{v_2}
+\draw[edge=cPos] (y3) -- (d1) (y4) -- (d1) (y4) -- (d2);              % Q_2^{v_1}
+\draw[edge=cNeg] (y5) -- (d2) (y5) -- (d3);                           % Q_2^{v_2}
+% ---------- points ----------
+\foreach \p in {a1,a2,a3,b1,b2,b3,c1,c2,c3,d1,d2,d3,y1,y2,y3,y4,y5}
+    \node[pt] at (\p) {};
+% ---------- set labels ----------
+\node[left, text=cStd] at (-0.55,1.7) {$X_1$};
+\node[left, text=cStd] at (-0.55,-1.7) {$X_n$};
+\node[right, text=cStd] at (10.55,1.7) {$Z_1$};
+\node[right, text=cStd] at (10.55,-1.7) {$Z_m$};
+\node[text=cStd] at (0,0.1) {$\vdots$};
+\node[text=cStd] at (10,0.1) {$\vdots$};
+% ---------- header ----------
+\node (hX) at (0,3.85) {$\{X_i\}_{i\in I}$};
+\node (hY) at (5,3.85) {$Y$};
+\node (hZ) at (10,3.85) {$\{Z_j\}_{j\in J}$};
+\draw[->, line width=0.4pt] (hX) -- node[above, inner sep=2pt] {\small $P$} (hY);
+\draw[->, line width=0.4pt] (hY) -- node[above, inner sep=2pt] {\small $Q$} (hZ);
+\end{tikzpicture}
+\caption{A valent hinge $\mathscr H=\{P,Q\}$ with $V=\{v_1,v_2\}$.}
+\label{fig:valent_hinge}
+\end{figure}
+\subsubsection{Composition of Valent Relations}
+Assume the existence of a set $Y$ and two primitive valent relations that have  $Y$ as a factor. There are three cases.
+\begin{enumerate}
+	\item \textbf{Subposable:} $P_1 \subseteq X_1 \times Y$ and $P_2 \subseteq X_2 \times Y$ form a cospan in $\mathbf{Rel}$.
+	\item \textbf{Apposable:} $Q_1 \subseteq Y \times Z_1$ and $Q_2 \subseteq Y \times Z_2$ form a span in $\mathbf{Rel}$.
+	\item \textbf{Composable:} $P \subseteq X \times Y$ and $Q \subseteq Y \times Z$ are composable in $\mathbf{Rel}$.
+\end{enumerate}
+Since $\mathbf{Rel}$ is a dagger category instances of these cases are largely interchangeable, but we preserve the distinction. Suppose starting now that every $P_i, Q_j$ is primitive valent.
+\begin{definition}[Valent Apposition and Subposition]
+	Suppose $X, Y, Z$ are sets.
+    \begin{enumerate}
+        \item For a subposable valent family $P = \{(X_i, Y, P_i)\}_{i \in I}$, the \textbf{valent subposition} is the context $(X^\star_P, Y, P_Y)$ on the doubly-tagged domain $X^\star_P := \bigsqcup_{i \in I} \bigsqcup_{v \in V} X_{P_i^v}$ and the shared codomain $Y$, defined by:
+        \[
+        P_Y := \bigsqcup_{i \in I} \bigsqcup_{v \in V} P_i^v \subseteq X^\star_P \times Y.
+        \]
+        \item For an apposable valent family $Q = \{(Y, Z_j, Q_j)\}_{j \in J}$, the \textbf{valent apposition} is the context $(Y, Z^\star_Q, Q_Y)$ on the shared domain $Y$ and the doubly-tagged codomain $Z^\star_Q := \bigsqcup_{j \in J} \bigsqcup_{v \in V} Z_{Q_j^v}$:
+        \[
+        Q_Y := \bigsqcup_{j \in J} \bigsqcup_{v \in V} Q_j^v \subseteq Y \times Z^\star_Q.
+        \]
+    \end{enumerate}
+These relations are valent with valence sets $I\times V$ and $J\times V$, respectively.
+\end{definition}
+If we now define the amalgamated complexes as before we again have that $\mathbf{Sub}^\star(P)$ is simplicially isomorphic to the $I$-ary relational join of the complexes $\mathbf{Sub}^\star(P_i)$ over the polar intersection relation $P_{\bowtie}$ (this time applied to already valent complexes) and dually for $Q$:
+\[
+\mathbf{Sub}^\star(P) \cong \bigstar_{i \in I}^{P_{\bowtie}} \mathbf{Sub}^\star(P_i) \simeq \bigcup_{i \in I} \mathbf{App}^\circ(P_i)
+\quad\text{and}\quad
+\mathbf{App}^\star(Q) \cong \bigstar_{j \in J}^{Q_{\bowtie}} \mathbf{App}^\star(Q_j) \simeq \bigcup_{j \in J} \mathbf{Sub}^\circ(Q_j).
+\]
+This will be enough for apposition and subposition, leaving composition. We'll simply flip the order of the quantifiers in the definition of relational composition. This could be motivated by noticing composition of relations has some disagreement with the Dowker interpretation. If $P \subseteq X \times Y$ and $Q \subseteq Y \times Z$ then there is in general no subcomplex inclusion in either direction between the base complex $\mathcal{D}_P(X)$ and the composed complex $\mathcal{D}_{Q \circ P}(X)$. Writing out the resulting logic makes it obvious the result is just polar intersection with a dagger on either factor
+    \[
+    Q \bullet P \subseteq \mathcal{P}(X) \times \mathcal{P}(Z)\quad (\epsilon, \alpha) \in Q \bullet P \iff \exists y \in Y \text{ s.t. } y \in L_P(\epsilon) \cap U_Q(\alpha).
+    \]
+    Also define the \textbf{Strong Composition Complexes} by:
+    \[
+    (\epsilon \subseteq X) \in \mathcal{D}_{Q \bullet P}(X) \iff \exists z \in Z, \exists y \in Y \text{ s.t. } (\forall x \in \epsilon, (x, y) \in P) \land (y, z) \in Q,
+    \]
+    \[
+    (\alpha \subseteq Z) \in \mathcal{D}_{Q \bullet P}(Z) \iff \exists x \in X, \exists y \in Y \text{ s.t. } (x, y) \in P \land (\forall z \in \alpha, (y, z) \in Q).
+    \]
+Note the result agrees with standard relational composition when restricted to the vertices. The notation $\mathcal{D}_{Q \bullet P}(X)$ is a questionable abuse for several reasons including that $Q \bullet P$ is not a binary relation of sets and that we don't have a homotopy equivalence $\mathcal{D}_{Q \bullet P}(X) \simeq \mathcal{D}_{Q \bullet P}(Z)$. We'll see shortly this is better expressed as a Dowker complex of a ternary relation~\cite{HIGHER_DOWKER}. It's easy to see that
+    \[
+    \mathcal{D}_{Q \bullet P}(X) \subseteq \mathcal{D}_{Q \circ P}(X) \quad \text{and} \quad \mathcal{D}_{Q \bullet P}(X) \subseteq \mathcal{D}_P(X)
+    \]
+    \[
+    \mathcal{D}_{Q \bullet P}(Z) \subseteq \mathcal{D}_{Q \circ P}(Z) \quad \text{and} \quad \mathcal{D}_{Q \bullet P}(Z) \subseteq \mathcal{D}_{Q^{\dagger}}(Z).
+    \]
+The actual Dowker duality squares are
+\[
+\begin{tikzcd}[row sep=large, column sep=large]
+    \mathcal{D}_{Q \bullet P}(X) \arrow[r, hook, "\iota_X"] \arrow[d, "\simeq", "\Gamma_{Y_Q}"'] & \mathcal{D}_P(X) \arrow[d, "\simeq", "\Gamma_P"'] \\
+    \mathcal{D}_{P}(Y_Q) \arrow[r, hook, "\iota_{Y_Q}"'] & \mathcal{D}_P(Y)
+    \end{tikzcd}
+    \qquad \qquad
+    \begin{tikzcd}[row sep=large, column sep=large]
+    \mathcal{D}_{Q \bullet P}(Z) \arrow[r, hook, "\iota_Z"] \arrow[d, "\simeq", "\Gamma_{Y_P}"'] & \mathcal{D}_{Q^{\dagger}}(Z) \arrow[d, "\simeq", "\Gamma_{Q^{\dagger}}"'] \\
+    \mathcal{D}_{Q^{\dagger}}(Y_P) \arrow[r, hook, "\iota_{Y_P}"'] & \mathcal{D}_{Q^{\dagger}}(Y)
+    \end{tikzcd}
+\]
+\subsubsection{Distal}
+\label{subsec:distal}
+Dowker duality was extended to a pair of composable relations in \cite{VAUPEL_DUNN}; the distal and proximal complexes are valent versions of that setting (\cref{prop:prox_homotopy}). The distal construction is the strong composition of $P_Y$ and $Q_Y$:
+\begin{definition}[Distal Hinge Construction]
+    Let $\mathscr{H} = \{P, Q\}$ be a hinge. The distal product and join are the relational constructions
+    \[
+    \mathbf{Dist}^{\times}(P,Q)
+    :=
+    \mathbf{Sub}^\star(P)\times_{Q_Y\bullet P_Y}\mathbf{App}^\star(Q)
+    \text{ and }
+    \mathbf{Dist}^{\star}(P,Q)
+    :=
+    \mathbf{Sub}^\star(P)\star_{Q_Y\bullet P_Y}\mathbf{App}^\star(Q).
+    \]
+\end{definition}
+We can define it as the Dowker complex of a formal context.
+\begin{definition}[Distal Context]
+	The \textbf{strong distal context} is
+    \[
+    \mathbb{D}(P, Q) := (X_P^\star\sqcup Z_Q^\star, Y, P_Y\sqcup Q_Y^\dagger).
+    \]
+    The distal relational join is the Dowker complex of the  distal context's relation:
+    \[
+    \mathbf{Dist}^{\star}(P,Q)
+    =
+    \mathcal{D}_{P_Y\sqcup Q_Y^\dagger}(X_P^\star\sqcup Z_Q^\star)
+    =
+    \mathcal{D}_{P_Y^\dagger\sqcup Q_Y}(X_P^\star\sqcup Z_Q^\star).
+    \]
+\end{definition}
+We can relate the factor contexts to their distal strong composition by writing:
+
+\[
+\mathbb{K}(P)=(X_P^\star,Y,P_Y),
+\qquad
+\mathbb{K}(Q)=(Y,Z_Q^\star,Q_Y).
+\]
+Then
+\[
+\mathbb{D}(P,Q) = \frac{\mathbb{K}(P)}{\mathbb{K}^\dagger\!(Q)} = (X_P^\star\sqcup Z_Q^\star,Y,P_Y\sqcup Q_Y^\dagger).
+\]
+Strong composition is encoded by the ternary relation
+\[
+T\subseteq X_P^\star\times Y\times Z_Q^\star,
+\qquad
+(x,y,z)\in T
+\iff
+xP_Yy\ \text{and}\ yQ_Yz.
+\]
+Its relevant Dowkerian quotients are
+\[
+\mathbf{Dist}^{\times}(P,Q)
+\cong\mathcal D(T)/Y,
+\qquad
+\mathcal D_{Q_Y\bullet P_Y}(X_P^\star)
+=\mathcal D(T)/(Y,Z_Q^\star),
+\qquad
+\mathcal D_{Q_Y\bullet P_Y}(Z_Q^\star)
+=\mathcal D(T)/(X_P^\star,Y).
+\]
+The distal product forgets only one factor, so it has the central type and the join is the corresponding homotopy pushout.
+\[
+\left|\mathbf{Dist}^{\times}(P,Q)\right|
+\simeq\left|\mathcal D(T)\right|,\qquad
+\left|\mathbf{Dist}^{\star}(P,Q)\right|
+\simeq
+\left|\mathbf{Sub}^\star(P)\right|
+\mathop{\cup}\limits^h_{|\mathcal D(T)/Y|}
+\left|\mathbf{App}^\star(Q)\right|.
+\]
+\subsubsection{Proximal}
+\label{subsec:proximal}
+We give three descriptions of this construction. The first is in terms of a Grothendieck construction. The second realizes the same cells as a subcomplex of a semiproduct of contexts, which naturally attaches a polar to every proximal cell. The third is, up to homotopy, the Dowker complex of a formal context, the proximal subposition, which gives access to a closure operator. Let $P=\{P_i\}_{i\in I}$ and $Q=\{Q_j\}_{j\in J}$ be the incoming and outgoing families of a hinge.  For $A\subseteq I$, $B\subseteq J$, and a valence profile $\kappa\in V^{A\sqcup B}$ define the relation
+\[
+H^{\kappa}(A,B)\subseteq\left(\prod_{i\in A}X_i\times\prod_{j\in B}Z_j\right)\times Y
+\]
+by
+\[
+\left((x_i)_{i\in A},(z_j)_{j\in B}\right)
+\mathrel{H^{\kappa}(A,B)}y
+\iff
+\begin{cases}
+(x_i,y)\in P_i^{\kappa_i},&i\in A,\\
+(y,z_j)\in Q_j^{\kappa_j},&j\in B.
+\end{cases}
+\]
+Put
+\[
+\operatorname{Diag}_V(A,B):=
+\left\{\kappa\in V^{A\sqcup B}\ \middle|\
+\kappa_i=\kappa_{i'}\ (i,i'\in A),\quad
+\kappa_j=\kappa_{j'}\ (j,j'\in B)
+\right\}.
+\]
+Thus incoming branches agree with one another and outgoing branches agree with one another, with no agreement imposed between the two directions.  Define
+\[
+H(A,B):=\bigsqcup_{\kappa\in\operatorname{Diag}_V(A,B)}H^\kappa(A,B).
+\]
+This is a valent relation with valence set $\operatorname{Diag}_V(A,B)$. Appose it as a family, writing vertices as $(y,\kappa)\in\mathbf{App}^{\star}\!\left(H(A,B)\right)$.  A simplex may still be mixed: its common diagonal valence may vary with $y$. For comparison, the \textbf{unrestricted profile relation} is
+\[
+\hat{H}(A,B):=
+\bigsqcup_{\kappa\in V^{A\sqcup B}}H^\kappa(A,B).
+\]
+If $A'\subseteq A$, $B'\subseteq B$, and $A'\sqcup B'\neq\emptyset$, restriction of profiles and projection of exterior tuples induce a simplicial map
+\[
+\operatorname{res}^{(A,B)}_{(A',B')}:
+\mathbf{App}^{\star}(H(A,B))\longrightarrow
+\mathbf{App}^{\star}(H(A',B'))
+\qquad
+(y,\kappa)\longmapsto
+\left(y,\kappa|_{A'\sqcup B'}\right).
+\]
+They are injective on each simplex: a common exterior witness and an interface point $y$ determine at most one profile.  Consequently, their maps on face posets are discrete fibrations.  The unrestricted fibers have the same restriction maps.
+\begin{definition}[Proximal product and join]
+For $\mathscr{H} = \{P, Q\}$ define
+\[
+\mathbf{Prox}^{\times}(P,Q):=\int_{\Delta I\times\Delta J}\mathbf{App}^{\star}(H(A,B)),\qquad
+\mathbf{Prox}^{\star}(P,Q):=\int_{\Delta(I\sqcup J)}\mathbf{App}^{\star}(H(A,B)).
+\]
+Replacing $H$ by $\hat{H}$ defines the \textbf{unrestricted proximal complexes} which we notate similarly by $\widehat{\mathbf{Prox}}^\diamond(P,Q)$.
+\end{definition}
+
+
+
+
+
+A proximal cell will be written $\omega=(A,B;\theta)$, with active input/output branches $\omega_I:=A$ and $\omega_J:=B$. A branch is \textbf{active} in $\omega$ if it belongs to $A\sqcup B$ and \textbf{inactive} otherwise; the incoming side is active if $A\neq\emptyset$ and the outgoing side if $B\neq\emptyset$. Forgetting valences sends each fiber to $\mathbf{App}(H(A,B))=\mathcal D_{H(A,B)}(Y)\subseteq\Delta Y$, and on these untagged images the restriction maps become inclusions. Their union is therefore attained on singleton supports:
+\[
+\mathbf{Prox}(P,Q):=\bigcup_{(A,B)\in\Delta(I\sqcup J)}\mathbf{App}(H(A,B))
+=\bigcup_{i\in I}\mathbf{App}(P_i)\cup\bigcup_{j\in J}\mathbf{Sub}(Q_j).
+\]
+Since $(A,B)\mapsto A\sqcup B$ embeds $\Delta I\times\Delta J$ in $\Delta(I\sqcup J)$ with the same fibers, the valence-forgetting projection to the support
+\[
+\pi:\mathbf{Prox}^{\diamond}(P,Q)\longrightarrow\mathbf{Prox}(P,Q),
+\qquad (A,B;\theta)\longmapsto\pi_Y(\theta),
+\]
+is defined for both $\diamond\in\{\times,\star\}$. It is surjective for $\diamond=\star$; for $\diamond=\times$ its image is the subcomplex
+\[
+\Bigl(\bigcup_{i\in I}\mathbf{App}(P_i)\Bigr)\cap\Bigl(\bigcup_{j\in J}\mathbf{Sub}(Q_j)\Bigr)
+\]
+of interface simplices witnessed on both sides. In general neither is a discrete fibration, since a cell and its restrictions to smaller supports have the same image.
+
+We now give the second description, which emphasizes the FCA interpretation.  Identify each valence-tagged interface set with a subset of $Y^\star=Y\times V$, and orient every branch so that its objects are the exterior points and its attributes are the valence-tagged interface points.  Their semiproduct is the context
+\[
+\mathbb K_{\boxtimes}(P,Q)
+:=
+\left(
+    \prod_{i\in I}X_i\times
+    \prod_{j\in J}Z_j,
+    \left(\bigsqcup_{i\in I}\{i\}\times Y^\star\right)
+    \sqcup
+    \left(\bigsqcup_{j\in J}\{j\}\times Y^\star\right),
+    \nabla
+\right),
+\]
+where
+\begin{align*}
+((x_i)_{i\in I},(z_j)_{j\in J})\nabla(i,y,v) &\iff (x_i,y)\in P_i^v,\\
+((x_i)_{i\in I},(z_j)_{j\in J})\nabla(j,y,v) &\iff (y,z_j)\in Q_j^v.
+\end{align*}
+Notice the two tagged coproducts distinguish an incoming index $i$ from an outgoing index $j$ even if the underlying index sets overlap. Write
+\[
+\pi_i:\mathbf{App}^{\star}(P_i)\to\mathbf{App}(P_i),
+\qquad
+\pi_j:\mathbf{Sub}^{\star}(Q_j)\to\mathbf{Sub}(Q_j)
+\]
+for the projections, and extend them by $\pi_i(\emptyset)=\pi_j(\emptyset)=\emptyset$. By a \textbf{synchronized semiproduct intent} we'll mean a tuple
+\[
+\underline\omega=
+\left((\tau_i)_{i\in I},(\lambda_j)_{j\in J}\right),\qquad
+\begin{aligned}
+&\tau_i\in
+\mathbf{Face}\!\left(\mathbf{App}^{\star}(P_i)\right)\cup\{\emptyset\},\\
+&\lambda_j\in
+\mathbf{Face}\!\left(\mathbf{Sub}^{\star}(Q_j)\right)\cup\{\emptyset\},
+\end{aligned}
+\]
+for which at least one component is nonempty and there is a nonempty simplex $\eta\subseteq Y$ such that
+\[
+\pi_i(\tau_i)=\eta\quad\text{whenever }\tau_i\neq\emptyset,
+\qquad
+\pi_j(\lambda_j)=\eta\quad\text{whenever }\lambda_j\neq\emptyset.
+\]
+For the restricted construction we also require branchwise valence agreement:
+\[
+\tau_i=\tau_{i'}\quad(\tau_i,\tau_{i'}\neq\emptyset),
+\qquad
+\lambda_j=\lambda_{j'}\quad(\lambda_j,\lambda_{j'}\neq\emptyset),
+\]
+after identifying every valence-tagged interface set with $Y^\star$. Here \emph{intent} records that the tuple determines an attribute set in the semiproduct; it does not mean the attribute set is FCA-closed.
+\begin{proposition}[Semiproduct presentation and proximal polar]
+Every cell $\omega=(A,B;\theta)$ of $\mathbf{Prox}^\star(P,Q)$ has a unique synchronized semiproduct presentation $\underline\omega$ with active branches $A$ and $B$ and common interface simplex $\eta_\omega$.  The same correspondence restricts to $\mathbf{Prox}^\times(P,Q)$ by requiring $A$ and $B$ to be nonempty. Under this correspondence, the tagged union
+\[
+\widetilde\omega
+:=
+\left(\bigsqcup_{i\in I}\{i\}\times\tau_i\right)
+\sqcup
+\left(\bigsqcup_{j\in J}\{j\}\times\lambda_j\right)
+\]
+is an attribute set of $\mathbb K_{\boxtimes}(P,Q)$.  Hence every proximal cell
+has a \textbf{proximal polar}
+\[
+U_\nabla(\omega):=U_\nabla(\widetilde\omega).
+\]
+\end{proposition}
+\begin{proof}
+For $(y,\kappa)\in\theta$, put
+\[
+\tau_i:=\{(y,\kappa_i)\mid(y,\kappa)\in\theta\}\quad(i\in A),
+\qquad
+\lambda_j:=\{(y,\kappa_j)\mid(y,\kappa)\in\theta\}\quad(j\in B),
+\]
+and use the empty component off $A\sqcup B$.  A witness for $\theta$ projects to a witness for every nonempty component, and all components project bijectively to $\eta_\omega$.
+
+Conversely, unique lifting along the maps $\pi_i$ and $\pi_j$ assigns to each $y\in\eta$ one valence on every active branch.  Branchwise agreement makes the resulting profile $\kappa(y)$ diagonal, and $\theta=\{(y,\kappa(y))\mid y\in\eta\}$ is witnessed by the tuple of the componentwise exterior witnesses.  These operations are inverse and commute with restriction of branch support and interface faces.  The tagged union $\widetilde\omega$ is therefore determined by the proximal cell, so its polar is independent of any choice of witnesses.
+\end{proof}
+Thus we can identify a proximal cell with its synchronized presentation and so write $\omega$ for either. It determines a semiconcept $\left(U_\nabla(\omega),\widetilde\omega\right)$ of $\mathbb K_{\boxtimes}(P,Q)$ and its full polar factors as
+\[
+U_\nabla(\omega)
+=
+\prod_{i\in I}
+\left\{x_i\in X_i\ \middle|\
+    (x_i,y)\in P_i^v\text{ for every }(y,v)\in\tau_i
+\right\}
+\times
+\prod_{j\in J}
+\left\{z_j\in Z_j\ \middle|\
+    (y,z_j)\in Q_j^v\text{ for every }(y,v)\in\lambda_j
+\right\}.
+\]
+An empty component contributes its whole exterior set and hence imposes no constraint; the empty components are exactly those of the inactive branches. The preceding correspondence also gives an ad hoc fiber-product description.  Let the \textbf{valent partial diagonal} $\Delta_\partial^V(Y;I,J)\subseteq\mathcal P(Y^\star)^{I\sqcup J}$ consist of tuples with at least one nonempty entry, whose nonempty incoming entries are one common tagged simplex $\tau$, whose nonempty outgoing entries are one common tagged simplex $\lambda$, and for which $\pi_Y(\tau)=\pi_Y(\lambda)$ when both directions are active. Then the face poset of the proximal join is the pullback
+\[
+\mathbf{Face}\!\left(\mathbf{Prox}^{\star}(P,Q)\right)
+\cong
+\Bigg[
+\prod_{i\in I}\left(\mathbf{Face}\!\left(\mathbf{App}^{\star}(P_i)\right)\cup\{\emptyset\}\right)
+\times\prod_{j\in J}\left(\mathbf{Face}\!\left(\mathbf{Sub}^{\star}(Q_j)\right)\cup\{\emptyset\}\right)
+\Bigg]
+\mathop{\times}_{\mathcal P(Y^\star)^{I\sqcup J}}
+\Delta_{\partial}^V(Y;I,J).
+\]
+The product and join have a double mapping cylinder relationship, now cellular instead of simplicial.  In particular,
+\[
+\mathbf{Prox}^{\times}(\{P\},\emptyset)
+=
+\mathbf{Prox}^{\times}(\emptyset,\{Q\})
+=\emptyset,
+\]
+while for a single valent relation on the nonempty side there are canonical  isomorphisms
+\[
+\mathbf{Prox}^{\star}(\{P\},\emptyset)\cong\mathbf{App}^{\star}(P),
+\qquad
+\mathbf{Prox}^{\star}(\emptyset,\{Q\})\cong\mathbf{Sub}^{\star}(Q),
+\]
+and on the other side one can verify that
+\[
+\mathbf{Dist}^{\star}(\{P\},\emptyset)\cong\mathbf{Sub}^{\star}(P),
+\qquad
+\mathbf{Dist}^{\star}(\emptyset,\{Q\})\cong\mathbf{App}^{\star}(Q).
+\]
+It is important not to confuse the discrete-fibration structure maps $\operatorname{res}^{A,B}_{A',B'}$ with the coordinate projections from the assembled proximal complex to its individual branch complexes.  Those coordinate projections are not generally discrete fibrations. 
+
+\paragraph{The Proximal Subposition.}
+\label{subsec:prox_subposition}
+We can build the proximal complex as the Dowker construction of a formal context.
+\begin{definition}[Proximal Subposition]
+\label{def:prox_subposition}
+Let $X_\sqcup:=\bigsqcup_{i\in I}X_i$ and $Z_\sqcup:=\bigsqcup_{j\in J}Z_j$, let $E:=X_\sqcup\sqcup Z_\sqcup$ be the untagged exterior of the hinge, and $Y^{(2)}:=Y\times V\times V$. The \textbf{proximal subposition} is the context $\mathbb P(P,Q):=(E,Y^{(2)},I_{\mathbb P})$ obtained by pulling the half-tagged relations of the branches (\cref{subsec:valent}) back to $Y^{(2)}$ and subposing:
+\[
+I_{\mathbb P}=\bigsqcup_{i\in I}(\mathrm{id}_{X_i}\times\mathrm{pr}_{12})^{-1}(P_i)_{X_i}\ \sqcup\ \bigsqcup_{j\in J}(\mathrm{id}_{Z_j}\times\mathrm{pr}_{13})^{-1}(Q_j)_{Z_j}^{\dagger},
+\]
+where $\mathrm{pr}_{12}(y,v,w)=(y,v)$ and $\mathrm{pr}_{13}(y,v,w)=(y,w)$. Elementwise,
+\[
+x\mathrel{I_{\mathbb P}}(y,v,w)\iff(x,y)\in P_i^v\quad(x\in X_i),
+\qquad
+z\mathrel{I_{\mathbb P}}(y,v,w)\iff(y,z)\in Q_j^w\quad(z\in Z_j).
+\]
+For a branch $k\in I\sqcup J$ write $\mathcal D_k\subseteq\Delta Y^{(2)}$ for the Dowker complex, on $Y^{(2)}$, of the part of $\mathbb P(P,Q)$ on the exterior points of $k$, so that $\mathcal D_{\mathbb P(P,Q)}(Y^{(2)})=\bigcup_{k}\mathcal D_k$.
+\end{definition}
+The proximal subposition is the subposition of its incoming part on $X_\sqcup$ and its outgoing part on $Z_\sqcup$, with polar intersection relation
+\[
+(\epsilon,\alpha)\in\mathbb P_{\bowtie}\iff\text{some }(y,v,w)\in Y^{(2)}\text{ is incident to every point of }\epsilon\subseteq X_\sqcup\text{ and of }\alpha\subseteq Z_\sqcup .
+\]
+As in the distal case the join and the product of the two parts are taken over this one relation, the strong composition through $Y^{(2)}$ in place of $Y$. The distal context subposes the other halves, the relations half-tagged on the exterior: $\mathbb D(P,Q)=(X_P^\star\sqcup Z_Q^\star,Y,P_Y\sqcup Q_Y^\dagger)$.
+\begin{proposition}[Proximal Homotopy Type]
+\label{prop:prox_homotopy}
+\begin{enumerate}
+    \item $\mathcal D_{\mathbb P(P,Q)}(E)\cong\mathcal D_{\mathbb P(P,Q)}(X_\sqcup)\star_{\mathbb P_{\bowtie}}\mathcal D_{\mathbb P(P,Q)}(Z_\sqcup)$.
+    \item $\mathbf{Prox}^{\star}(P,Q)\simeq\mathcal D_{\mathbb P(P,Q)}(Y^{(2)})\simeq\mathcal D_{\mathbb P(P,Q)}(E)$ and
+    \[
+    \mathbf{Prox}^{\times}(P,Q)\simeq\Bigl(\bigcup_{i\in I}\mathcal D_i\Bigr)\cap\Bigl(\bigcup_{j\in J}\mathcal D_j\Bigr)\simeq\mathcal D_{\mathbb P(P,Q)}(X_\sqcup)\times_{\mathbb P_{\bowtie}}\mathcal D_{\mathbb P(P,Q)}(Z_\sqcup).
+    \]
+    \item With one valence $\mathbb P(P,Q)=\mathbb D(P,Q)$, up to exterior points with no incidence, and $\mathbf{Prox}^{\diamond}(P,Q)\simeq\mathbf{Dist}^{\diamond}(P,Q)$ for $\diamond\in\{\times,\star\}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) is the join description of a subposition.
+
+(2) Omitted.
+
+For the last equivalence let $T\subseteq X_\sqcup\times Y^{(2)}\times Z_\sqcup$ be the triples whose two incidences both hold. Then $\mathcal D(T)/Y^{(2)}=\mathcal D_{\mathbb P(P,Q)}(X_\sqcup)\times_{\mathbb P_{\bowtie}}\mathcal D_{\mathbb P(P,Q)}(Z_\sqcup)$ is homotopy equivalent to $\mathcal D(T)$ by \cref{thm:multiway_dowker}. The projection of $\mathcal D(T)$ to the sets $\theta\subseteq Y^{(2)}$ has the intersection as its image, and as before the cells over simplices containing $\theta$ retract to a product of two full simplices, on the points of $X_\sqcup$ and of $Z_\sqcup$ incident to all of $\theta$.
+
+(3) With $|V|=1$ the two tags carry no information, and (1) and (2) apply.
+\end{proof}
+With one valence, (2) and (3) correspond to the extended Dowker duality of \cite{VAUPEL_DUNN} for the composable relations $P_Y$ and $Q_Y$.
+
+We can now combine branches with the coproduct ambient corelation structure on the exteriors.
+\begin{definition}[Branch merge]
+Merge each family by tagging and adjoining its exterior sets:
+\begin{align*}
+P_{\amalg}^v
+&:=\{(\iota_i x,y)\mid i\in I,\ (x,y)\in P_i^v\}
+\subseteq\left(\bigsqcup_{i\in I}X_i\right)\times Y,\\
+Q_{\amalg}^v
+&:=\{(y,\iota_j z)\mid j\in J,\ (y,z)\in Q_j^v\}
+\subseteq Y\times\left(\bigsqcup_{j\in J}Z_j\right).
+\end{align*}
+Write $P_{\amalg}:=\dot{\cup}_{v\in V}P_{\amalg}^v$ and $Q_{\amalg}:=\dot{\cup}_{v\in V}Q_{\amalg}^v$ for the merged valent relations, each forming a singleton family, and omit a merged relation when its family is empty.
+\end{definition}
+The following fails for the unrestricted case.
+\begin{theorem}[Branch-merge invariance]
+\label{thm:prox_branch_merge}
+Branch merging induces homotopy equivalences
+\[
+\mathbf{Prox}^{\diamond}(P,Q)
+\simeq
+\mathbf{Prox}^{\diamond}(\{P_{\amalg}\},\{Q_{\amalg}\})
+\qquad(\diamond\in\{\times,\star\}).
+\]
+The same conclusion holds when only a chosen subfamily is merged.
+\end{theorem}
+\begin{proof}
+Both sides are empty when $\diamond=\times$ and $I$ or $J$ is empty. Otherwise, merging a subfamily $I_0\subseteq I$ leaves the context $\mathbb P(P,Q)$ unchanged and replaces $\{\mathcal D_i\}_{i\in I_0}$ by a single branch complex $\mathcal D_{I_0}=\bigcup_{i\in I_0}\mathcal D_i$ on $Y^{(2)}$, and likewise on $J$. On supports, collapsing merged indices maps each nonempty fiber $\mathbf{App}^{\star}(H(A,B))$ into that of its image, since a diagonal profile on $A\sqcup B$ is constant on each side and any witness on a chosen $i\in A\cap I_0$ gives a witness in $\bigsqcup_{i\in I_0}X_i$. The same quotient map acts on the \v{C}ech constructions of the proof of \cref{prop:prox_homotopy}(2) via $\bigcap_{i\in A\cap I_0}\mathcal D_i\subseteq\mathcal D_{I_0}$, commuting both with the fiberwise equivalences to $\mathbf{Prox}^{\diamond}$ and with the support-forgetting equivalences to $\mathcal D_{\mathbb P(P,Q)}(Y^{(2)})$ and $\bigl(\bigcup_{i\in I}\mathcal D_i\bigr)\cap\bigl(\bigcup_{j\in J}\mathcal D_j\bigr)$, which are unchanged. The result follows by two-out-of-three.
+\end{proof}
+
+\paragraph{Singleton Family Hinge.}
+The hinge with one incoming relation $P\subseteq X\times Y$ and one outgoing relation $Q\subseteq Y\times Z$ will be denoted $\mathscr{S}:=\{\{P\},\{Q\}\}$. Here the distal and proximal ternary relations encode the same incidences with different factorizations. Put
+\[
+T^{D}
+\subseteq X_P^\star\times Y\times Z_Q^\star,\qquad
+((x,v),y,(z,w))\in T^{D}
+\iff (x,y)\in P^v\ \text{and}\ (y,z)\in Q^w,
+\]
+and
+\[
+T^{P}\subseteq X\times(Y\times V^2)\times Z,\qquad
+(x,(y,v,w),z)\in T^{P}
+\iff (x,y)\in P^v\ \text{and}\ (y,z)\in Q^w.
+\]
+Thus there is an incidence bijection $((x,v),y,(z,w))\longleftrightarrow(x,(y,v,w),z)$ but it is not factorwise.  Writing $\widehat T^{P}\subseteq(X\times Z)\times(Y\times V^2)$ for the binary rebracketing of $T^{P}$
+\[
+\begin{aligned}
+\mathbf{Dist}^{\times}(\{P\},\{Q\})
+&\cong \mathcal D(T^{D})/Y
+\simeq \mathcal D(T^{D}),\\
+\mathbf{Prox}^{\times}(\{P\},\{Q\})
+&\cong \mathcal D(T^{P})/(X,Z)
+=\mathcal D_{\widehat T^{P}}(Y\times V^2)
+\simeq \mathcal D_{\widehat T^{P}}(X\times Z).
+\end{aligned}
+\]
+
+\subsection{Parametrized Valent Relations}
+\label{sec:backwards}
+We now define notation for two augmentations of the valent setup motivated by applications. In the first we assume there is a `backwards' assignment of valence and the second we assume we have a family of valent relations over the same units. The first is a special case of the second. 
+\subsubsection{Bidirectional Valent Relations}
+Assume that every primitive valent relation has a chosen backward partner. The only difference between the two directions is how the elements are distributed among valences.
+\begin{definition}[Backward Partner]
+Given a valent $R=\bigsqcup_{v\in V}R^v\subseteq X\times Y$ a \textbf{backward partner} for $R$ is a valent relation
+\[
+\bwd{R}=\bigsqcup_{w\in V}\bwd{R}^{\,w}\subseteq Y\times X
+\]
+such that their supports agree
+\[
+\bigcup_{v\in V}\bwd{R}^v = \bigcup_{v\in V}(R^{v})^{\dagger}.
+\]
+\end{definition}
+We can combine them into a relation valent over $V \times V$.
+\begin{definition}[Bidirectional Valence Refinement]
+For $v,w\in V$, define
+\[
+\bidir{R}^{(v,w)}
+:=
+R^v\cap\bigl(\bwd{R}^{\,w}\bigr)^\dagger
+\subseteq X\times Y,
+\]
+and put
+\[
+\bidir{R}
+:=
+\bigsqcup_{(v,w)\in V\times V}\bidir{R}^{(v,w)}.
+\]
+Consequently, $\bidir R$ is a valent relation over $V\times V$ whose two valence-forgetting projections recover $R$ and $\bwd R$.
+\end{definition}
+Let $\mathscr{H}=\{P,Q\}$ be a valent hinge with
+\[
+P=\{R_i\subseteq X_i\times Y\}_{i\in I},
+\qquad
+Q=\{S_j\subseteq Y\times Z_j\}_{j\in J},
+\]
+and now consider the backwards hinge $\bwd{\mathscr{H}}$ formed by the backward families
+\[
+\bwd P=\{\bwd R_i\subseteq Y\times X_i\}_{i\in I},\qquad
+\bwd Q=\{\bwd S_j\subseteq Z_j\times Y\}_{j\in J}.
+\]
+Apply the preceding refinement branchwise:
+\[
+\bidir P:=\{\bidir{R}_i\}_{i\in I},\qquad\bidir{Q}:=\{\bidir S_j\}_{j\in J}.
+\]
+The resulting pair $\bidir{\mathscr{H}}=(\bidir P,\bidir Q)$ is an ordinary valent hinge over $V\times V$. We take it as the bidirectional hinge.
+\begin{definition}[Bidirectional Hinge Complexes]
+For $\diamond\in\{\times,\star\}$ define
+\[
+\mathbf{BiDist}^{\diamond}(P,Q):=
+\mathbf{Dist}^{\diamond}(\bidir P,\bidir Q),\qquad
+\mathbf{BiProx}^{\diamond}(P,Q):=\mathbf{Prox}^{\diamond}(\bidir P,\bidir Q).
+\]
+\end{definition}
+A bidirectional proximal cell has equal pair labels across its active incoming branches and, separately, across its active outgoing branches. This is equivalent to imposing the proximal diagonal condition in both directions, since reversing the hinge exchanges $P$ and $Q$.
+Let
+\[
+p_{\rightarrow},p_{\leftarrow}:V\times V\longrightarrow V,
+\qquad
+p_{\rightarrow}(v,w)=v,
+\qquad
+p_{\leftarrow}(v,w)=w
+\]
+be the coordinate projections. Applying them to every branch label defines cellular maps, for $\diamond\in\{\times,\star\}$,
+\[
+\begin{aligned}
+\fwd{\pi}_{D}^{\diamond}&:
+\mathbf{BiDist}^{\diamond}(P,Q)
+\longrightarrow
+\mathbf{Dist}^{\diamond}(P,Q),
+&
+\bwd{\pi}_{D}^{\diamond}&:
+\mathbf{BiDist}^{\diamond}(P,Q)
+\longrightarrow
+\mathbf{Dist}^{\diamond}(\bwd Q,\bwd P),\\
+\fwd{\pi}_{P}^{\diamond}&:
+\mathbf{BiProx}^{\diamond}(P,Q)
+\longrightarrow
+\mathbf{Prox}^{\diamond}(P,Q),
+&
+\bwd{\pi}_{P}^{\diamond}&:
+\mathbf{BiProx}^{\diamond}(P,Q)
+\longrightarrow
+\mathbf{Prox}^{\diamond}(\bwd Q,\bwd P).
+\end{aligned}
+\]
+Each of these directional projections induces a discrete fibration on face posets.
+\subsubsection{Input-Parametrized Valent Relations}
+\label{sec:parametrized}
+Let $\mathbf{X}$ be a finite set. A \textbf{input parametrized valent relation} is a family
+\[
+R(\mathbf{x})=\bigsqcup_{v\in V}R^v(\mathbf{x})\subseteq X\times Y,\qquad \mathbf{x}\in\mathbf{X},
+\]
+on fixed endpoint sets and with fixed valence set $V$. A nonempty subset $\mathbf{B}\subseteq \mathbf{X}$ will be called a \textbf{batch}. The parameter is one more factor of the relation, which becomes $\bar{R} \subseteq \mathbf{X}\times X\times Y\times V$.  The parametrized complexes are Dowkerian quotients of the Dowker relational product of a ternary relation with the batch as a factor (\cref{prop:triadic_presentation}). For a nonempty $\beta\subseteq \mathbf{B}$ the incidences present throughout $\beta$ form a valent relation again.
+\begin{definition}[Batch Refinement]
+For $R$ a parametrized valent relation, define
+\[
+R(\beta):=\bigsqcup_{v\in V}\bigcap_{\mathbf{x}\in\beta}R^{v}(\mathbf{x})
+\]
+which is again valent over $V$.
+\end{definition}
+If $\emptyset\neq\beta'\subseteq\beta$, then $R^v(\beta)\subseteq R^{v}(\beta')$ induces a map from the $\beta$-refinement to the $\beta'$-refinement. On every distal or proximal cell the map is injective. We denote all induced cellular restriction maps by
+\[
+\rho_{\beta,\beta'}:C_\beta\longrightarrow C_{\beta'}.
+\]
+They satisfy the cocycle condition identities under successive restriction. 
+\begin{proposition}[Parameter-restriction fibrations]
+\label{prop:parameter_restriction_fibrations}
+For $\diamond\in\{\times,\star\}$, every parameter-restriction map on
+$\mathbf{Dist}^{\diamond}$ or $\mathbf{Prox}^{\diamond}$ induces a discrete
+fibration on face posets.
+\end{proposition}
+Suppose that for every $\mathbf{x}\in \mathbf{X}$ we have a parametrized hinge $\mathscr{H}(\mathbf{x}) = \{P(\mathbf{x}), Q(\mathbf{x})\}$ where as usual
+\[
+P(\mathbf{x})=\{R_i(\mathbf{x})\}_{i\in I},
+\qquad
+Q(\mathbf{x})=\{S_j(\mathbf{x})\}_{j\in J},
+\]
+for fixed exterior sets, fixed interface $Y$, and fixed branch sets $I,J$. batch refinement of every branch over $\beta$ gives an ordinary valent hinge $\mathscr{H}(\beta) = \{P(\beta), Q(\beta)\}$ for
+\[
+P(\beta):=\{R_{i}(\beta)\}_{i\in I},
+\qquad
+Q(\beta):=\{S_{j}(\beta)\}_{j\in J}
+\]
+over $V$. The distal and proximal constructions then give diagrams of cell complexes indexed by the nonempty subsets of $\mathbf B$, with structure maps $\rho_{\beta,\beta'}$. These assemble into diagrams. We omit applying the $\mathbf{Face}$ functor to these, identifying the cellular complexes with their posets.
+\begin{definition}[Parametrized Distal and Proximal Complexes]
+For $\mathbf{B}\subseteq\mathbf{X}$ and $\diamond\in\{\times,\star\}$ define the following Grothendieck constructions of functors $\mathbf{Face}(\Delta\mathbf B)^{\op}\longrightarrow\mathbf{CWPos}$
+
+\[
+\mathbf{Dist}^{\diamond}(P,Q;\mathbf{B})
+:=
+\int_{\Delta\mathbf B}\mathbf{Dist}^\diamond(P(\beta),Q(\beta))\text{ and }\mathbf{Prox}^{\diamond}(P,Q;\mathbf{B})
+:=
+\int_{\Delta\mathbf B}\mathbf{Prox}^\diamond(P(\beta),Q(\beta)).
+\]
+\end{definition}
+By \cref{prop:parameter_restriction_fibrations,prop:grothendieck_cw_realization}, these are finite regular cell complexes. Their cells are pairs $(\beta,c)$ with $c$ a cell of the corresponding $\beta$-refinement, and $\overline{(\beta,c)}\cong\Delta \beta\times\overline c$. The use of the Grothendieck construction in the proximal definition is compatible with this parameter assembly. For fixed $\beta$, write $H_\beta(A,C)$ for the relation $H(A,C)$ formed from $P(\beta),Q(\beta)$.  Parameter and branch-support restriction commute. Consequently Fubini gives canonical isomorphisms of face posets
+\[
+\mathbf{Prox}^{\star}(P,Q;\mathbf B)\cong
+\int_{\Delta\mathbf B\times\Delta(I\sqcup J)}\mathbf{App}^{\star}(H_\beta(A,C))\qquad
+\mathbf{Prox}^{\times}(P,Q;\mathbf B)\cong
+\int_{\Delta\mathbf B\times(\Delta I\times\Delta J)}
+\mathbf{App}^{\star}(H_\beta(A,C)).
+\]
+For a cell $c$, evaluation of every profile at $\mathbf{x}\in\beta$ gives a per-input cell $c_\mathbf{x}$. Write
+\[
+L^\mathbf{x}:=L_{P_Y(\mathbf{x})\sqcup Q_Y^\dagger(\mathbf{x})}
+\]
+for the distal polar at $\mathbf{x}$, and write $\nabla_\mathbf{x}$ and $\nabla_\beta$ for the per-input and batched semiproduct incidences. Then the batched complexes are also determined by polar intersections.
+
+\begin{proposition}
+If $\sigma\in\mathbf{Dist}^{\star}(P(\beta),Q(\beta))$ and $\sigma_\mathbf{x}$ is its evaluation at $\mathbf{x}$, then all $\sigma_\mathbf{x}$ have the same untagged exterior support and
+\[
+L_{P_Y(\beta)\sqcup Q_Y^\dagger(\beta)}(\sigma)
+=
+\bigcap_{\mathbf{x}\in\beta}L^\mathbf{x}(\sigma_\mathbf{x}).
+\]
+Consequently, cells of $\mathbf{Dist}^{\star}(P,Q;\mathbf{B})$ are exactly the partially participating distal families with common untagged exterior support, the same valence tag on each exterior vertex at every input, and a common interface witness.
+
+If $\omega\in\mathbf{Prox}^{\diamond}(P(\beta),Q(\beta))$, then its evaluations have the same active branches and untagged interface simplex, and
+\[
+U_{\nabla_\beta}(\omega)
+=
+\bigcap_{\mathbf{x}\in\beta}U_{\nabla_\mathbf{x}}(\omega_\mathbf{x}).
+\]
+\end{proposition}
+\subsubsection{Triadic Presentation}
+\label{subsec:triadic_presentation}
+Collect the incidences of the inputs into ternary relations with the batch as a factor. With the tagged exterior $X_P^\star\sqcup Z_Q^\star$ of the distal context, and the untagged exterior $E$ and tagged interface $Y^{(2)}$, put
+\[
+\mathcal T^D_{\mathbf B}\subseteq\mathbf B\times (X_P^\star\sqcup Z_Q^\star)\times Y,
+\qquad
+(\mathbf x,s,y)\in\mathcal T^D_{\mathbf B}\iff s\text{ and }y\text{ are incident in }\mathbb D(P(\mathbf x),Q(\mathbf x)),
+\]
+\[
+\mathcal T^P_{\mathbf B}\subseteq\mathbf B\times Y^{(2)}\times E,
+\qquad
+(\mathbf x,a,e)\in\mathcal T^P_{\mathbf B}\iff e\text{ and }a\text{ are incident in }\mathbb P(P(\mathbf x),Q(\mathbf x)).
+\]
+Batch refinement intersects the incidences over the batch, so $\mathbb D(P(\beta),Q(\beta))$ and $\mathbb P(P(\beta),Q(\beta))$ have the incidences present at every input of $\beta$.
+\begin{proposition}[Triadic Presentation]
+\label{prop:triadic_presentation}
+\begin{enumerate}
+    \item $\mathbf{Dist}^{\star}(P,Q;\mathbf B)\cong\mathcal D(\mathcal T^D_{\mathbf B})/Y$.
+    \item $\int_{\Delta\mathbf B}\mathcal D_{\mathbb P(P(\beta),Q(\beta))}(Y^{(2)})\cong\mathcal D(\mathcal T^P_{\mathbf B})/E$, and $\mathbf{Prox}^{\star}(P,Q;\mathbf B)\simeq\mathcal D(\mathcal T^P_{\mathbf B})/E$.
+    \item Each is homotopy equivalent to the Dowker relational product of its ternary relation and to its two other quotients by one factor. In particular
+    \[
+    \begin{aligned}
+    \mathbf{Dist}^{\star}(P,Q;\mathbf B)&\simeq\mathcal D(\mathcal T^D_{\mathbf B})/\mathbf B\\
+    &=\bigcup_{\mathbf x\in\mathbf B}\mathcal D\bigl(P_Y(\mathbf x)\sqcup Q_Y^\dagger(\mathbf x)\bigr),
+    \end{aligned}
+    \]
+    the union over the inputs of the relational product complexes of their distal contexts, and
+    \[
+    \mathbf{Prox}^{\star}(P,Q;\mathbf B)\simeq\mathcal D(\mathcal T^P_{\mathbf B})/Y^{(2)},
+    \]
+    the prod-complex of the pairs $(\beta,\varepsilon)$ of a batch and a set of exterior points with a common tagged interface point at every input of $\beta$.
+    \item The maximal cells of $\mathcal D(\mathcal T^D_{\mathbf B})$ and of $\mathcal D(\mathcal T^P_{\mathbf B})$ are the triadic concepts of the two relations.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) A cell of $\int_{\Delta\mathbf B}\mathbf{Dist}^{\star}(P(\beta),Q(\beta))$ is a pair $(\beta,\sigma)$ with $\sigma\subseteq X_P^\star\sqcup Z_Q^\star$ and an interface point $y$ incident to all of $\sigma$ in $\mathbb D(P(\beta),Q(\beta))$, that is at every input of $\beta$, which makes $(\beta,\sigma,\{y\})$ a prod-simplex of $\mathcal D(\mathcal T^D_{\mathbf B})$. Faces correspond on both sides, and both cells are $\Delta\beta\times\Delta\sigma$.
+
+(2) The first statement is (1) with the exterior and the interface exchanged. For the second, it gives $\mathbf{Prox}^{\star}(P(\beta),Q(\beta))\simeq\mathcal D_{\mathbb P(P(\beta),Q(\beta))}(Y^{(2)})$ through the projection that forgets inactive tags and the canonical map from the \v{C}ech construction to the union, and both commute with batch restriction. Thomason's theorem and the homotopy invariance of homotopy colimits over $\mathbf{Face}(\Delta\mathbf B)^{\op}$ give the equivalence of the Grothendieck constructions.
+
+(3) The quotient maps by one factor are homotopy equivalences by \cref{thm:multiway_dowker}. The quotient by $\mathbf B$ keeps the prod-simplices with a common input, which form the displayed union.
+
+(4) A prod-simplex is a box inside the relation, and a triadic concept is a maximal one.
+\end{proof}
+
+
+
+\section{Application: Relations from Linear Layers}
+\label{chap:linear}
+In machine learning a "linear layer"\label{linear_layer} or sometimes "fully connected layer" between two sets of units $I, O$ is defined by a set of weights $W$ and a pair of activation functions. The goal for this section is to describe an aspect of trained network structure using the ideas from the first section in a manner that does not survive forgetting valence. \begin{definition}[Linear Layer]
+A \textbf{linear layer} $L$ is a tuple
+\[
+L = (I, O, W_L, \mathrm{act}_I, \mathrm{act}_O)
+\]
+where $I$ and $O$ are the input and output unit sets, $W_L$ is the weight matrix, and $\mathrm{act}_I, \mathrm{act}_O$ are activation functions $\mathbb{R} \rightarrow \mathbb{R}$ for the input and output units.
+\end{definition}
+We'll call a layer \textbf{fully linear} if both input and output are unrectified, \textbf{input-rectified} and \textbf{output-rectified} if only the input, output are rectified, respectively, and \textbf{fully rectified} if both are. 
+
+For a layer $L$ and input $\mathbf{x}$ we distinguish between three quantities associated with each output unit: there is the net activation onto a unit due to the linear layer, the net activation onto a unit from all sources (i.e. including a bias), and the result after applying the activation function. From the input side all we'll need is the final result of the activation function. The only reason we include the input activation in the data of the layer is to be able to talk about the input being rectified or not.
+
+Given a network input $\mathbf{x}$, write $\mathbf{x}_i$ for the pre-activation of the input unit $i$ at $\mathbf{x}$ and $\mathrm{act}_I(\mathbf{x}) \in \mathbb{R}^I$ for the component-wise input activations. The net activation onto the outputs due to the layer is
+\[
+y_L = W_{L} \cdot \mathrm{act}_I(\mathbf{x}),
+\]
+with individual \textbf{contributions} $c_{io}(\mathbf{x}) := \mathrm{act}_I(\mathbf{x}_i)\cdot W_{L}[o, i]$. The net activation due to all inputs is $y$ and the output activation function applied component-wise results in $\mathrm{act}_O(y)$. Given an input $\mathbf{x}$ we define the following relations:
+\begin{definition}[Linear Valence Relation]
+\label{def:linear_valence_relation}
+Given a linear layer $L = (I, O, W_L, \mathrm{act}_I, \mathrm{act}_O)$ and an input $\mathbf{x}$ the \textbf{Linear Valence Relations} form a valent relation $\LinRel(L; \mathbf{x})$ the disjoint components of which are
+\begin{align*}
+    \LinRel^{+}(L;\mathbf{x}) &:= \{ (i, o) \in I \times O \mid c_{io}(\mathbf{x}) > 0 \}, \\
+    \LinRel^{-}(L;\mathbf{x}) &:= \{ (i, o) \in I \times O \mid c_{io}(\mathbf{x}) < 0 \}.
+\end{align*}
+\end{definition}
+We'll often write $L(\mathbf{x})$ for $\LinRel(L;\mathbf{x})$ where a valent relation is expected and often omit the $\mathbf{x}$ argument. The complexes of a layer are those of \cref{subsec:valent} for this valent relation, with $X=I$ and $Y=O$.
+\begin{definition}[Complexes of a Layer]
+\label{def:valent_join_complexes}
+\[
+\mathbf{App}^\star(L):=\mathbf{App}^\star(\LinRel(L)),\qquad \mathbf{Sub}^\star(L):=\mathbf{Sub}^\star(\LinRel(L)),
+\]
+and likewise for $\mathbf{App}^\circ$, $\mathbf{Sub}^\circ$, $\mathbf{App}$ and $\mathbf{Sub}$.
+\end{definition}
+So $\mathbf{App}^\star(L)$ is the join of the Dowker complexes on $O$ of the positive and the negative relation, over their polar intersection relation, and $\mathbf{Sub}^\star(L)$ is the same on $I$. A simplex $\alpha\in\mathbf{App}^\star(L)$ splits as $\alpha=\alpha^+\sqcup\alpha^-$, one part possibly empty: a subnetwork whose common drivers excite $\alpha^+$ and inhibit $\alpha^-$. A simplex $\epsilon=\epsilon^+\sqcup\epsilon^-$ of $\mathbf{Sub}^\star(L)$ is instead a set of excitatory and inhibitory sources whose outputs converge on their common targets.
+
+All this talk of signs refers to what we call the valence sign $\sgn c_{io}(\mathbf{x})$, as opposed to the post-activation sign $\sgn\mathrm{act}_O(y_o)\in\{+,-,0\}$ of an output unit. Notice that $\LinRel(L;\mathbf{x})$ does not gate on $\mathrm{act}_O$: output rectification enters only through the input activation $\mathrm{act}_I$ of a downstream layer. Because $\pi_O:\mathbf{App}^\star(L)\to\mathbf{App}(L)$ is injective on each simplex (\cref{prop:valent_projection_fibration}), every simplex $\alpha=\alpha^+\sqcup\alpha^-\in\mathbf{App}^\star(L)$ has $\alpha^+\cap\alpha^-=\emptyset$ and so corresponds to a signed subset in $\{0,+,-\}^O$. Specifically, with the empty simplex included, $\AffComp^\star(L;\mathbf{x})$ is the union of the order ideals in $\{0,+,-\}^O$ generated by the sign vectors $\bigl(\sgn c_{io}(\mathbf{x})\bigr)_{o\in O}$ of the active input units $i\in I$ -- that is, the covectors of the hyperplane arrangement of rows of $W_L$ evaluated along the active signed coordinate axes $\sgn(\mathrm{act}_I(\mathbf{x}_i))\mathbf{e}_i$. This connects these constructions to oriented matroid covectors and the polar complex of \cite{itskov2019hyperplaneneuralcodespolar}.
+\begin{figure}[!ht]
+\centering
+\colorlet{cMix}{cPos!50!cNeg}
+\begin{tikzpicture}[
+    half/.style={draw=#1, fill=#1!22, line width=0.7pt},
+    polar/.style={draw=#1, fill=#1!7, line width=0.7pt},
+    lens/.style={fill=cMix!45},
+]
+% Every set is a circle in coordinates squeezed horizontally, so it prints as
+% an ellipse and the tubes stay tangent. Input units on the left, outputs on the right.
+% Top row: the two halves are the two valences. Bottom row: they are the two
+% directions (c) or the two inputs of a batch (d), and each polar there is itself
+% a mixed polar as in (a), hence the mixed colour.
+\begin{scope}[xscale=0.5]
+    % ---------- (a) polar of a mixed efferent simplex ----------
+    \polartube{cPos}{0}{1.7}{0.7}{8.4}{0.65}{1.15}
+    \polartube{cNeg}{0}{-1.7}{0.7}{8.4}{-0.65}{1.15}
+    \draw[polar=cPos] (8.4,0.65) circle[radius=1.15];
+    \draw[polar=cNeg] (8.4,-0.65) circle[radius=1.15];
+    \begin{scope}
+        \clip (8.4,0.65) circle[radius=1.15];
+        \fill[lens] (8.4,-0.65) circle[radius=1.15];
+    \end{scope}
+    \draw[cPos, line width=0.7pt] (8.4,0.65) circle[radius=1.15];
+    \draw[cNeg, line width=0.7pt] (8.4,-0.65) circle[radius=1.15];
+    \draw[half=cPos] (0,1.7) circle[radius=0.7];
+    \draw[half=cNeg] (0,-1.7) circle[radius=0.7];
+    \node at (0,1.7) {$\epsilon^+$};
+    \node at (0,-1.7) {$\epsilon^-$};
+    \node[above, text=cPos] at (8.4,1.8) {$\Aff^+(\epsilon^+)$};
+    \node[below, text=cNeg] at (8.4,-1.8) {$\Aff^-(\epsilon^-)$};
+    \fill (8.5,0) circle[radius=0.07];
+    \draw[line width=0.4pt] (8.5,0) -- (10.3,0) node[right, inner sep=2pt] {$\Aff(\epsilon)$};
+
+    % ---------- (b) polar of a mixed afferent simplex ----------
+    \polartube{cPos}{25.8}{1.7}{0.7}{17.4}{0.65}{1.15}
+    \polartube{cNeg}{25.8}{-1.7}{0.7}{17.4}{-0.65}{1.15}
+    \draw[polar=cPos] (17.4,0.65) circle[radius=1.15];
+    \draw[polar=cNeg] (17.4,-0.65) circle[radius=1.15];
+    \begin{scope}
+        \clip (17.4,0.65) circle[radius=1.15];
+        \fill[lens] (17.4,-0.65) circle[radius=1.15];
+    \end{scope}
+    \draw[cPos, line width=0.7pt] (17.4,0.65) circle[radius=1.15];
+    \draw[cNeg, line width=0.7pt] (17.4,-0.65) circle[radius=1.15];
+    \draw[half=cPos] (25.8,1.7) circle[radius=0.7];
+    \draw[half=cNeg] (25.8,-1.7) circle[radius=0.7];
+    \node at (25.8,1.7) {$\alpha^+$};
+    \node at (25.8,-1.7) {$\alpha^-$};
+    \node[above, text=cPos] at (17.4,1.8) {$\Eff^+(\alpha^+)$};
+    \node[below, text=cNeg] at (17.4,-1.8) {$\Eff^-(\alpha^-)$};
+    \fill (17.3,0) circle[radius=0.07];
+    \draw[line width=0.4pt] (17.3,0) -- (15.5,0) node[left, inner sep=2pt] {$\Eff(\alpha)$};
+
+    \begin{scope}[yshift=-7.1cm]
+        % ---------- (c) bidirectional ----------
+        \polartube{cMix}{0}{1.7}{0.7}{7.6}{0.65}{1.15}
+        \polartube{cMix}{0}{-1.7}{0.7}{7.6}{-0.65}{1.15}
+        \draw[polar=cMix] (7.6,0.65) circle[radius=1.15];
+        \draw[polar=cMix] (7.6,-0.65) circle[radius=1.15];
+        \begin{scope}
+            \clip (7.6,0.65) circle[radius=1.15];
+            \fill[lens] (7.6,-0.65) circle[radius=1.15];
+        \end{scope}
+        \draw[cMix, line width=0.7pt] (7.6,0.65) circle[radius=1.15];
+        \draw[cMix, line width=0.7pt] (7.6,-0.65) circle[radius=1.15];
+        \draw[half=cMix] (0,1.7) circle[radius=0.7];
+        \draw[half=cMix] (0,-1.7) circle[radius=0.7];
+        \node at (0,1.7) {$\fwd\epsilon$};
+        \node at (0,-1.7) {$\bwd\epsilon$};
+        \draw[line width=0.4pt] (-1.0,1.7) -- (-1.4,1.7) -- (-1.4,-1.7) -- (-1.0,-1.7);
+        \node[left, inner sep=2pt] at (-1.4,0) {$\epsilon$};
+        \node[above] at (8.0,1.8) {$\Aff_{L}(\fwd\epsilon)$};
+        \node[below] at (8.0,-1.8) {$\Aff_{\bwd L}(\bwd\epsilon)$};
+        \fill (7.7,0) circle[radius=0.07];
+        \draw[line width=0.4pt] (7.7,0) -- (9.5,0) node[right, inner sep=2pt] {$\Aff_{\bidir L}(\epsilon)$};
+        \node (aI) at (0,3.1) {$I$};
+        \node (aO) at (7.6,3.1) {$O$};
+        \draw[->, line width=0.4pt] ([yshift=3pt]aI.east) -- node[above, inner sep=2pt] {\small $L$} ([yshift=3pt]aO.west);
+        \draw[->, line width=0.4pt] ([yshift=-3pt]aO.west) -- node[below, inner sep=3pt] {\small $\bwd L$} ([yshift=-3pt]aI.east);
+
+        % ---------- (d) parametrized ----------
+        \polartube{cMix}{16.6}{1.7}{0.7}{24.2}{0.65}{1.15}
+        \polartube{cMix}{16.6}{-1.7}{0.7}{24.2}{-0.65}{1.15}
+        \draw[polar=cMix] (24.2,0.65) circle[radius=1.15];
+        \draw[polar=cMix] (24.2,-0.65) circle[radius=1.15];
+        \begin{scope}
+            \clip (24.2,0.65) circle[radius=1.15];
+            \fill[lens] (24.2,-0.65) circle[radius=1.15];
+        \end{scope}
+        \draw[cMix, line width=0.7pt] (24.2,0.65) circle[radius=1.15];
+        \draw[cMix, line width=0.7pt] (24.2,-0.65) circle[radius=1.15];
+        \draw[half=cMix] (16.6,1.7) circle[radius=0.7];
+        \draw[half=cMix] (16.6,-1.7) circle[radius=0.7];
+        \node at (16.6,1.7) {$\epsilon_{\mathbf x}$};
+        \node at (16.6,-1.7) {$\epsilon_{\mathbf x'}$};
+        \draw[line width=0.4pt] (15.6,1.7) -- (15.2,1.7) -- (15.2,-1.7) -- (15.6,-1.7);
+        \node[left, inner sep=2pt] at (15.2,0) {$(\beta,\epsilon)$};
+        \node[above] at (24.6,1.8) {$\Aff_{L(\mathbf x)}(\epsilon_{\mathbf x})$};
+        \node[below] at (24.6,-1.8) {$\Aff_{L(\mathbf x')}(\epsilon_{\mathbf x'})$};
+        \fill (24.3,0) circle[radius=0.07];
+        \draw[line width=0.4pt] (24.3,0) -- (26.1,0) node[right, inner sep=2pt] {$\Aff_{L(\beta)}(\epsilon)$};
+        \node (bI) at (16.6,3.1) {$I$};
+        \node (bO) at (24.2,3.1) {$O$};
+        \draw[->, line width=0.4pt] (bI) -- node[above, inner sep=2pt] {\small $L(\mathbf x),\ \mathbf x\in\beta$} (bO);
+    \end{scope}
+\end{scope}
+\end{tikzpicture}
+\label{fig:mixed_polar}
+\end{figure}
+
+In this section we consider a network consisting of an output-rectified first layer followed by an input-rectified layer, which we call a \textbf{single layer perceptron} or \textbf{SLP}. We denote the set of inputs by $\mathbf{X}$, and an input $\mathbf{x}\in\mathbf{X}$ indexes the dataset as well as being a vector of length $|I|$. We assume a classification task, with a function $\mathbf{X} \rightarrow \{1, \dots, |O|\}$ assigning to each input its class, so that a class corresponds to an output unit (logit).
+\paragraph{Bias.}
+\label{subsec:biased_linear_hinges}
+A bias vector $b$ on the outputs of a layer $L=(I,O,W_L,\mathrm{act}_I,\ReLU)$ is a parallel layer $B=(\{\bullet\},O,b,\mathbf 1,\ReLU)$ from a single unit $\bullet$ of constant activation $1$. It can be kept as a separate incoming branch, $P(\mathbf{x})=\{L(\mathbf{x}),B(\mathbf{x})\}$, or adjoined to $L$ as a column, $\widehat P(\mathbf{x})=\{\hat L(\mathbf{x})\}$ with $\hat{L}=\bigl(I\sqcup\{\bullet\},\, O,\, [W_L \mid b],\, \mathrm{act}_I,\, \ReLU\bigr)$. The two have the same subposition relation, so their distal complexes are isomorphic, and $\hat L(\mathbf{x})$ is the branch merge of $L(\mathbf{x})$ and $B(\mathbf{x})$, so their restricted proximal complexes are homotopy equivalent for any outgoing family (\cref{thm:prox_branch_merge}). This is what motivated the diagonal restriction on the proximal construction. The networks below have no bias.
+
+\subsection{Gauge}
+\label{sec:gauge}
+Different parameters can compute the same network, and two such redundancies of a rectified network with a softmax head are standard. ReLU is positively homogeneous, which gives the \textbf{rescale symmetry} of the hidden units~\cite{NEYSHABUR_PATH_SGD,DINH_SHARP_MINIMA}, and the softmax is unchanged when the same number is added to every logit, which gives the \textbf{translation symmetry} of the head~\cite{KUNIN_NEURAL_MECHANICS}. A third, the \textbf{input translation}, comes from the one-hot input encoding of the group composition task. Each is the action of a group on the parameters. As in physics, a choice of one representative in every orbit is a \textbf{gauge}, a rule that makes the choice is a \textbf{gauge fixing}, and a quantity constant on the orbits is \textbf{gauge-invariant}. The complexes are invariant under rescaling but not under the two translations.
+
+\paragraph{Rescaling.}
+\label{sec:rescaling}
+$\ReLU(ct)=c\ReLU(t)$ for $c>0$, so a hidden unit can be scaled up on its way in and down on its way out without changing what the network computes. A \textbf{rescaling} is a family $c=(c_z)$ of positive reals on the rectified hidden units, extended by $c_z=1$ on the inputs, the constant units and the outputs. It acts on the weight from a unit $x$ to a unit $z$ by $W[z,x]\mapsto c_z\,W[z,x]\,c_x^{-1}$ and multiplies every activation by the factor of its unit. The factors are positive, so at every input the valence relations, their polars, and every complex built from them are unchanged, and the contribution $\act(x)W[z,x]$ of an incidence is multiplied by $c_z$.
+
+\paragraph{Head translation.}
+\label{subsec:centring}
+Let the outputs $O$, with $|O|\geq2$, be the unrectified logits of a softmax head, and let the loss depend on the logits only through the probabilities. For every unit $x$ that feeds the logits, the constant unit included, write $W_O[\cdot,x]\in\mathbb R^O$ for its weights onto them.
+\begin{definition}[Translation and Centring]
+\label{def:centring}
+A \textbf{translation} of the head is a family $k=(k_x)$ of reals on the units that feed the logits, acting by $W_O[o,x]\mapsto W_O[o,x]+k_x$ for every $o\in O$. The head is \textbf{centred} if $\sum_{o\in O}W_O[o,x]=0$ for every $x$, and its \textbf{centring} replaces every $W_O[o,x]$ by $W_O[o,x]-\frac1{|O|}\sum_{o'\in O}W_O[o',x]$.
+\end{definition}
+\paragraph{Input translation.}
+\label{subsec:input_translation}
+Let the input units be two blocks $I=I_L\sqcup I_R$ of equal size, let every input be the sum of the indicators of one unit $a\in I_L$ and one unit $b\in I_R$, as in \cref{subsec:group_composition}, and let the first layer have no bias. A \textbf{translation} of the input is a family $k=(k_y)$ of reals on the hidden units, acting on the row of $y$ by
+\[
+W[y,a]\longmapsto W[y,a]-k_y\quad(a\in I_L),\qquad W[y,b]\longmapsto W[y,b]+k_y\quad(b\in I_R).
+\]
+Write $\mu_L(y)$ and $\mu_R(y)$ for the means of the row of $y$ over the two blocks.
+\begin{proposition}[Input Translation]
+\label{prop:input_translation}
+\begin{enumerate}
+    \item A translation changes no pre-activation $W[y,a]+W[y,b]$, at any input $(a,b)$, and no other change of the first layer has this property.
+    \item It fixes $\mu_L+\mu_R$, the mean pre-activation of $y$ over all inputs. Every orbit contains exactly one row with $\mu_L=\mu_R$, which has the least sum of squared weights in its orbit, and rescaling preserves this condition. In this row $W[y,a]$ is the mean pre-activation of $y$ over the inputs with left unit $a$, less half its mean over all inputs.
+    \item A translation can change the sign of a weight, so the valence relations of the first layer, and the complexes built from them, depend on its gauge.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) The two shifts cancel at every pair $(a,b)$. The inputs span the hyperplane $\sum_{I_L}x=\sum_{I_R}x$, and a change of a row that vanishes on it is a multiple of $(\mathbf 1_{I_L},-\mathbf 1_{I_R})$. (2) The means become $\mu_L-k_y$ and $\mu_R+k_y$, and the sum of squares of the row is quadratic in $k_y$ with its minimum at $k_y=\tfrac12(\mu_L-\mu_R)$. The mean pre-activation at left unit $a$ is $W[y,a]+\mu_R$, and $\mu_R$ is then half the mean over all inputs. (3) The row $(3,1\mid-1,-1)$ has equal means after $k_y=\tfrac32$, as $(\tfrac32,-\tfrac12\mid\tfrac12,\tfrac12)$.
+\end{proof}
+\subsection{Filtrations}
+To have any hope of robust measures we'll need to apply TDA and in particular dress the complexes in filtrations. We haven't spoken of these yet so we briefly recall basic ideas, see the references for details.
+\begin{definition}[Filtered Valent Relation]
+\label{def:weighted_valent}
+A \textbf{filtered relation} is a relation $R\subseteq X\times Y$ with a \textbf{weight} $\varphi:R\to(0,\infty)$. Its \textbf{level relation} at $t>0$ is the relation
+\[
+R_t^v:=\{r\in R\mid\varphi(r)\geq t\}.
+\]
+We extend $\varphi$ by $0$ to $X\times Y$ when comparing weights on different relations.
+\end{definition}
+For $s\geq t$ we have $R_s^v\subseteq R_t^v$ for every $v$, and $R_t=R$ for $t\leq\min\varphi$. Every construction of \cref{chap:relations} is monotone in the relation, so each becomes a filtered complex.
+\begin{proposition}[Levelwise Constructions]
+\label{prop:levelwise}
+Let $R\subseteq R'$ be valent relations on the same sets with $R^v\subseteq R'^v$ for all $v$. Then $\mathbf{App}^\star$, $\mathbf{Sub}^\star$, $\mathbf{App}^\circ$, $\mathbf{Sub}^\circ$, $\mathbf{App}$ and $\mathbf{Sub}$ of $R$ are subcomplexes of those of $R'$. For hinges with branchwise inclusions the same holds for $\mathbf{Dist}^{\diamond}$ and $\mathbf{Prox}^{\diamond}$, $\diamond\in\{\times,\star\}$. Consequently a filtration on every primitive relation of a hinge gives filtered complexes
+\[
+t\longmapsto\mathbf{Dist}^{\diamond}(P_t,Q_t),\qquad t\longmapsto\mathbf{Prox}^{\diamond}(P_t,Q_t),
+\]
+decreasing in $t$ and equal to the unfiltered complexes for small $t$. In a Dowker complex of a filtered relation a simplex $\sigma$ enters at the level
+\[
+f(\sigma)=\max_{w}\ \min_{u\in\sigma}\varphi(u,w),
+\]
+the maximum taken over witnesses $w$ in the polar of $\sigma$.
+\end{proposition}
+\begin{proof}
+A witness for a simplex in $R$ is a witness in $R'$. The proximal fibers $\mathbf{App}^\star(H(A,B))$ are Dowker complexes of relations that grow with the branches, and the restriction maps commute with the inclusions.
+\end{proof}
+The Dowker equivalences are natural in inclusions of relations (\cref{thm:functorial_dowker}), so the two sides of every duality square give isomorphic persistence modules \cite{CHOWDHURY_MEMOLI_DOWKER}.
+\begin{definition}[Layer Weight]
+\label{def:layer_weights}
+On the incidences of $\LinRel(L;\mathbf x)$ the \textbf{weight} is $\varphi^{W}(i,o):=|c_{io}(\mathbf x)|$. Its \textbf{sup normalisation} is $\varphi^{W}(i,o)/\sup_{\mathbf x\in\mathbf X,\,i'\in I}|c_{i'o}(\mathbf x)|$.
+\end{definition}
+The sup normalised weight is invariant under rescaling, which multiplies every contribution to $o$ by the same factor.
+
+\subsection{The Composition Task}
+\label{subsec:group_composition}
+Let $G$ be a finite group. The networks of \cite{CHUGHTAI_UNIVERSALITY,STANDER_COSETS,WU_UNIFYING} learn the group multiplication with single layer perceptrons. We omit bias, resulting in
+\[
+L_1=(I,Y,W_1,\mathbf 1,\ReLU),\qquad L_2=(Y,Z,W_2,\ReLU,\mathbf 1),
+\]
+with input units $I=G_L\sqcup G_R$ two tagged copies of $G$, output units $Z=G$, and input set $\mathbf{X}= G\times G$ presented as the sum of the indicators of $a\in G_L$ and $b\in G_R$ (one-hot). The class of $(a,b)$ is of course $ab$. Write $W_1=[\,W_L\mid W_R\,]$, so that at the input $(a,b)$ a hidden unit $y$ receives the contributions
+\[
+c_L=W_L[y,a],\qquad c_R=W_R[y,b],
+\]
+and its pre-activation is $c_L+c_R$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+    ambient/.style={draw=cStd, fill=white, line width=0.6pt},
+    polar/.style={draw=#1, fill=#1!22, line width=0.7pt},
+    unit/.style={circle, fill, inner sep=1.1pt},
+]
+\begin{scope}[xscale=0.5]
+    % ambient sets
+    \draw[ambient] (0,1.6) circle[radius=1.4];
+    \draw[ambient] (0,-1.6) circle[radius=1.4];
+    \draw[ambient] (9,0) circle[radius=1.2];
+    \draw[ambient, fill=cStd!14] (18,0) circle[radius=2.3];
+    % the two excitatory cones into y and the inhibitory cone out of it
+    \polartube{cPos}{0.4}{1.6}{0.85}{9}{0}{0}
+    \polartube{cPos}{0.4}{-1.6}{0.85}{9}{0}{0}
+    \polartube{cNeg}{9}{0}{0}{18.3}{-1.05}{1.0}
+    % polars of y
+    \draw[polar=cPos] (0.4,1.6) circle[radius=0.85];
+    \draw[polar=cPos] (0.4,-1.6) circle[radius=0.85];
+    \draw[polar=cNeg] (18.3,-1.05) circle[radius=1.0];
+    \node at (0.4,2.0) {$U_L$};
+    \node at (0.4,-1.2) {$U_R$};
+    \node at (18.3,-1.05) {$O^-$};
+    \node at (18,1.35) {$U_L\cdot U_R$};
+    % one input and its product
+    \node[unit, label={[inner sep=1.5pt]right:$a$}] at (0.05,1.15) {};
+    \node[unit, label={[inner sep=1.5pt]right:$b$}] at (0.05,-2.05) {};
+    \node[unit, label={[inner sep=1.5pt]right:$ab$}] at (17.3,0.55) {};
+    % the hidden unit
+    \node[unit, label={[inner sep=1.5pt]above right:$y$}] at (9,0) {};
+    \node[unit, fill=cStd!50] at (9,0.75) {};
+    \node[unit, fill=cStd!50] at (9,-0.75) {};
+    \node[text=cPos] at (3.2,1.08) {$+$};
+    \node[text=cPos] at (3.2,-1.08) {$+$};
+    \node[text=cNeg] at (14.6,-0.63) {$-$};
+    \node[left, text=cStd] at (-1.4,1.6) {$G_L$};
+    \node[left, text=cStd] at (-1.4,-1.6) {$G_R$};
+    % layers
+    \node (hI) at (0,3.75) {$I=G_L\sqcup G_R$};
+    \node (hY) at (9,3.75) {$Y$};
+    \node (hZ) at (18,3.75) {$Z=G$};
+    \draw[->, line width=0.4pt] (hI) -- node[above, inner sep=2pt] {\small $L_1$} (hY);
+    \draw[->, line width=0.4pt] (hY) -- node[above, inner sep=2pt] {\small $L_2$} (hZ);
+\end{scope}
+\end{tikzpicture}
+\caption{The idealized hinge at a hidden unit $y$ of a trained network. At an input $(a,b)$ with $a\in U_L$ and $b\in U_R$ the unit is excited from both sides and inhibits the logits in $O^-$, none of which is the product $ab$: $O^-\cap(U_L\cdot U_R)=\emptyset$. The picture is drawn for $O^-=G\setminus(U_L\cdot U_R)$, the shaded complement, which is the case for most units. For the ideal unit, $U_L=x\mathsf Kc^{-1}$, $U_R=b_0\mathsf K$ and $G\setminus(U_L\cdot U_R)=x\mathsf K$ under the transitivity hypothesis.}
+\label{fig:hinge_polars}
+\end{figure}
+Unless stated otherwise the networks below are perceptrons with $128$ hidden units, trained with the hyperparameters of \cite{CHUGHTAI_UNIVERSALITY} (weight decay $1$, $40\%$ of the pairs for training, $250{,}000$ full-batch steps), which generalise after a period of memorisation. The controls were trained without weight decay and do not generalise.
+
+\subsubsection{One-hot Encoded Reductions}
+\label{subsec:one_hot}
+A linear valence relation depends on the input only through the signs of the input activations. When the inputs are indicator vectors that dependence is a restriction of a single valent relation read off the weights, and the complexes of \cref{chap:relations} reduce to complexes of that relation and of the incidence of input units in inputs.
+\begin{definition}[Weight Relation]
+\label{def:weight_relation}
+The \textbf{weight relation} of a layer $L=(I,O,W_L,\mathrm{act}_I,\mathrm{act}_O)$ is the valent relation $\mathcal W(L)=\mathcal W^+(L)\,\dot\cup\,\mathcal W^-(L)\subseteq I\times O$ with
+\[
+\mathcal W^{\pm}(L):=\{(i,o)\in I\times O\mid \pm W_L[o,i]>0\},
+\]
+filtered by $\varphi(i,o):=|W_L[o,i]|$. For $S\subseteq I$ write $\mathcal W(L)|_S:=\mathcal W(L)\cap(S\times O)$ for its restriction, valent and filtered by restriction.
+\end{definition}
+It does not depend on an input, and unlike $\LinRel(L;\mathbf x)$ it sees every input unit.
+\begin{definition}[One-hot Encoded Layer]
+\label{ass:one_hot}
+A layer $L$ is \textbf{one-hot encoded} if: the input units are unrectified, $\mathrm{act}_I=\mathbf 1$, and every input is the indicator of a set of input units: there is a map $S:\mathbf X\to\mathcal P(I)$ with $\mathbf x=\mathbf 1_{S(\mathbf x)}$. We call $S(\mathbf x)$ the \textbf{active units} of $\mathbf x$, and for a batch $\beta$ put
+\[
+S(\beta):=\bigcap_{\mathbf x\in\beta}S(\mathbf x),\qquad
+S_\cup(\beta):=\bigcup_{\mathbf x\in\beta}S(\mathbf x).
+\]
+The \textbf{support relation} of a batch $\mathbf B$ is $\mathcal S_{\mathbf B}:=\{(i,\mathbf x)\in I\times\mathbf B\mid i\in S(\mathbf x)\}$, and $\mathbf B$ \textbf{covers} $I$ if $S_\cup(\mathbf B)=I$.
+\end{definition}
+No block structure on $I$ is assumed. Positive multiplicities, $\mathbf x=\sum_k\mathbf 1_{i_k}$ with repetitions, would change none of the relations below, only the weights, by the multiplicity of the input unit.
+\begin{lemma}[Restriction]
+\label{lem:one_hot_restriction}
+Under \cref{ass:one_hot}, for every input $\mathbf x$ and batch $\beta$,
+\[
+\LinRel(L;\mathbf x)=\mathcal W(L)|_{S(\mathbf x)},\qquad
+\LinRel(\beta)=\mathcal W(L)|_{S(\beta)},\qquad
+\bigcup_{\mathbf x\in\mathbf B}\LinRel(L;\mathbf x)=\mathcal W(L)|_{S_\cup(\mathbf B)},
+\]
+valence by valence and with $\varphi^W=\varphi$ on every incidence. In particular the union over a covering batch is $\mathcal W(L)$, and the sup normalisation of \cref{def:layer_weights} divides by $\max_{i\in I}|W_L[o,i]|$.
+\end{lemma}
+\begin{proof}
+The activation of $i$ at $\mathbf x$ is $1$ on $S(\mathbf x)$ and $0$ off it, so the contribution $c_{io}(\mathbf x)$ is $W_L[o,i]$ or $0$. Batch refinement intersects over $\beta$ and the union is taken incidence by incidence.
+\end{proof}
+Write $\mathcal W:=\mathcal W(L)$, $\pi$ for the untagging projections, and for a simplex $\alpha\in\mathbf{App}^\star(\mathcal W)$ write $U(\alpha)\subseteq I$ for its witnesses, the input units incident to every tagged output of $\alpha$ in its valence.
+\begin{proposition}[One-hot Reductions]
+\label{prop:one_hot_reductions}
+Under \cref{ass:one_hot}, let $\mathbf B\subseteq\mathbf X$ be a batch.
+\begin{enumerate}
+    \item $\displaystyle\bigcup_{\mathbf x\in\mathbf B}\mathbf{App}^\star(L;\mathbf x)=\mathbf{App}^\star\bigl(\mathcal W|_{S_\cup(\mathbf B)}\bigr)$, which is $\mathbf{App}^\star(\mathcal W)$ when $\mathbf B$ covers $I$. The same holds at every level $t$ of $\varphi$.
+    \item $\displaystyle\bigcup_{\mathbf x\in\mathbf B}\mathbf{Sub}^\star(L;\mathbf x)=\{\sigma\in\mathbf{Sub}^\star(\mathcal W)\mid\pi(\sigma)\in\mathcal D_{\mathcal S_{\mathbf B}}(I)\}$: the simplices of the weight relation whose input units are active together at some input of $\mathbf B$. The batch complex $\mathbf{Dist}^\star(\{L\},\emptyset;\mathbf B)$ is homotopy equivalent to this union.
+    \item The projection $\int_{\Delta\mathbf B}\mathbf{App}^\star(L(\beta))\to\bigcup_{\mathbf x\in\mathbf B}\mathbf{App}^\star(L;\mathbf x)$ forgetting $\beta$ has over $\alpha$ the fibre
+    \[
+    \bigcup_{i\in U(\alpha)}\Delta\{\mathbf x\in\mathbf B\mid i\in S(\mathbf x)\}
+    =\mathcal D_{\mathcal S_{\mathbf B}\cap(U(\alpha)\times\mathbf B)}(\mathbf B),
+    \]
+    homotopy equivalent by Dowker duality to the complex of the sets of witnesses of $\alpha$ that are active together at an input of $\mathbf B$. It is contractible when one input contains $U(\alpha)$, and need not be otherwise.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By \cref{lem:one_hot_restriction} every complex involved is a complex of a restriction of $\mathcal W$ on the input side, which leaves the polars of output simplices unchanged among the units that remain.
+
+(1) A simplex $\alpha\in\mathbf{App}^\star(L;\mathbf x)$ has a witness in $S(\mathbf x)$, and conversely a witness $i\in S_\cup(\mathbf B)$ of $\alpha$ in $\mathcal W$ lies in some $S(\mathbf x)$, $\mathbf x\in\mathbf B$. A witness needs to be present at one input only, which is why the union is again a complex of one relation. Levels are preserved since $\varphi^W=\varphi$.
+
+(2) $\sigma\in\mathbf{Sub}^\star(\mathcal W|_{S(\mathbf x)})$ exactly when $\sigma\in\mathbf{Sub}^\star(\mathcal W)$ and $\pi(\sigma)\subseteq S(\mathbf x)$, as the common target of $\sigma$ is unaffected by the restriction. For the batch complex, $\mathbf{Dist}^\star(\{L\},\emptyset)\cong\mathbf{Sub}^\star(L)$, so its cells are the pairs $(\beta,\sigma)$ with $\sigma$ in the union and $\beta\subseteq\mathbf B_\sigma:=\{\mathbf x\in\mathbf B\mid\pi(\sigma)\subseteq S(\mathbf x)\}$, a nonempty set. Exchanging the two factors presents it as the Grothendieck construction over the union of $\sigma\mapsto\Delta\mathbf B_\sigma$, with inclusions as restriction maps. Every fibre is a full simplex, so by Thomason's theorem it is homotopy equivalent to the base.
+
+(3) The cell $(\beta,\alpha)$ exists exactly when some witness of $\alpha$ lies in $S(\beta)$, that is when $\beta\subseteq\{\mathbf x\mid i\in S(\mathbf x)\}$ for some $i\in U(\alpha)$.
+\end{proof}
+\begin{remark}
+The witness of an output simplex is a single input unit, so the output side reduces to the weight relation without reference to the inputs, while on the input side the inputs enter only through the Dowker complex $\mathcal D_{\mathcal S}(I)$ of the support relation, a complex on the input units that records which are active together. For a one-hot encoding of $k$ tokens, $\mathcal D_{\mathcal S}(I)$ is $(k-1)$-dimensional.
+\end{remark}
+\paragraph{The composition task.} For $L_1$ of \cref{subsec:group_composition} the active units of $(a,b)$ are $S(a,b)=\{a_L,b_R\}$, and $\mathbf X=G\times G$ covers $I=G_L\sqcup G_R$. Every pair $\{a_L,b_R\}$ is active together at exactly one input and no two units of one block are, so $\mathcal D_{\mathcal S_{\mathbf X}}(I)$ is the complete bipartite graph $K_{G_L,G_R}$. By \cref{prop:one_hot_reductions}:
+\begin{enumerate}
+    \item $\bigcup_{\mathbf x}\mathbf{Sub}^\star(L_1;\mathbf x)$, and up to homotopy the batch complex $\mathbf{Dist}^\star(\{L_1\},\emptyset;\mathbf X)$, is the bipartite graph on $(G_L\sqcup G_R)\times\{+,-\}$ with an edge between $(a_L,s)$ and $(b_R,s')$ when some hidden unit $y$ has $s\,W_1[y,a_L]>0$ and $s'\,W_1[y,b_R]>0$. It has homology in degrees $0$ and $1$ only.
+    \item $\bigcup_{\mathbf x}\mathbf{App}^\star(L_1;\mathbf x)=\mathbf{App}^\star(\mathcal W(L_1))$, the complex on tagged hidden units of the weights alone.
+\end{enumerate}
+The blocks enter only as a choice of branches. Restricting the weight relation to the two blocks gives the incoming family
+\[
+R_L:=\mathcal W(L_1)|_{G_L},\qquad R_R:=\mathcal W(L_1)|_{G_R},
+\]
+whose branch merge is $\mathcal W(L_1)$ again, so $\mathbf{App}^\star(\mathcal W(L_1))=\mathbf{App}^\star(R_L)\cup\mathbf{App}^\star(R_R)\simeq\mathbf{Prox}^\star(\{R_L,R_R\},\emptyset)$ by \cref{thm:prox_branch_merge}. The fibre of this proximal complex over both branches is the one complex that sees the split.
+\begin{definition}[Polars and Weight Complexes]
+\label{def:weight_complex}
+Let $R_L^t$, $R_R^t$ be the level relations at $t\in(0,1]$ of $R_L$, $R_R$ for the normalised weight $\varphi/\max_{i\in I}|W_1[y,i]|$. For a sign $s\in V=\{+,-\}$ the \textbf{polars} of a hidden unit $y$ at level $t$ are its sets of witnesses in valence $s$,
+\[
+U_{L}^{s,t}(y)=\Bigl\{a\in G\Bigm|\frac{s\,W_1[y,a_L]}{\max_{i\in I}|W_1[y,i]|}\geq t\Bigr\},\qquad
+U_{R}^{s,t}(y)=\Bigl\{b\in G\Bigm|\frac{s\,W_1[y,b_R]}{\max_{i\in I}|W_1[y,i]|}\geq t\Bigr\}.
+\]
+The \textbf{weight complexes} of the left and right inputs are $\mathbf{App}^\star(R_L^t)$ and $\mathbf{App}^\star(R_R^t)$, the nerves of the nonempty left and right polars, indexed by tagged hidden units $(y,s)$.
+\end{definition}
+The signs depend on the input translation gauge (\cref{prop:input_translation}), with $\mu_L$ and $\mu_R$ the means of the row of $y$ in $W_1$ over $G_L$ and over $G_R$. We use the weights as trained. The trained networks are already in the equal-means gauge, with zero mean pre-activation: in each of the $23$ networks on $S_5$ the median unit has $|\mu_L-\mu_R|$ and $|\mu_L+\mu_R|$ below $10^{-3}$ of its largest weight, and fixing the gauge changes the left polars of at most $3$ of the $128$ units at level $0.9$. The controls are not. Their median unit has $|\mu_L-\mu_R|$ between $0.07$ and $0.14$ of its largest weight and $|\mu_L+\mu_R|$ between $0.3$ and $1.4$. Fixing their gauge changes their Betti numbers, for instance $(9,10,0,0)$ to $(12,7,0,0)$, but not the share of polars that are cosets (a median of $4\%$) or of units with polars of both signs (at most $3\%$).
+
+
+
+
+\subsection{The $\rho$-set form of a hidden unit}
+\label{subsec:rho_sets}
+We briefly summarize the closed form of an ideal trained unit described in \cite{WU_UNIFYING}. It unifies two earlier observations, coset concentration \cite{STANDER_COSETS} and irrep sparsity \cite{CHUGHTAI_UNIVERSALITY}: a function on $G$ that has both properties is a \textbf{projected $\rho$-set}, a function $g\mapsto\hat a^\intercal\rho(g)\hat b$ for an irrep $\rho$ and a vector $\hat b$ in a $\rho$-set (defined below) with nontrivial stabiliser \cite[\S6.3]{WU_UNIFYING}. We use the notation of \cref{subsec:group_composition}, with $W_2[z,y]$ the weight from the hidden unit $y$ to the logit $z$.
+\begin{observation}[Coset Concentration \cite{STANDER_COSETS}]
+For each hidden unit $y\in Y$ there are a subgroup $H_y\leq G$ and an element $g_y\in G$ such that the left weights are approximately constant on the right cosets of $H_y$ and the right weights on the left cosets of the conjugate subgroup $K_y=g_yH_yg_y^{-1}$:
+\[
+gg'^{-1}\in H_y\implies W_L[y,g]\approx W_L[y,g'],\qquad g^{-1}g'\in K_y\implies W_R[y,g]\approx W_R[y,g'].
+\]
+So the pre-activation $W_L[y,a]+W_R[y,b]$ is approximately constant on the double cosets $H_y\backslash G/K_y$, and it is further observed that
+\[
+W_L[y,a]+W_R[y,b]\approx0\iff ab\in H_yg_y^{-1}.
+\]
+\end{observation}
+\begin{observation}[Irrep Sparsity \cite{CHUGHTAI_UNIVERSALITY}]
+For each $y\in Y$ there are a real irreducible representation $\rho_y:G\to GL(d_y,\mathbb R)$ and $A_y,B_y,C_y\in\mathbb R^{d_y\times d_y}$ such that
+\[
+W_L[y,a]\approx\operatorname{tr}(\rho_y(a)A_y),\qquad W_R[y,b]\approx\operatorname{tr}(\rho_y(b)B_y),\qquad W_2[z,y]\approx\operatorname{tr}(\rho_y(z)C_y).
+\]
+\end{observation}
+Thus the hidden layer of such a trained network is partitioned by a set of irreps of $G$, $Y=\dot{\cup}_\rho Y_\rho$. Then \cite{WU_UNIFYING} observe further structure, assuming every irrep of $G$ is real, as for $S_n$: the three matrices are of rank one and $C_y$ is the product of the other two.
+\begin{enumerate}
+	\item $C_y\approx r_yB_yA_y$ for some $r_y>0$.
+	\item With $s_y,r_y>0$ and unit vectors $\hat a_y,\hat b_y,\hat c_y\in\mathbb R^{d_y}$,
+	\[
+	A_y\approx s_y\hat a_y\hat b_y^\intercal,\qquad B_y\approx s_y\hat c_y\hat a_y^\intercal,\qquad C_y\approx r_ys_y^2\,\hat c_y\hat b_y^\intercal.
+	\]
+\end{enumerate}
+For a fixed irrep $\rho$:
+\begin{enumerate}[resume]
+	\item On a single-line circuit $\hat a_y$ lies on one line $\pm\hat a_\rho$, so $\hat a_y\approx\sigma_y\hat a_\rho$ with $\sigma_y\in\{+,-\}$.
+	\item $\{\hat b_y\}_{y\in Y_\rho}\approx\{-\hat c_y\}_{y\in Y_\rho}$.
+	\item The set $\{\hat b_y\}_{y\in Y_\rho}$ is partitioned as $\dot\cup_q\mathcal B_{\rho,q}$ so that $\hat b_y$ and $-\hat c_y$ lie in the same part for each $y$, and $\rho$ permutes each part. A finite set of vectors permuted by $\rho$ is a \textbf{$\rho$-set}. We write $Y_{\rho,q}$ for the units with $\hat b_y\in\mathcal B_{\rho,q}$. It follows that $Y_\rho = \dot{\cup}Y_{\rho, q}$. When $-\mathcal B_{\rho,q}=\mathcal B_{\rho,q}$ (as for sign and sign-standard on $S_5$), negating $(\hat b_y,\hat c_y)\mapsto(-\hat b_y,-\hat c_y)$ absorbs $\sigma_y=-$ into $\sigma_y=+$; when $-\mathcal B_{\rho,q}\neq\mathcal B_{\rho,q}$ (as for standard, \texttt{5d-0} and \texttt{5d-1}), the two rays $\pm\hat a_\rho$ cannot be identified.
+	\item For each $q$ and each ray $\sigma\in\{+,-\}$ there is $c_{\rho,q,\sigma}\geq0$ such that for every pair $\hat b,\hat b'\in\mathcal B_{\rho,q}$
+	\[
+	\sum_{y\in Y_{\rho,q}}s_y^3r_y\,\mathbf 1\{\sigma_y=\sigma,\ \hat b_y=\hat b,\ \hat c_y=-\hat b'\}\approx c_{\rho,q,\sigma}.
+	\]
+\end{enumerate}
+Note that \cite{WU_UNIFYING} state (3) and (6) with one vector $\hat a_\rho$ and a signed scale $s_y\in\mathbb R$ summed as $s_y^3r_y$, which implicitly treats $\ReLU$ as odd. Because $\ReLU(-u)\neq-\ReLU(u)$ while $C_y$ depends on $s_y^2>0$, opposite rays $\pm\hat a_\rho$ on a non-antipodal $\rho$-set form two distinct oriented circuits that add rather than merge. Writing $\hat b'_y:=-\hat c_y$, items (1)--(5) say that a unit of $Y_{\rho,q}$ has
+\[
+W_L[y,a]=\sigma_ys_y\,\hat b_y^\intercal\rho(a)\hat a_\rho,\qquad
+W_R[y,b]=-\sigma_ys_y\,\hat a_\rho^\intercal\rho(b)\hat b'_y,\qquad
+W_2[z,y]=-r_ys_y^2\,\hat b_y^\intercal\rho(z)\hat b'_y,
+\]
+so its contribution to the logit $z$ at the input $(a,b)$ is
+\[
+W_2[z,y]\ReLU\bigl(W_L[y,a]+W_R[y,b]\bigr)=-r_ys_y^3\,\hat b_y^\intercal\rho(z)\hat b'_y\,\ReLU\bigl(\sigma_y(\hat b_y^\intercal\rho(a)\hat a_\rho-\hat a_\rho^\intercal\rho(b)\hat b'_y)\bigr).
+\]
+Item (6) makes the total coefficient of every pair $(\hat b,\hat b')$ on ray $\sigma$ equal to $c_{\rho,q,\sigma}$, so the units of $Y_{\rho,q}$ together contribute
+\[
+f_{\rho,q}(z\mid a,b)=-\sum_{\sigma\in\{+,-\}}c_{\rho,q,\sigma}\sum_{\hat b,\hat b'\in\mathcal B_{\rho,q}}\hat b^\intercal\rho(z)\hat b'\,\ReLU\bigl(\sigma(\hat b^\intercal\rho(a)\hat a_\rho-\hat a_\rho^\intercal\rho(b)\hat b')\bigr).
+\]
+The upshot is a closed form in which the argument of the ReLU does not depend on the input. Taking $\rho$ orthogonal, the substitution $\hat b\mapsto\rho(a)\hat b$, $\hat b'\mapsto\rho(b)^{-1}\hat b'$ permutes $\mathcal B_{\rho,q}$, and
+\[
+\begin{aligned}
+f_{\rho,q}(z\mid a,b)
+&=-\sum_{\sigma\in\{+,-\}}c_{\rho,q,\sigma}\sum_{\hat b,\hat b'\in\mathcal B_{\rho,q}}\hat b^\intercal\rho(a^{-1}zb^{-1})\hat b'\,\ReLU\bigl(\sigma\hat a_\rho^\intercal(\hat b-\hat b')\bigr)\\
+&=-\Bigl\langle\rho(a^{-1}zb^{-1}),\ \sum_{\sigma\in\{+,-\}}\sum_{\hat b,\hat b'\in\mathcal B_{\rho,q}}c_{\rho,q,\sigma}\ReLU\bigl(\sigma\hat a_\rho^\intercal(\hat b-\hat b')\bigr)\,\hat b\hat b'^\intercal\Bigr\rangle,
+\end{aligned}
+\]
+with $\langle\cdot,\cdot\rangle$ the Frobenius inner product. The logit therefore depends on the input and the class only through $a^{-1}zb^{-1}$, which is $e$ exactly when $z=ab$; the terms with $\hat b=\hat b'$, where $\hat b^\intercal\rho(e)\hat b'$ is largest, vanish. Wu et al.\ call such a function \textbf{bi-equivariant}. For the sign irrep ($\mathcal B=\{\pm1\}$) a network with an output bias can drop two of the four cells and cancel the resulting linear $\pm\sgn(z)$ term in the bias \cite[\S4.2]{WU_UNIFYING}. Our networks have no bias, and we have not checked how they cancel this term.
+
+This allows them to formally prove bounds on correctness, under these assumptions. In doing so they find two main failure modes where the trained networks do not fit the assumptions, which they call $\hat a$-bad and $\rho$-bad. In the first, the directions $\pm\hat a_y$ are not constant over the pairs $(\hat b,\hat b')$ of a $\rho$-set, so the change of variables leaves a dependence on the input inside the ReLU. In the second, not every pair $(\hat b,\hat b')$ occurs among the units, so the double sum is incomplete; on a non-antipodal $\rho$-set we distinguish missing an unsigned pair $(\hat b,\hat b')$ altogether ($\rho$-bad) from covering all unsigned pairs while leaving one of the two active rays $\pm\hat a_\rho$ incomplete ($\rho_\pm$-bad).
+
+\subsection{Chessboard Complexes}
+\label{subsec:chessboard}
+From here on the terminology, notation, and organization of results is LLM driven. The complexes of the next subsections on the symmetric groups are pieces of a classical family. We recall the definitions and the facts we use, following the survey \cite{WACHS_BOUNDED_DEGREE}, where the proofs and the history can be found. Chessboard complexes were introduced by Garst, and the connectivity bound below is from \cite{BLVZ_CHESSBOARD}.
+\begin{definition}[Chessboard Complex]
+\label{def:chessboard}
+Let $m,n\geq1$. The \textbf{chessboard complex} $M_{m,n}$ is the simplicial complex on the squares $[m]\times[n]$ of an $m\times n$ board whose simplices are the sets of squares no two of which share a row or a line, the placements of non-attacking rooks. More generally, for a \textbf{board} $B\subseteq[m]\times[n]$, the chessboard complex of $B$ is the induced subcomplex
+\[
+M(B):=\{\sigma\in M_{m,n}\mid\sigma\subseteq B\}.
+\]
+\end{definition}
+Equivalently, $M_{m,n}$ is the complex of matchings of the complete bipartite graph $K_{m,n}$, with edges as vertices, and the independence complex of the rook's graph $K_m\,\square\,K_n$. It is a flag complex: a set of squares is a simplex as soon as every two of them are. A simplex of $k$ squares is an injective partial function from $k$ rows to the lines, so
+\[
+\dim M_{m,n}=\min(m,n)-1,\qquad
+f_{k-1}(M_{m,n})=\binom mk\binom nk\,k!,
+\]
+and the link of a square $(i,j)$ is the chessboard complex of the board with row $i$ and line $j$ removed, a copy of $M_{m-1,n-1}$. The complex of a board $B$ is $M_{m,n}$ restricted to $B$, so $M(B)=M_{m,n}$ for the full board and $M(B)$ is the discrete set of the squares of $B$ when $B$ lies in one row or one line.
+\begin{example}
+$M_{1,n}$ is $n$ points. $M_{2,2}$ is two disjoint edges, the two diagonals of the board, and $M_{2,3}$ is a hexagon. $M_{3,3}$ is a $2$-complex with $9$ vertices, $18$ edges and $6$ triangles, one for each permutation; each edge lies in one triangle, so it has no $2$-cycles and is homotopy equivalent to a wedge of $4$ circles. $M_{3,4}$ is a triangulated torus.
+\end{example}
+\begin{theorem}[Connectivity, Shellability, Torsion]
+\label{thm:chessboard_facts}
+Let $\nu_{m,n}:=\min\bigl(m,n,\lfloor\tfrac{m+n+1}3\rfloor\bigr)$.
+\begin{enumerate}
+    \item $M_{m,n}$ is $(\nu_{m,n}-2)$-connected \cite{BLVZ_CHESSBOARD}, and $\tilde H_{\nu_{m,n}-1}(M_{m,n};\mathbb Z)\neq0$, so the bound is sharp \cite{SHARESHIAN_WACHS_TORSION}.
+    \item If $n\geq2m-1$, then $M_{m,n}$ is shellable, hence homotopy equivalent to a wedge of $(m-1)$-spheres, as many as $|\tilde\chi(M_{m,n})|$ \cite{ZIEGLER_CHESSBOARD}.
+    \item Outside that range the homology need not be free. The bottom nonvanishing group $\tilde H_{\nu_{m,n}-1}(M_{m,n};\mathbb Z)$ has $3$-torsion for many $(m,n)$, for instance\[\tilde H_2(M_{5,5};\mathbb Z)\cong\mathbb Z/3\]\cite{SHARESHIAN_WACHS_TORSION}.
+\end{enumerate}
+\end{theorem}
+For $M_{5,5}$ the face numbers are $(25,200,600,600,120)$, so $\tilde\chi(M_{5,5})=-56$, and with (3) the rational Betti numbers are $(1,0,0,56,0)$. Replacing each square by a capacity, a board with multiplicities, gives the multiple chessboard complexes \cite{JVZ_MULTIPLE_CHESSBOARD}, a case of the bounded degree complexes of \cite{KRW_BOUNDED_DEGREE}.
+
+\paragraph{Boards from symmetric groups.} Our boards come from covers of $S_n$. The square $(i,j)$ of the $n\times n$ board corresponds to the set of permutations $\{\sigma\in S_n\mid\sigma(j)=i\}$, and a set of squares has a common permutation exactly when it is a non-attacking placement, since a partial injection extends to a permutation. So the nerve of the cover of $S_n$ by all $n^2$ of these sets is $M_{n,n}$, and the nerve of any subfamily is the chessboard complex of the corresponding board.
+
+
+\paragraph{Boards from $G$-sets.} The same construction works for any transitive action. Let $G$ act transitively on a finite set $X$, a $\rho$-set in the case of interest. For $p\in X$ and $J\subseteq X$ put
+\[
+G_{p\leftarrow J}:=\{g\in G\mid p\in g\cdot J\}=\bigcup_{j\in J}G_{p\leftarrow j},\qquad G_{p\leftarrow j}=\{g\mid g\cdot j=p\},
+\]
+so $G_{p\leftarrow j}$ is a left coset of the stabiliser of $j$ and a right coset of the stabiliser of $p$.
+\begin{definition}[$G$-Board Complex]
+\label{def:g_board}
+A \textbf{$G$-board} is a set $B$ of pairs $(p,J)$ with $p\in X$ and $\emptyset\neq J\subsetneq X$. Its \textbf{$G$-board complex} $M_G(B)$ is the nerve of the family $\{G_{p\leftarrow J}\}_{(p,J)\in B}$:
+\[
+\{(p_1,J_1),\dots,(p_k,J_k)\}\in M_G(B)\iff\exists g\in G\ \ p_i\in g\cdot J_i\ \text{for all } i.
+\]
+\end{definition}
+When every $J$ is a single point $j$, a pair $(p,\{j\})$ is the square $(p,j)$ of the $X\times X$ board, and a set of squares is a simplex exactly when the partial relation $j_i\mapsto p_i$ is the restriction of an element of $G$.
+\begin{itemize}
+    \item For $G=\mathrm{Sym}(X)$ every partial injection extends, so $M_G(B)=M(B)$ is the chessboard complex of the board, as in the previous paragraph. This is the case of $S_5$ acting on the $5$ points of the standard $\rho$-set.
+    \item For a smaller image of $G$ in $\mathrm{Sym}(X)$ fewer placements extend, and $M_G(B)$ is a subcomplex of $M(B)$. $S_5$ acting on the $6$ points of the $\rho$-set of \texttt{5d-0} is $PGL(2,5)$ acting on the projective line over $\mathbb F_5$. It is sharply $3$-transitive, so $M_G(B)$ and $M(B)$ have the same $2$-skeleton and differ from $4$ squares on. For the full $6\times6$ board the rational Betti numbers are $(1,0,785)$, computed.
+\end{itemize}
+Larger sets $J$ give boards with multiplicities. The case we meet is two disjoint sets of equal size.
+\begin{proposition}[Deleted Joins]
+\label{prop:deleted_join_board}
+Let $G=\mathrm{Sym}(X)$, $|X|=n$, let $J^+,J^-\subseteq X$ be disjoint with $|J^\pm|=k$, and let $B=\{(p,J^+),(p,J^-)\mid p\in X\}$. Then $M_G(B)$ is the $2$-fold deleted join $(\Delta_{n-1}^{(k-1)})^{*2}_\Delta$ of the $(k-1)$-skeleton of the simplex on $X$: its simplices are the pairs $(S^+,S^-)$ of disjoint subsets of $X$ with $|S^\pm|\leq k$.
+\end{proposition}
+\begin{proof}
+A permutation $g$ with $S^+\subseteq g\cdot J^+$ and $S^-\subseteq g\cdot J^-$ exists exactly when $|S^\pm|\leq k$ and $S^+\cap S^-=\emptyset$, since $g\cdot J^+$ and $g\cdot J^-$ are disjoint $k$-sets and any two disjoint $k$-sets are such images.
+\end{proof}
+For $k=1$ this is the crown graph $M_{2,n}$, with $\tilde\beta_1=n^2-3n+1$: $5$, $11$ and $19$ for $n=4,5,6$. For $n=5$, $k=2$ it is the van Kampen--Flores complex $(\Delta_4^{(1)})^{*2}_\Delta\simeq S^3$, the deleted join whose $\mathbb Z_2$-index shows that $K_5$ is not planar (Matou\v{s}ek, \emph{Using the Borsuk--Ulam Theorem}, \S5.8). Two other boards recur below; their Betti numbers were computed:
+\begin{itemize}
+    \item the \textbf{arc board} of $S_5$: $J$ runs over the $5$ arcs $\{j,j+1\}$ of a cyclic order on $5$ points and $p$ over all points, with rational Betti numbers $(1,0,0,0,0,101)$;
+    \item the board of \cref{prop:deleted_join_board} with $k=2$ for $PGL(2,5)$ on $6$ points. Of the $90$ ordered pairs $(J^+,J^-)$ of disjoint pairs, $60$ give $(1,0,12,1)$ and $30$ give $(1,0,41)$. The two cases are the two orbits of $PGL(2,5)$ on such configurations; for $\mathrm{Sym}(6)$ all $90$ would give the deleted join, $(1,0,0,19)$.
+\end{itemize}
+
+\paragraph{Weight complexes of $\rho$-set circuits are $G$-boards.} Let $Y'$ be hidden units in the $\rho$-set form of \cref{subsec:rho_sets} on a $\rho$-set $X$, written as functions on $X$. Each unit $y$ has points $p_y,q_y\in X$, a function $A_y:X\to\mathbb R$ ($A_y(j)=s_y\hat a^\intercal\hat b_j$), and row means $c^L_y,c^R_y$:
+\[
+\frac{W_L[y,a]}{\max_{i\in I}|W_1[y,i]|}=c^L_y+A_y(a^{-1}\cdot p_y),\qquad \frac{W_R[y,b]}{\max_{i\in I}|W_1[y,i]|}=c^R_y-A_y(b\cdot q_y).
+\]
+For a sign $s$ and a level $t$ put
+\[
+J^{s,t}_{L,y}=\{j\in X\mid s(c^L_y+A_y(j))\geq t\},\qquad J^{s,t}_{R,y}=\{j\in X\mid s(c^R_y-A_y(j))\geq t\}.
+\]
+\begin{proposition}
+\label{prop:weight_complex_board}
+For such units the polars of \cref{def:weight_complex} are
+\[
+U_L^{s,t}(y)=G_{p_y\leftarrow J^{s,t}_{L,y}},\qquad U_R^{s,t}(y)=\bigl(G_{q_y\leftarrow J^{s,t}_{R,y}}\bigr)^{-1}.
+\]
+Hence $\mathbf{App}^\star(R_L^t)$ and $\mathbf{App}^\star(R_R^t)$ are homotopy equivalent to the $G$-board complexes of the boards
+\[
+B^L_t=\{(p_y,J^{s,t}_{L,y})\},\qquad B^R_t=\{(q_y,J^{s,t}_{R,y})\},
+\]
+the pairs that occur among the tagged units with nonempty, proper $J$. Tagged units with the same pair have the same polar and are identified by clarification. The filtration is the filtered board $t\mapsto B_t$: a pair $(p,J)$ grows to $(p,J')$ with $J\subseteq J'$ as $t$ decreases.
+\end{proposition}
+\begin{proof}
+$a^{-1}\cdot p\in J$ if and only if $p\in a\cdot J$. On the right, $b\cdot q\in J$ if and only if $q\in b^{-1}\cdot J$, and inversion is a bijection of $G$, so the nerve of the right polars is that of the sets $G_{q\leftarrow J}$.
+\end{proof}
+In the language of \cref{subsec:rho_sets}:
+\begin{itemize}
+    \item $\rho$-bad circuits are boards with rows missing, or with cells $(p,q)$ missing, which only the two sides together see.
+    \item $\hat a$-bad circuits are boards whose sets $J$ vary with the unit, since $A_y$ is not one function up to scale.
+\end{itemize}
+The $\hat a$-bad circuits we meet are of a special kind: their functions are close to a few permutations of one function (measured, \cref{subsec:s5_rhosets}). Their boards are then chessboards with a known set of columns.
+\begin{corollary}[Superpositions of lines]
+\label{cor:line_superposition}
+Let $G$ act on $X$ as $\mathrm{Sym}(X)$, as on the standard $\rho$-set. Let the units of a circuit have functions $A_y=\lambda_y\,A\circ\tau_y$ with $\lambda_y\neq0$, permutations $\tau_y$ of $X$, and one function $A\colon X\to\mathbb R$ with a unique maximum $j_+$ and a unique minimum $j_-$. At a level $t$ at which every nonempty set $J^{s,t}_{L,y}$ is a single point, each of them is $\{\tau_y^{-1}j_+\}$ or $\{\tau_y^{-1}j_-\}$. So $B^L_t$ is a set of squares of the board $X\times C$ with
+\[
+C=\{\tau_y^{-1}j_+,\ \tau_y^{-1}j_-\mid y\},\qquad |C|\leq 2\,|\{\tau_y\}|,
+\]
+and $\mathbf{App}^\star(R_L^t)$ is homotopy equivalent to its chessboard complex, which is $M_{|C|,|X|}$ when every square of $X\times C$ occurs. The same holds on the right.
+\end{corollary}
+\begin{proof}
+The maximum of $s\lambda_y A\circ\tau_y$ is attained at $\tau_y^{-1}j_+$ if $s\lambda_y>0$ and at $\tau_y^{-1}j_-$ otherwise, and a single-point $J^{s,t}_{L,y}$ consists of that maximum. On the right $J^{s,t}_{R,y}$ is defined with $-A_y$, which exchanges the two cases. The rest is \cref{prop:weight_complex_board} and the identification of $G$-board complexes for $\mathrm{Sym}(X)$ with chessboard complexes.
+\end{proof}
+One line gives $|C|=2$ and the line board $M_{2,5}$. Two lines differing by a permutation that moves both extremes off $\{j_+,j_-\}$ give $|C|=4$ and $M_{4,5}$. A $D_5$-orbit of a line, whose five lines carry the maximum to every point, gives $M_{5,5}$.
+\subsection{TDA on $\rho$-Sets of Trained $S_5$ Networks}
+\label{subsec:s5_rhosets}
+Let's consider some of the modeling choices the conceptual framework gives:
+\begin{itemize}
+	\item[Branches:] We have single branch complexes built from $W_L$, $W_R$, and $W_2$. The first two can be concatenated to form $W_1$ and the full input hinge can be built. 
+	\item[Tagging:] We can tag either side: for a single layer that is app/sub (afferent/efferent) and for the input hinge that is Dist/Prox.
+	\item[Circuitry:] For complexes with vertices tagged hidden units, we can restrict it to those with a chosen irrep or $\rho$-set. For their duals, it’s a witness restriction.
+	\item[Filtrations:] We have only introduced the normalized layer weight filtration, which is by definition blind to scaling across units and does not see cancellation between the input sides. 
+\end{itemize}
+For the hinge we should not consider the hinge formed by the weight relations on both sides, since their composition forgets the per-input nonlinearity. 
+
+We begin with the most obvious probing of Wu et al.'s analysis. On 30 $S_5$ networks we perform the decomposition of the hidden units into irreps and $\rho$-sets and see if there is a pattern. We're interested in seeing if $\hat{a}$-bad and $\rho$-bad circuits have distinct TDA on their thresholded weight complexes. Note $\hat{a}$-bad should be visible from either left or right while $\rho$-bad only on their amalgamation. Thus, for each network, we extract a set of irrep subsets and a finer set of $\rho$-sets and form the left, right, and joined complexes with the weight filtration. We classify each as well-formed if they fit the parameters of Wu et al. and otherwise $\rho$-bad or $\hat{a}$-bad and bin them by their TDA statistics. Is there a pattern?
+
+\paragraph{Networks.} The $30$ perceptrons $\mathtt{S5\_h128\_wd1\_seed}0,\dots,29$ have $128$ hidden units, weight decay $1$, $40\%$ of the pairs for training (a different split for each seed), no bias, and $250{,}000$ full-batch steps. All $30$ classify all $14{,}400$ pairs correctly. Their test accuracy first reaches $0.99$ between steps $44{,}000$ and $198{,}000$.
+
+\paragraph{The $\rho$-sets of $S_5$.} \Cref{tab:wu_rhosets} is the table of minimum $\rho$-sets of \cite[Table~2]{WU_UNIFYING}, with one entry corrected. For \texttt{5d-1} they list size $12$ and stabiliser $D_{12}$. The stabiliser of order $12$ is $S_3\times S_2$, whose cosets are the $10$ two-element subsets of $\{1,\dots,5\}$, and the permutation module on them is trivial $\oplus$ standard $\oplus$ \texttt{5d-1} (computed from the characters). So the minimum size is $10$. \Cref{tab:s5_rhosets_ours} also lists the permutation modules of the $\rho$-sets we find, from the characters of $S_5$.
+\begin{table}[ht]
+\centering
+\begin{tabular}{llll}
+\toprule
+irrep & minimum $\rho$-set size & stabiliser & permutation module\\
+\midrule
+trivial (\texttt{1d-0}) & 1 & $S_5$ & trivial\\
+sign (\texttt{1d-1}) & 2 & $A_5$ & trivial $\oplus$ sign\\
+standard (\texttt{4d-0}) & 5 & $S_4$ & trivial $\oplus$ standard\\
+sign-standard (\texttt{4d-1}) & 10 & $A_4$ & trivial $\oplus$ sign $\oplus$ standard $\oplus$ sign-standard\\
+\texttt{5d-0} & 6 & $F_{20}$ & trivial $\oplus$ \texttt{5d-0}\\
+\texttt{5d-1} & 10 (12 in \cite{WU_UNIFYING}) & $D_{12}=S_3\times S_2$ & trivial $\oplus$ standard $\oplus$ \texttt{5d-1}\\
+\texttt{6d} & 20 & $C_6$ or $S_3$ & contains \texttt{6d}\\
+\bottomrule
+\end{tabular}
+\caption{Irreps of $S_5$ by the size of their minimum $\rho$-set, after \cite[Table~2]{WU_UNIFYING}, with the size for \texttt{5d-1} corrected, and the permutation module of each $\rho$-set. A projected $\rho$-set is constant on the cosets of its stabiliser.}
+\label{tab:wu_rhosets}
+\end{table}
+
+\paragraph{Units and circuits.} We fit each hidden unit on every transitive $S_5$-set $X=S_5/H$ with $2\leq|X|\leq30$. These are the $14$ conjugacy classes of subgroups of order at least $4$, found by closing pairs of elements. For points $p,q,q'\in X$ we project:
+\begin{itemize}
+    \item the left row onto the functions $a\mapsto f(a^{-1}\cdot p)$;
+    \item the right row onto the functions $b\mapsto f(b\cdot q)$;
+    \item the output column onto the functions $z\mapsto f(z\cdot q')$.
+\end{itemize}
+Each projection averages over the cosets of the stabiliser of the point, and $R^2$ is the share of the centred row's variance it keeps; we take the best point. Then:
+\begin{itemize}
+    \item \textbf{$\rho$-set.} The $\rho$-set of a unit is the smallest $X$ on which both input rows reach $R^2\geq0.95$. Wu et al.'s criterion (their main text) also asks the output column to reach $R^2\geq 0.90$ on that $X$.
+    \item \textbf{Irrep.} The irrep of a unit is the isotypic component of $S_5$ that carries most of its left row.
+    \item \textbf{Circuit.} A circuit is the set of kept units with the same $\rho$-set and irrep.
+    \item \textbf{$\rho$-set fit.} The $\rho$-set fit of a unit replaces each input row by its projection, the form of \cref{prop:weight_complex_board}.
+\end{itemize}
+A unit fixes its points $p,q$ only up to the points with the same stabiliser, which permute its function $A_y$ (the Weyl group $N(H)/H$). We choose these points so that the $A_y$ of a circuit line up, breaking antipodal ties (as on $S_5/A_5$) in favour of positive alignment and matching left/right sign; each unit then carries a ray sign $\sigma_y\in\{+,-\}$ along the principal direction. Labels:
+\begin{itemize}
+    \item \textbf{$\hat a$-bad}: the normalised $A_y$ (modulo sign) span more than a line, with second singular value above $0.1$;
+    \item \textbf{$\rho$-bad}: some unsigned cell $(p,q)$ of $X\times X$ has no unit;
+    \item \textbf{$\rho_\pm$-bad}: on a single line (not $\hat a$-bad), every unsigned cell $(p,q)$ occurs, but an active ray ($\sigma_y=+$ or $-$) misses cells of $X\times X$.
+\end{itemize}
+These thresholds are our choice; Wu et al.\ label by inspection.
+
+\begin{table}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rlllllll}
+\toprule
+seed & standard & \texttt{5d-0} & sign-standard & \texttt{5d-1} & sign & other & dropped\\
+ & $S_5/S_4$, $5$ & $S_5/F_{20}$, $6$ & $S_5/A_4$, $10$ & $S_5/(S_3\times S_2)$, $10$ & $S_5/A_5$, $2$ & & input/output\\
+\midrule
+0 & 59 $\hat a$ (25) & 53 $\rho$ (24) & -- & -- & 5 w (4) & $S_3\!\times\! S_2$:std 4, $S_3$:std 2 & 1/4 \\
+1 & 40 $\rho_\pm$ (25) & -- & 76 $\rho$ (64) & -- & 2 $\rho$ (2) & $A_4$:std 2, $C_6$:sgn-std 1, $\tilde S_3$:sgn-std 1 & 6/0 \\
+2 & 108 $\hat a$ (25) & -- & -- & -- & 8 w (4) & $S_3\!\times\! S_2$:std 7 & 5/0 \\
+3 & 55 $\rho_\pm$ (25) & -- & -- & 65 $\rho$ (50) & 6 w (4) & -- & 1/1 \\
+4 & -- & 49 $\rho$ (29) & 50 $\hat a\rho$ (46) & -- & 2 $\rho$ (2) & $\tilde S_3$:sgn-std 6 & 2/19 \\
+5 & 101 $\hat a$ (25) & -- & -- & -- & 11 w (4) & $S_3\!\times\! S_2$:std 2 & 14/0 \\
+6 & 72 w (25) & -- & -- & -- & 9 w (4) & $S_3\!\times\! S_2$:std 6 & 41/0 \\
+7 & 34 $\rho$ (15) & 74 $\rho_\pm$ (36) & -- & -- & 5 w (4) & $S_3\!\times\! S_2$:std 1 & 11/3 \\
+8 & 112 $\hat a$ (25) & -- & -- & -- & 7 w (4) & $S_3\!\times\! S_2$:std 2 & 7/0 \\
+9 & 40 $\rho$ (24) & 36 $\rho$ (20) & -- & 36 $\rho$ (31) & 4 w (4) & -- & 0/12 \\
+10 & 48 $\rho_\pm$ (25) & -- & 58 $\rho$ (54) & -- & 4 w (4) & $C_6$:sgn-std 2, $S_3\!\times\! S_2$:std 2, $\tilde S_3$:sgn-std 1 & 11/2 \\
+11 & 98 $\hat a$ (25) & -- & -- & -- & 11 w (4) & $S_3\!\times\! S_2$:std 2 & 16/1 \\
+12 & 74 $\hat a$ (25) & 23 $\rho$ (12) & -- & -- & 5 w (4) & $C_6$:sgn-std 12, $S_3$:std 1, $S_3\!\times\! S_2$:std 1, $V_4$:std 1 & 2/9 \\
+13 & 83 w (25) & -- & -- & -- & 19 w (4) & $S_3\!\times\! S_2$:std 7 & 19/0 \\
+14 & 104 $\hat a$ (25) & -- & -- & -- & 4 w (4) & $S_3\!\times\! S_2$:std 9 & 8/3 \\
+15 & 38 $\rho_\pm$ (25) & -- & 57 $\hat a\rho$ (45) & -- & 4 w (4) & $\tilde S_3$:sgn-std 25 & 3/1 \\
+16 & 100 $\hat a$ (25) & -- & -- & -- & 12 w (4) & $S_3\!\times\! S_2$:std 7 & 6/3 \\
+17 & 79 w (25) & -- & -- & -- & 11 w (4) & $S_3\!\times\! S_2$:std 7 & 28/3 \\
+18 & 101 $\hat a$ (25) & -- & -- & -- & 7 w (4) & $S_3\!\times\! S_2$:std 3 & 15/2 \\
+19 & 29 $\rho$ (15) & 44 $\rho$ (33) & 45 $\rho$ (39) & -- & 3 $\rho$ (3) & -- & 0/7 \\
+20 & 101 w (25) & -- & -- & -- & 10 w (4) & $S_3\!\times\! S_2$:std 5 & 9/3 \\
+21 & 96 $\hat a$ (25) & -- & -- & -- & 14 w (4) & $S_3\!\times\! S_2$:std 15 & 3/0 \\
+22 & 112 $\hat a$ (25) & -- & -- & -- & 12 w (4) & $S_3\!\times\! S_2$:std 1 & 3/0 \\
+23 & 78 $\hat a$ (25) & 46 $\rho$ (24) & -- & -- & 4 w (4) & -- & 0/0 \\
+24 & 75 $\hat a$ (25) & 36 $\rho$ (16) & -- & -- & 7 w (4) & $D_4$:\texttt{5d-0} 5 & 3/2 \\
+25 & 18 $\rho$ (9) & 31 $\rho$ (23) & 62 $\hat a\rho$ (56) & -- & 2 $\rho$ (2) & $C_6$:sgn-std 1, $S_3\!\times\! S_2$:std 1 & 0/13 \\
+26 & 94 $\hat a$ (25) & -- & -- & -- & 18 w (4) & $S_3\!\times\! S_2$:std 5 & 11/0 \\
+27 & 46 $\rho_\pm$ (25) & -- & 45 $\rho$ (42) & -- & 4 w (4) & $S_3\!\times\! S_2$:std 3, $C_6$:sgn-std 2, $\tilde S_3$:sgn-std 1 & 21/6 \\
+28 & 11 $\rho$ (5) & 114 $\hat a$ (36) & -- & -- & 2 $\rho$ (2) & -- & 0/1 \\
+29 & 105 $\hat a$ (25) & -- & -- & -- & 9 w (4) & $S_3\!\times\! S_2$:std 8 & 6/0 \\
+\bottomrule
+\end{tabular}}
+\caption[The circuits of each network, by irrep and $\rho$-set]{The circuits of each network, by irrep and $\rho$-set. An entry gives the number of units, the label (w well-formed, $\rho_\pm$ $\rho_\pm$-bad, $\hat a$ $\hat a$-bad, $\rho$ $\rho$-bad, $\hat a\rho$ both, $1$ a single unit) and the number of occupied unsigned cells $(p,q)$, out of $|X|^2$. ``Other'' lists the circuits on non-minimal $\rho$-sets as subgroup:irrep and number of units. The permutation modules of these $\rho$-sets, computed from the characters, are:
+
+    $S_3\times S_2$, $10$ points: trivial $\oplus$ standard $\oplus$ \texttt{5d-1};
+    $\tilde S_3=\langle(123),(12)(45)\rangle$, $20$ points: contains sign-standard;
+    $C_6$, $20$ points: contains sign-standard and \texttt{6d};
+    $S_3$ (on three points), $20$ points: contains standard twice;
+    $D_4$, $15$ points: contains \texttt{5d-0}.
+
+``Dropped'' counts the units whose input rows fit no $\rho$-set, and those whose output column fails.}
+\label{tab:s5_rhosets_ours}
+\end{table}
+
+\paragraph{What the networks learn (measured).} \Cref{tab:s5_rhosets_ours} gives the following.
+\begin{itemize}
+    \item \textbf{Sign.} Every network has a sign circuit, of $2$ to $19$ units: $25$ are well-formed ($4/4$ cells), the four $2$-unit circuits (seeds $1,4,25,28$) occupy $2/4$ cells, and seed $19$ ($3$ units) occupies $3/4$.
+    \item \textbf{Standard.} $29$ of the $30$ networks have a standard circuit, all but seed $4$. Of these:
+    \begin{itemize}
+        \item $4$ are well-formed (seeds $6,13,17,20$), with all $25$ cells occupied on both rays $\pm\hat a_\rho$;
+        \item $5$ are $\rho_\pm$-bad (seeds $1,3,10,15,27$), with all $25$ cells on one ray and $10$ to $18$ on the opposite ray ($14,16,18,10,12$);
+        \item $15$ are $\hat a$-bad, with all $25$ unsigned cells occupied;
+        \item $5$ are $\rho$-bad (seeds $7,9,19,25,28$).
+    \end{itemize}
+    In every $\hat a$-bad circuit the functions $A_y$ span exactly a plane.
+    \item \textbf{\texttt{5d-0}.} $10$ networks have a \texttt{5d-0} circuit on the $6$ points of $S_5/F_{20}$. It is $\rho_\pm$-bad in seed $7$ ($36$ unsigned cells, $35$ and $33$ on the two rays) and $\hat a$-bad in seed $28$, which has $114$ units in it. The other $8$ are $\rho$-bad.
+    \item \textbf{Sign-standard.} $7$ networks have a sign-standard circuit on the $10$ points of $S_5/A_4$, all $\rho$-bad, three also $\hat a$-bad.
+    \item \textbf{\texttt{5d-1}.} Two networks (seeds $3$ and $9$) have a \texttt{5d-1} circuit on the $10$ pairs, both $\rho$-bad.
+    \item \textbf{Non-minimal $\rho$-sets.} These are small: standard units on the $10$ pairs in $21$ networks (at most $15$ units), and circuits on larger sets, mostly of a few units. The exceptions are seed $15$, with $25$ sign-standard units on the $20$ points of $S_5/\tilde S_3$, and seed $12$, with $12$ sign-standard units on the $20$ points of $S_5/C_6$.
+    \item \textbf{Seed $4$.} Its units are \texttt{5d-0} ($49$), sign-standard ($50$), sign-standard on $\tilde S_3$ ($6$) and sign ($2$). Seed $4$ also loses the most units to the output criterion ($19$).
+\end{itemize}
+
+\paragraph{The structure of $\hat a$-bad standard circuits (measured).} In each of the $15$ $\hat a$-bad standard circuits the normalised functions $A_y$ span exactly a plane: the third singular value is at most $0.001$ of the first. In that plane the units do not fill the circle. They sit on two to five lines, found as clusters of the angles modulo sign separated by gaps of more than $12^\circ$, and the main lines are permutation images of one another: the mean function of the second line is close to $A\circ\tau$, with $A$ the mean function of the largest line and $\tau\in S_5$ acting on $X$ (\cref{tab:s5_abad}). Accordingly:
+\begin{itemize}
+    \item $\tau$ is a double transposition in $10$ circuits, a $4$-cycle in $2$ and a $5$-cycle in seeds $5$ and $8$;
+    \item the plane is fixed by a double transposition in $11$ circuits, and by a dihedral group $D_5$ in seeds $2$, $5$ and $8$, where it is a Fourier plane of a $5$-cycle, the plane of the planted pentagon (distance at most $0.06$, against $0.22$ for the closest $1\%$ of random planes); seed $0$'s plane is fixed by no permutation.
+\end{itemize}
+So an $\hat a$-bad circuit is a superposition of line circuits in different frames $A\circ\tau_i$. No line covers all $25$ cells by itself: each is $\rho$-bad, and only their union is complete. This is exploratory: the clusters, the tolerances and the null of random planes are our choices.
+
+\begin{table}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rrlllrl}
+\toprule
+seed & units & lines (units) & plane fixed by & $\tau$ (residual) & columns & left, right at the top\\
+\midrule
+0 & 59 & 4 (30, 13, 10, 6) & -- & $(ab)$ (0.07) & 3 & (1,3,1)\\
+2 & 108 & 2 (61, 39) & $D_5$ & $(ab)(cd)$ (0.10) & 5 & (1,0,0,41), (1,0,0,26)\\
+5 & 101 & 4 (35, 25, 21, 20) & $D_5$ & $5$-cycle (0.26) & 5 & (1,0,0,56)\\
+8 & 112 & 5 (28, 23, 21, 20, 20) & $D_5$ & $5$-cycle (0.02) & 5 & (1,0,0,56)\\
+11 & 98 & 3 (50, 35, 12) & $(ab)(cd)$ & $(ab)(cd)$ (0.02) & 4 & (1,0,20,1), (1,0,19)\\
+12 & 74 & 2 (44, 22) & $(ab)(cd)$ & $(ab)(cd)$ (0.06) & 4 & (1,0,20,1), (1,0,7)\\
+14 & 104 & 3 (58, 33, 11) & $(ab)(cd)$ & $(ab)(cd)$ (0.09) & 4 & (1,0,7), (1,0,20,1)\\
+16 & 100 & 3 (38, 35, 23) & $(ab)(cd)$ & $(ab)(cd)$ (0.03) & 4 & (1,0,20,1)\\
+18 & 101 & 3 (42, 40, 17) & $(ab)(cd)$ & $(ab)(cd)$ (0.04) & 4 & (1,0,20,1)\\
+21 & 96 & 2 (61, 34) & $(ab)(cd)$ & $4$-cycle (0.12) & 4 & (1,0,10), (1,0,16)\\
+22 & 112 & 3 (50, 45, 15) & $(ab)(cd)$ & $(ab)(cd)$ (0.07) & 4 & (1,0,15,1)\\
+23 & 78 & 3 (37, 23, 18) & $(ab)(cd)$ & $(ab)(cd)$ (0.05) & 4 & (1,0,20,1)\\
+24 & 75 & 3 (33, 23, 16) & $(ab)(cd)$ & $(ab)(cd)$ (0.12) & 4 & (1,0,20,1)\\
+26 & 94 & 2 (45, 43) & $(ab)(cd)$ & $(ab)(cd)$ (0.06) & 4 & (1,0,20,1)\\
+29 & 105 & 3 (48, 37, 20) & $(ab)(cd)$ & $4$-cycle (0.04) & 4 & (1,0,20,1)\\
+\bottomrule
+\end{tabular}}
+\caption[The $\hat a$-bad standard circuits]{The $\hat a$-bad standard circuits. Lines: clusters of the angles of the normalised $A_y$ in their plane, modulo sign. Plane fixed by: the permutations of $X$ that map the plane to itself, to within $0.1$. $\tau$: the permutation with $A_2\approx \pm A_1\circ\tau$ for the mean functions of the two largest lines, with the norm of the difference (functions of norm $1$); in seed $5$ the clusters are not well separated and no permutation fits. Columns: the points $j$ that occur in some top-level set $J$, on either side. Last column: the Betti numbers of $\mathbf{App}^\star(R_L)$ and $\mathbf{App}^\star(R_R)$ at the top, one entry when they agree.}
+\label{tab:s5_abad}
+\end{table}
+
+\subsubsection{Barcodes of the $\rho$-Set Circuits}
+\label{subsec:s5_barcodes}
+\paragraph{Relations.} Every complex below is a Dowker complex of a relation between units. For a circuit $Y'$ we restrict the weight relation of \cref{def:weight_complex} to $Y'$ and use three relations. Their sides are the hidden units of $Y'$ and the input units:
+\begin{itemize}
+    \item $R_L$, between $Y'$ and the left inputs $G_L$;
+    \item $R_R$, between $Y'$ and the right inputs $G_R$;
+    \item their subposition $R_L\cup R_R=\mathcal W(L_1)|_{Y'}$, between $Y'$ and $G_L\sqcup G_R$.
+\end{itemize}
+This subsection uses the afferent complexes:
+\begin{itemize}
+    \item the left complex $\mathbf{App}^\star(R_L^t)$;
+    \item the right complex $\mathbf{App}^\star(R_R^t)$;
+    \item the \textbf{input complex} $\mathbf{App}^\star(R_L^t\cup R_R^t)=\mathbf{App}^\star(R_L^t)\cup\mathbf{App}^\star(R_R^t)$.
+\end{itemize}
+Their vertices are the tagged hidden units and their witnesses the input units. The efferent complexes $\mathbf{Sub}^\star$ follow in \cref{subsec:s5_app_sub}.
+
+\paragraph{Filtration and computation.} We use the sup-normalised weight of \cref{def:weight_complex} on the grid $t=0.95,0.90,\dots,0.30$.
+\begin{itemize}
+    \item \textbf{Strong collapse.} At each level the Dowker complex is replaced by its core under strong collapses. Witnesses contained in other witnesses are dropped, and dominated vertices are removed, alternating until nothing changes; the retraction sends a removed vertex to the vertex that dominated it. Between levels the maps are the retraction after the inclusion, so the modules agree up to isomorphism.
+    \item \textbf{Telescope.} The persistence of the cores, with these maps, is computed from their mapping telescope, over $\mathbb F_2$ with \texttt{gudhi}, as bars $[b,d)$ that are born at level $b$ and gone at level $d$.
+    \item \textbf{Both orientations.} Every complex is computed both as defined and as its Dowker dual: the same relation, and the same persistence by the functorial Dowker theorem. Wherever both fit the memory bound, the bars agree.
+    \item \textbf{Truncation.} When neither orientation fits, the skeleton is truncated to the faces of at most $k+2$ vertices, for $k=3,2,1$ in turn, and only the bars of degree at most $k$ are kept. This is marked $^{\leq k}$ in the tables.
+\end{itemize}
+
+\begin{table}[p]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rlrr lll}
+\toprule
+seed & label & units & cells & $\mathbf{App}^\star(R_L)$ & $\mathbf{App}^\star(R_R)$ & $\mathbf{App}^\star(R_L\cup R_R)$\\
+\midrule
+\multicolumn{7}{l}{\emph{standard on $S_5/S_4$}}\\
+0 & $\hat a$-bad & 59 & 25/25 & (1,3,1)$\to$(1,0,0,4,15) & (1,3,1)$\to$(1,0,0,4,14)$^\ast$ & (1,6,5)$\to$(1)$^{\le 3}$$^\ast$ \\
+1 & $\rho_\pm$-bad & 40 & 25/25 & (1,11)$\to$(1,0,0,1) & (1,11)$\to$(1,0,0,1) & (1,0,329)$\to$(1)$^{\le 3}$ \\
+2 & $\hat a$-bad & 108 & 25/25 & (1,0,0,41)$\to$(1,0,0,0,0,101)$^\ast$ & (1,0,0,26)$\to$(1,0,0,0,0,101) & (1)$\to$(1)$^{\le 1}$ \\
+3 & $\rho_\pm$-bad & 55 & 25/25 & (1,11)$\to$(1,0,0,1) & (1,11)$\to$(1,0,0,1) & (1,0,329)$\to$(1)$^{\le 3}$ \\
+5 & $\hat a$-bad & 101 & 25/25 & (1,0,0,56)$\to$(1,0,0,0,0,101) & (1,0,0,56)$\to$(1,0,0,0,0,101) & (1)$\to$(1)$^{\le 1}$ \\
+6 & well-formed & 72 & 25/25 & (1,11)$\to$(1,0,0,1) & (1,11)$\to$(1,0,0,1) & (1,0,329)$\to$(1)$^{\le 3}$ \\
+7 & $\rho$-bad & 34 & 15/25 & (3)$\to$(1,1) & (5)$\to$(1,0,0,1) & (8)$\to$(1,0,0,0,0,1) \\
+8 & $\hat a$-bad & 112 & 25/25 & (1,0,0,56)$\to$(1,0,0,0,0,101) & (1,0,0,56)$\to$(1,0,0,0,0,101) & (1)$\to$(1)$^{\le 1}$ \\
+9 & $\rho$-bad & 40 & 24/25 & (1,11)$\to$(1,0,0,1) & (1,11)$\to$(1,0,0,1) & (1,0,299)$\to$(1)$^{\le 3}$ \\
+10 & $\rho_\pm$-bad & 48 & 25/25 & (1,11)$\to$(1,0,0,1) & (1,11)$\to$(1,0,0,1) & (1,0,329)$\to$(1)$^{\le 3}$ \\
+11 & $\hat a$-bad & 98 & 25/25 & (1,0,20,1)$\to$(1,0,0,0,0,81)$^\ast$ & (1,0,19)$\to$(1,0,0,0,0,93)$^\ast$ & (1)$\to$(1)$^{\le 1}$ \\
+12 & $\hat a$-bad & 74 & 25/25 & (1,0,20,1)$\to$(1,0,0,0,0,61) & (1,0,7)$\to$(1,0,0,0,5)$^\ast$ & (1)$\to$(1)$^{\le 1}$ \\
+13 & well-formed & 83 & 25/25 & (1,11)$\to$(1,0,0,1) & (1,11)$\to$(1,0,0,1) & (1,0,329)$\to$(1)$^{\le 3}$ \\
+14 & $\hat a$-bad & 104 & 25/25 & (1,0,7)$\to$(1,0,0,0,5) & (1,0,20,1)$\to$(1,0,0,0,5,6) & (1)$\to$(1)$^{\le 1}$ \\
+15 & $\rho_\pm$-bad & 38 & 25/25 & (1,11)$\to$(1,0,0,1) & (1,11)$\to$(1,0,0,1) & (1,0,329)$\to$(1)$^{\le 3}$ \\
+16 & $\hat a$-bad & 100 & 25/25 & (1,0,20,1)$\to$(1,0,0,0,0,66) & (1,0,20,1)$\to$(1,0,0,0,0,66) & (1)$\to$(1)$^{\le 1}$ \\
+17 & well-formed & 79 & 25/25 & (1,11)$\to$(1,0,0,1) & (1,11)$\to$(1,0,0,1) & (1,0,329)$\to$(1)$^{\le 3}$ \\
+18 & $\hat a$-bad & 101 & 25/25 & (1,0,20,1)$\to$(1,0,0,0,0,81) & (1,0,20,1)$\to$(1,0,0,0,0,81) & (1)$\to$(1)$^{\le 1}$ \\
+19 & $\rho$-bad & 29 & 15/25 & (5)$\to$(1,0,0,1) & (3)$\to$(1,1) & (8)$\to$(1,0,0,0,0,1) \\
+20 & well-formed & 101 & 25/25 & (1,11)$\to$(1,0,0,1) & (1,11)$\to$(1,0,0,1) & (1,0,329)$\to$(1)$^{\le 3}$ \\
+21 & $\hat a$-bad & 96 & 25/25 & (1,0,10)$\to$(1,0,0,0,5) & (1,0,16)$\to$(1,0,0,0,0,45) & (1,0,108,189)$\to$(1)$^{\le 3}$$^\ast$ \\
+22 & $\hat a$-bad & 112 & 25/25 & (1,0,15,1)$\to$(1,0,0,0,0,81) & (1,0,15,1)$\to$(1,0,0,0,0,81) & (1)$\to$(1)$^{\le 1}$ \\
+23 & $\hat a$-bad & 78 & 25/25 & (1,0,20,1)$\to$(1,0,0,0,0,101) & (1,0,20,1)$\to$(1,0,0,0,0,101) & (1)$\to$(1)$^{\le 1}$ \\
+24 & $\hat a$-bad & 75 & 25/25 & (1,0,20,1)$\to$(1,0,0,0,0,81) & (1,0,20,1)$\to$(1,0,0,0,0,81) & (1)$\to$(1)$^{\le 1}$ \\
+25 & $\rho$-bad & 18 & 9/25 & (3)$\to$(1,1) & (3)$\to$(1,1) & (6)$\to$(1,0,0,1) \\
+26 & $\hat a$-bad & 94 & 25/25 & (1,0,20,1)$\to$(1,0,0,0,0,101) & (1,0,20,1)$\to$(1,0,0,0,0,101) & (1)$\to$(1)$^{\le 1}$ \\
+27 & $\rho_\pm$-bad & 46 & 25/25 & (1,11)$\to$(1,0,0,1) & (1,11)$\to$(1,0,0,1) & (1,0,329)$\to$(1)$^{\le 3}$ \\
+28 & $\rho$-bad & 11 & 5/25 & (1,11)$\to$(1,0,0,1) & (2)$\to$(2) & (1,19)$\to$(1,0,12,1) \\
+29 & $\hat a$-bad & 105 & 25/25 & (1,0,20,1)$\to$(1,0,0,0,0,101) & (1,0,20,1)$\to$(1,0,0,0,0,101) & (1)$\to$(1)$^{\le 1}$ \\
+\midrule
+\multicolumn{7}{l}{\emph{\texttt{5d-0} on $S_5/F_{20}$}}\\
+0 & $\rho$-bad & 53 & 24/36 & (1,19)$\to$(1,0,12,1) & (1,5)$\to$(1,0,3) & (1,0,289)$\to$(1)$^{\le 3}$ \\
+4 & $\rho$-bad & 49 & 29/36 & (6)$\to$(1,0,12,1) & (6)$\to$(1,0,12,1) & (12)$\to$(1)$^{\le 3}$ \\
+7 & $\rho_\pm$-bad & 74 & 36/36 & (6)$\to$(1,0,12,1) & (6)$\to$(1,0,12,1) & (12)$\to$(1)$^{\le 3}$ \\
+9 & $\rho$-bad & 36 & 20/36 & (1,5)$\to$(1,0,3) & (1,19)$\to$(1,0,12,1) & (1,0,177)$\to$(1,0,0,0,100,1) \\
+12 & $\rho$-bad & 23 & 12/36 & (1,5)$\to$(1,0,5) & (1,1)$\to$(1,1) & (1,0,43)$\to$(1,0,0,0,5) \\
+19 & $\rho$-bad & 44 & 33/36 & (1,19)$\to$(1,0,12,1) & (1,19)$\to$(1,0,12,1) & (1,0,651)$\to$(1)$^{\le 3}$ \\
+23 & $\rho$-bad & 46 & 24/36 & (1,19)$\to$(1,0,41) & (1,5)$\to$(1,0,5) & (1,0,289)$\to$(1,0,0,0,611) \\
+24 & $\rho$-bad & 36 & 16/36 & (1,5)$\to$(1,0,3) & (1,5)$\to$(1,0,3) & (1,0,103)$\to$(1,0,0,0,63) \\
+25 & $\rho$-bad & 31 & 23/36 & (5)$\to$(1,0,9) & (6)$\to$(1,0,12,1) & (11)$\to$(1)$^{\le 3}$ \\
+28 & $\hat a$-bad & 114 & 36/36 & (1,0,203)$\to$(1,0,0,0,41,77)$^\ast$ & (1,0,177)$\to$(1,0,0,0,168,3)$^\ast$ & (1)$\to$(1)$^{\le 1}$ \\
+\midrule
+\multicolumn{7}{l}{\emph{sign-standard on $S_5/A_4$}}\\
+1 & $\rho$-bad & 76 & 64/100 & (1,0,74,1)$\to$(1,0,0,1) & (1,0,35,8)$\to$(1,0,0,1) & (1)$\to$(1)$^{\le 1}$ \\
+4 & $\hat a$-, $\rho$-bad & 50 & 46/100 & (1,0,66)$\to$(1,0,0,0,0,11,30)$^\ast$ & (1,0,63)$\to$(1,0,0,0,0,11,30)$^\ast$ & (1)$\to$(1)$^{\le 1}$$^\ast$ \\
+10 & $\rho$-bad & 58 & 54/100 & (1,0,89)$\to$(1,0,0,1) & (1,0,89)$\to$(1,0,0,1) & (1)$\to$(1)$^{\le 1}$ \\
+15 & $\hat a$-, $\rho$-bad & 57 & 45/100 & (1,0,21)$\to$(1,0,0,5,2)$^\ast$ & (1,0,74,4)$\to$(1,0,0,0,9)$^\ast$ & (1)$\to$(1)$^{\le 1}$ \\
+19 & $\rho$-bad & 45 & 39/100 & (1,11)$\to$(1,0,0,1)$^\ast$ & (1,11)$\to$(1,0,0,1)$^\ast$ & (1,0,134)$\to$(1)$^{\le 3}$$^\ast$ \\
+25 & $\hat a$-, $\rho$-bad & 62 & 56/100 & (1,0,173,19)$\to$(1)$^{\le 3}$$^\ast$ & (1,0,94,25)$\to$(1)$^{\le 3}$$^\ast$ & (1)$\to$(1)$^{\le 1}$ \\
+27 & $\rho$-bad & 45 & 42/100 & (1,0,89)$\to$(1,0,0,1)$^\ast$ & (1,0,75)$\to$(1,0,0,1) & (1)$\to$(1)$^{\le 1}$ \\
+\midrule
+\multicolumn{7}{l}{\emph{\texttt{5d-1} on $S_5/(S_3\times S_2)$}}\\
+3 & $\rho$-bad & 65 & 50/100 & (1,0,3)$\to$(1,0,0,1,8)$^\ast$ & (1,0,20,1)$\to$(1,0,0,0,109) & (1)$\to$(1)$^{\le 2}$ \\
+9 & $\rho$-bad & 36 & 31/100 & (6)$\to$(1,0,7)$^\ast$ & (10)$\to$(1,0,0,12)$^\ast$ & (16)$\to$(1,0,0,3)$^{\le 3}$$^\ast$ \\
+\bottomrule
+\end{tabular}}
+\caption[The afferent complexes of the four large kinds of circuit, with at least two units]{The afferent complexes of the four large kinds of circuit, with at least two units. Each entry gives the Betti numbers $(\beta_0,\beta_1,\dots)$ at the top ($0.95$) and the bottom ($0.30$) of the grid, for the trained weights. Marks:
+
+    ; $^\ast$: the bars differ from those of the $\rho$-set fit;
+    ; $^{\leq k}$: only degrees up to $k$ were computed.
+
+Named boards with these Betti numbers (\cref{subsec:chessboard}):
+
+    ; $(1,5)$, $(1,11)$, $(1,19)$: $M_{2,4}$, $M_{2,5}$, $M_{2,6}$;
+    ; $(1,0,0,1)$: $(\Delta_4^{(1)})^{*2}_\Delta\simeq S^3$;
+    ; $(1,0,20,1)$: $M_{4,5}$;
+    ; $(1,0,0,56)$: $M_{5,5}$;
+    ; $(1,0,0,0,0,101)$: the arc board of $S_5$;
+    ; $(1,0,12,1)$ and $(1,0,41)$: the two $PGL(2,5)$-boards with $|J^\pm|=2$.
+}
+\label{tab:s5_app}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/s5_barcodes_v2.pdf}
+\caption[Bars of the afferent and efferent complexes for six circuits]{Bars of the afferent (left three) and efferent (right three) complexes for six circuits, trained weights:
+
+    ; standard: $\rho_\pm$-bad (seed $1$), $\hat a$-bad (seed $0$), and $\rho$-bad with one cell missing (seed $9$);
+    ; \texttt{5d-0}: $\rho_\pm$-bad (seed $7$);
+    ; sign-standard (seed $1$);
+    ; \texttt{5d-1} (seed $3$).
+
+Long lists of bars in one degree are thinned, with the full count in brackets; ``degrees $\leq k$'' marks a truncated computation.}
+\label{fig:s5_barcodes}
+\end{figure}
+
+\paragraph{Results.} By \cref{prop:weight_complex_board} the left and right complexes of the $\rho$-set fit are filtered $G$-boards (proved). The trained weights give the same bars as the $\rho$-set fit in most complexes; the exceptions are marked in \cref{tab:s5_app} (measured). The patterns:
+\begin{enumerate}
+    \item \emph{Well-formed and $\rho_\pm$-bad standard circuits are the line board} (measured, all $9$). Tagging every hidden unit with both $+$ and $-$ symmetrizes the two rays $\pm\hat a_\rho$, so $\mathbf{App}^\star$ depends only on the unsigned cells $(p,q)$ and does not separate $\rho_\pm$-bad from well-formed circuits. Left and right have the Betti numbers of $M_{2,5}$ at the top and of $(\Delta_4^{(1)})^{*2}_\Delta\simeq S^3$ at the bottom. These are the boards $\{(p,J^+),(p,J^-)\}$ with $|J^\pm|=1$, then $2$: the maximum and minimum of $A$, then the top two and bottom two values. The input complex has $329$ bars in $H_2$ at the top and no homology below in degrees up to $3$.
+    \item \emph{The input complex at the top, by Mayer--Vietoris.} At the top level of a single-line circuit with all $25$ unsigned cells, clarification makes the vertices the $50$ tagged cells $(p,q,s)$. $L_t$ and $R_t$ are pulled back from $M_{2,5}$ along $(p,q,s)\mapsto(p,s)$ and $(p,q,s)\mapsto(q,-s)$. Their fibres are simplices, so they are homotopy equivalent to $M_{2,5}$, with $\beta_1=11$ and $\beta_2=0$. Their intersection $L_t\cap R_t$ is the bipartite graph on the $50$ tagged cells with an edge from $(p,q,+)$ to $(p',q',-)$ when $p\neq p'$ and $q\neq q'$: $400$ edges, so $\beta_1=351$. The Mayer--Vietoris sequence
+    \[
+    0\to H_2(I_t)\to H_1(L_t\cap R_t)\to H_1(L_t)\oplus H_1(R_t)\to H_1(I_t)=0
+    \]
+    gives $\beta_2(I_t)=351-11-11=329$. The vanishing of $H_1(I_t)$ is measured; the rest is proved.
+    \item \emph{$\rho$-bad standard circuits are sub-boards.}
+    \begin{itemize}
+        \item With whole rows or columns missing (seeds $7,19,25,28$), the side that loses them starts with several components.
+        \item Seed $9$ lacks one cell but has every row and column. Its left and right complexes are those of the line, and only the input complex differs: $299$ bars in $H_2$ instead of $329$. A missing cell is seen only by the subposition, as Wu et al.\ expect; the Mayer--Vietoris term $L_t\cap R_t$ is where it enters.
+    \end{itemize}
+    \item \emph{$\hat a$-bad standard circuits are the chessboards of their lines.} At the top every nonempty set $J$ is a single point in $27$ of the $30$ left and right complexes of the $15$ circuits (not on the right of seed $11$, nor on either side of seed $22$). In all $27$ the Betti numbers are those of the chessboard complex of the occupied squares $(p,j)$, as \cref{cor:line_superposition} predicts for the $\rho$-set fit (measured, $27/27$). The columns are the extreme points of the lines (\cref{tab:s5_abad}):
+    \begin{itemize}
+        \item $4$ columns in $11$ circuits: the two extremes of each of their two main lines. Where all $20$ squares occur this is $M_{4,5}$, $(1,0,20,1)$: on both sides in seeds $16,18,23,24,26,29$ and on one side in seeds $11,12,14$. The others are sub-boards of it;
+        \item $5$ columns in seeds $2$, $5$ and $8$, the $D_5$-orbits: $M_{5,5}$, $(1,0,0,56)$, in seeds $5$ and $8$, where every square occurs, and sub-boards with $24$ and $23$ squares in seed $2$. The complex $M_{5,5}$ has $3$-torsion in $H_2$ over the integers \cite{SHARESHIAN_WACHS_TORSION}, which Betti numbers over $\mathbb F_2$ do not show; in seeds $5$ and $8$ the strong-collapse cores of the top-level complexes on each side are the $25$ squares, and computing directly over $\mathbb F_3$ gives Betti numbers $(1,0,1,57)$ in place of $(1,0,0,56)$;
+        \item $3$ columns in seed $0$, $(1,3,1)$.
+    \end{itemize}
+    At the bottom, six of them have the Betti numbers $(1,0,0,0,0,101)$ of the arc board, the board of the regular pentagon at two values per unit. Their input complexes exceed our budget (simplex trees of $1.2\times10^8$ faces, $30$ minutes per complex) above degree $1$, except in seeds $0$ and $21$: in the others we know only that they are connected with $H_1=0$ at every level (measured, degree-$1$ truncation).
+    \item \emph{\texttt{5d-0} circuits are $PGL(2,5)$-boards.}
+    \begin{itemize}
+        \item At the top: the Betti numbers of $M_{2,6}$ or $M_{2,4}$ (crown graphs on $6$ or $4$ rows), or several components (seeds $4$, $7$, $25$).
+        \item At the bottom: $(1,0,12,1)$ or $(1,0,41)$, the two $PGL(2,5)$-boards with $|J^\pm|=2$, in seeds $0,4,7,19$ and seed $23$ respectively.
+    \end{itemize}
+    This board is not the deleted join $(1,0,0,19)$ that $\mathrm{Sym}(6)$ would give: the $6$ points of this $\rho$-set are not freely permuted.
+    \item \emph{Sign circuits} have two contractible components on each side, the two cosets of $A_5$; in seed $25$ the right complex is empty at the top level and has both components from $0.90$. In $26$ networks ($25$ well-formed with $4/4$ cells, plus seed $19$ with $3/4$) their input complex is a circle; in the other $4$ (seeds $1$, $4$, $25$, $28$), which have only two sign units ($2/4$ cells), it is two points.
+    \item \emph{Sign-standard and \texttt{5d-1} circuits} are boards on $10$ points that we have not named.
+\end{enumerate}
+
+\subsubsection{The Output Layer}
+\label{subsec:s5_output}
+The output relation $R_O$ is the weight relation of $L_2$. Its two sides are the hidden units $Y$ of a circuit, now the sources, and the output units $Z=G$, the targets. Normalising each hidden unit by $\max_{z\in Z}|W_2[z,y]|$, the polars of a tagged unit at level $t$ are
+\[
+U_O^{s,t}(y)=\Bigl\{z\in Z\Bigm|\frac{s\,W_2[z,y]}{\max_{z\in Z}|W_2[z,y]|}\geq t\Bigr\},
+\]
+and their nerve is the efferent complex $\mathbf{Sub}^\star(R_O^t)$, which we call the output complex. Its vertices are the tagged hidden units and its witnesses are the output units, and up to homotopy it is $\mathbf{App}^\circ(R_O^t)$. The normalisation is by source. It is not the sup normalisation of \cref{def:layer_weights}, which is by target and weighs $W_2[z,y]$ by the activations of $y$. By source it is invariant under the rescaling $W_1[y,\cdot]\mapsto cW_1[y,\cdot]$, $W_2[\cdot,y]\mapsto c^{-1}W_2[\cdot,y]$, $c>0$, which does not change the network. In the closed form of \cref{subsec:rho_sets}, $W_2[z,y]=-r_ys_y^2\,\hat b_y^\intercal\rho(z)\hat b'_y$ depends on $z$ only through $z\cdot q^O_y$, for the point $q^O_y$ of the $\rho$-set that $\hat b'_y$ projects. So $W_2[z,y]/\max_{z\in Z}|W_2[z,y]|=A^O_y(z\cdot q^O_y)$ for a head function $A^O_y\colon X\to\mathbb R$. This is the form of the right input, and the proof of \cref{prop:weight_complex_board} gives
+\[
+U_O^{s,t}(y)=\bigl(G_{q^O_y\leftarrow J^{s,t}_{O,y}}\bigr)^{-1},\qquad J^{s,t}_{O,y}=\{j\in X\mid s\,A^O_y(j)\geq t\}.
+\]
+The output complex of the $\rho$-set fit is the $G$-board complex of $B^O_t=\{(q^O_y,J^{s,t}_{O,y})\}$ (proved).
+
+On the standard circuits the output side is much simpler than the input side. Of the $24$ with all $25$ unsigned cells (well-formed, $\rho_\pm$-bad or $\hat a$-bad), we measured the following ($1979$ units):
+\begin{itemize}
+    \item \emph{The head functions are one-hot up to a constant}: $A^O_y\approx c_y+\lambda_y\delta_{j_y}$ for one point $j_y\in X$. The spike is negative and sits at the unit's own input points: $\lambda_y<0$, $q^O_y=q_y$ and $j_y=p_y$ in $1978$ of the $1979$ units, and the remaining one has $\lambda_y>0$, $q^O_y=q_y$ and $j_y=p_y$. The cosine similarity of the centred head function with the centred indicator has median $0.998$ and minimum $0.977$. The constant $c_y$ adds $c_y\,\mathrm{ReLU}(\cdot)$ to every logit, so the softmax does not see it, but the filtration does. Its median is $9\%$ of the largest value, and at most $21\%$. Above the second-largest value of $|A^O_y|$, which has median $0.42$, only one tag of $y$ has a nonempty polar. That polar is $\{z\mid z\cdot q^O_y=j_y\}$, a coset of the stabiliser of $q^O_y$, which is a conjugate of $S_4$. Each unit lowers the logits of one such coset.
+    \item \emph{The top board is complete.} At $t=0.95$ the board $\{(q^O_y,j_y)\}$ has all $25$ squares in each of the $24$ circuits. Every one of the $25$ cosets of the conjugates of $S_4$ is lowered by some unit. The output complex of the fit is therefore $M_{5,5}$, with Betti numbers $(1,0,0,56)$, as computed directly in all $24$.
+    \item \emph{The $\rho$-bad circuits are complete on the rows and columns they have}: $5\times3$, $3\times5$, $3\times3$ and $1\times5$ squares in seeds $7$, $19$, $25$ and $28$. Seed $9$ has $24$ of the $25$ squares.
+\end{itemize}
+The trained weights are less clean than the fit. The head $R^2$ has median $0.987$ and minimum $0.90$. Within its coset a trained unit is not constant, so at $t=0.95$ a polar holds only the few outputs near its maximum. These are fragments of the coset, and the Betti numbers scatter: $(1,28,9)$ in seed $0$, $(1,21,9)$ in seed $1$, and $(1,0,77)$ to $(1,0,119)$ in seeds $6,8,13,17,20,21$. Over the $24$ circuits $\beta_1$ ranges from $0$ to $28$ and $\beta_2$ from $1$ to $119$ (measured). By $t=0.5$ the polars have grown towards their cosets:
+\begin{itemize}
+    \item In $\hat a$-bad circuits, $H_3$ is exactly $56$ in seeds $2,5,8,18,22,26,29$ and $58$ to $62$ in seeds $11,12,16,23,24$. Seeds $0$, $14$ and $21$ have $(1,2,33,63)$, $(1,4,43,75)$ and $(1,2,35,66)$.
+    \item In the single-line ($25/25$) circuits, $H_3$ lies between $33$ and $243$ (measured).
+\end{itemize}
+Below the second-largest value of $|A^O_y|$ the second tags enter, with polars close to $X\setminus\{j_y\}$. At $t=0.3$ the fitted and trained complexes are contractible wherever we computed them (degrees $\leq3$; the trained $\hat a$-bad complexes exceed our budget there). We do not know why the $\hat a$-bad circuits recover $M_{5,5}$ more cleanly than the single-line ones. Their sizes overlap: $38$ to $101$ units in the single-line circuits and $59$ to $112$ in the $\hat a$-bad ones.
+
+For the \texttt{5d-0} circuits the board on the $6$ points has all $36$ squares in seeds $7$ and $28$, and $4\times6$ squares in seeds $0$ and $23$ (measured). The boards of the other circuits we fit are incomplete.
+
+\subsection{Afferent and Efferent Complexes}
+\label{subsec:s5_app_sub}
+The efferent complexes on the hidden layer $\mathbf{Sub}^\star(R_L^t)$, $\mathbf{Sub}^\star(R_R^t)$ and $\mathbf{Sub}^\star(R_L^t\cup R_R^t)$ have the tagged input units as vertices and the hidden units of the circuit as witnesses. They are computed as defined and as their Dowker duals $\mathbf{App}^\circ$, whose vertices are the untagged hidden units. A simplex of $\mathbf{Sub}^\star$ with both tags is a set of inputs that one unit reads with both signs: excitatory and inhibitory sources converging on a common target, as in the discussion of linear layers.
+
+\begin{proposition}
+\label{prop:sub_app_balanced}
+Suppose the units of a circuit on $X$ have normalised left rows
+\[
+\frac{W_L[y,a]}{\max_{i\in I}|W_1[y,i]|}=\sigma_yA(a^{-1}\cdot p_y)
+\]
+with one function $A$ and signs $\sigma_y=\pm1$, and suppose some $h\in G$ has $A(h\cdot j)=-A(j)$ for all $j$. If every point $p_y$ that occurs carries units of both signs, then $\mathbf{Sub}^\star(R_L^t)\simeq\mathbf{App}^\star(R_L^t)$ for all $t$, compatibly with the inclusions.
+\end{proposition}
+\begin{proof}
+Write $J^\pm$ for the sets where $\pm A\geq t$. The hypothesis on $h$ gives $J^-=h^{-1}\cdot J^+$ and $J^+=h^{-1}\cdot J^-$.
+
+In $\mathbf{App}^\circ(R_L^t)$, a set of units is a simplex when for some $a$ and some sign $s$ every $p_{y_i}$ lies in $a\cdot J^{s\sigma_i}$. For $s=-$ this reads $p_{y_i}\in ah^{-1}\cdot J^{\sigma_i}$, which is the condition for $s=+$ with $a$ replaced by $ah^{-1}$. So the simplices are the sets with $\{(p_{y_i},J^{\sigma_i})\}\in M_G(B)$ for $B=\{(p,J^\pm)\}$.
+
+Units with the same $(p_y,\sigma_y)$ have the same polar. If both signs occur at every point, clarification identifies the vertex set with all of $B$. That is the board of $\mathbf{App}^\star(R_L^t)$ in \cref{prop:weight_complex_board}. Dowker duality gives $\mathbf{Sub}^\star\simeq\mathbf{App}^\circ$.
+\end{proof}
+For the line $A=(2,1,0,-1,-2)$ the reversal of the five points is such an $h$. If a point carries units of one sign only, the efferent board loses the pair $(p,J^{-\sigma})$ and the two complexes can differ.
+\begin{itemize}
+    \item \textbf{Measured, standard circuits.} On the individual sides $R_L$ and $R_R$, in seeds $6,10,13,17,20$ every point carries both signs on both sides, and $\mathbf{Sub}^\star=\mathbf{App}^\star$ on both sides; in seeds $1,3,27$ some column $q$ carries one sign only, and the right complexes differ; in seed $15$ some row does, and the left complexes differ. On the subposed input relation $R_L\cup R_R$, $\mathbf{Sub}^\star$ does not symmetrize the two rays $\pm\hat a_\rho$ and so separates the $4$ well-formed circuits (seeds $6,13,17,20$, all with top Betti numbers $(1,0,329)$) from all $5$ $\rho_\pm$-bad circuits (seeds $1,3,10,15,27$, with $\beta_2=167,197,224,110,137$ -- including seed $10$, whose left and right marginals are sign-balanced while its opposite ray occupies only $18/25$ cells).
+    \item \textbf{Measured, other circuits.} The $\hat a$-bad, $\rho$-bad and non-minimal circuits violate the hypothesis in other ways, and there the two complexes mostly differ, already in degrees $0$ and $1$. The sign circuits are the exception: there the two complexes agree in $28$ of the $30$ networks. In seed $19$ ($3/4$ cells) the input complex is a circle for $\mathbf{App}^\star$ (where $\pm$-tagging fills the missing fourth cell) and contractible for $\mathbf{Sub}^\star$; in seed $25$ the right bars are born at different levels.
+\end{itemize}
+
+\begin{table}[p]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rlrr lll}
+\toprule
+seed & label & units & cells & $\mathbf{Sub}^\star(R_L)$ & $\mathbf{Sub}^\star(R_R)$ & $\mathbf{Sub}^\star(R_L\cup R_R)$\\
+\midrule
+\multicolumn{7}{l}{\emph{standard on $S_5/S_4$}}\\
+0 & $\hat a$-bad & 59 & 25/25 & (1,6,1)$\to$(1,0,0,5,3) & (1,6,1)$\to$(1,0,0,5,11)$^\ast$ & (1,0,55,4)$\to$(1)$^{\le 3}$$^\ast$ \\
+1 & $\rho_\pm$-bad & 40 & 25/25 & (1,11)$\to$(1,0,0,1) & (1,8)$\to$(1) & (1,0,167)$\to$(1,0,0,0,43,2) \\
+2 & $\hat a$-bad & 108 & 25/25 & (1,0,0,92)$\to$(1)$^{\le 3}$ & (1,0,1,68)$\to$(1)$^{\le 3}$ & (1)$\to$(1)$^{\le 2}$ \\
+3 & $\rho_\pm$-bad & 55 & 25/25 & (1,11)$\to$(1,0,0,1) & (1,8)$\to$(1) & (1,0,197)$\to$(1)$^{\le 3}$ \\
+5 & $\hat a$-bad & 101 & 25/25 & (1,0,0,145)$\to$(1)$^{\le 3}$ & (1,0,0,134)$\to$(1)$^{\le 3}$ & (1)$\to$(1)$^{\le 2}$ \\
+6 & well-formed & 72 & 25/25 & (1,11)$\to$(1,0,0,1) & (1,11)$\to$(1,0,0,1) & (1,0,329)$\to$(1)$^{\le 3}$ \\
+7 & $\rho$-bad & 34 & 15/25 & (6)$\to$(1,1) & (10)$\to$(1,0,0,1) & (2,16)$\to$(1,0,0,0,0,1) \\
+8 & $\hat a$-bad & 112 & 25/25 & (1,0,0,146)$\to$(1)$^{\le 3}$ & (1,0,0,92)$\to$(1)$^{\le 3}$ & (1)$\to$(1)$^{\le 1}$ \\
+9 & $\rho$-bad & 40 & 24/25 & (1,11)$\to$(1,0,0,1) & (1,11)$\to$(1,0,0,1) & (1,0,165)$\to$(1,0,0,0,55,2) \\
+10 & $\rho_\pm$-bad & 48 & 25/25 & (1,11)$\to$(1,0,0,1) & (1,11)$\to$(1,0,0,1) & (1,0,224)$\to$(1)$^{\le 3}$ \\
+11 & $\hat a$-bad & 98 & 25/25 & (1,0,24)$\to$(1)$^{\le 3}$$^\ast$ & (1,0,22)$\to$(1)$^{\le 3}$$^\ast$ & (1,0,2)$\to$(1)$^{\le 2}$$^\ast$ \\
+12 & $\hat a$-bad & 74 & 25/25 & (1,0,19,1)$\to$(1,0,0,0,0,29,44)$^\ast$ & (1,0,14)$\to$(1,0,0,0,0,4)$^\ast$ & (1,0,5,411)$\to$(1)$^{\le 3}$$^\ast$ \\
+13 & well-formed & 83 & 25/25 & (1,11)$\to$(1,0,0,1) & (1,11)$\to$(1,0,0,1) & (1,0,329)$\to$(1)$^{\le 3}$ \\
+14 & $\hat a$-bad & 104 & 25/25 & (1,0,17)$\to$(1,0,0,0,3,3) & (1,0,15,2)$\to$(1,0,0,0,2,0,57) & (1)$\to$(1)$^{\le 2}$ \\
+15 & $\rho_\pm$-bad & 38 & 25/25 & (1,5)$\to$(1) & (1,11)$\to$(1,0,0,1) & (1,0,110)$\to$(1,0,0,3,27,3) \\
+16 & $\hat a$-bad & 100 & 25/25 & (1,0,33,1)$\to$(1)$^{\le 3}$ & (1,0,43,1)$\to$(1)$^{\le 3}$ & (1)$\to$(1)$^{\le 1}$ \\
+17 & well-formed & 79 & 25/25 & (1,11)$\to$(1,0,0,1) & (1,11)$\to$(1,0,0,1) & (1,0,329)$\to$(1)$^{\le 3}$ \\
+18 & $\hat a$-bad & 101 & 25/25 & (1,0,31,2)$\to$(1)$^{\le 3}$ & (1,0,27,1)$\to$(1)$^{\le 3}$ & (1)$\to$(1)$^{\le 1}$ \\
+19 & $\rho$-bad & 29 & 15/25 & (10)$\to$(1,0,0,1) & (6)$\to$(1,1) & (2,15)$\to$(1) \\
+20 & well-formed & 101 & 25/25 & (1,11)$\to$(1,0,0,1) & (1,11)$\to$(1,0,0,1) & (1,0,329)$\to$(1)$^{\le 3}$ \\
+21 & $\hat a$-bad & 96 & 25/25 & (1,0,18)$\to$(1,0,0,0,0,4) & (1,0,34)$\to$(1,0,0,0,0,18) & (1,0,0,1852)$\to$(1)$^{\le 3}$ \\
+22 & $\hat a$-bad & 112 & 25/25 & (1,0,25,1)$\to$(1)$^{\le 3}$ & (1,0,23,1)$\to$(1)$^{\le 3}$ & (1)$\to$(1)$^{\le 1}$ \\
+23 & $\hat a$-bad & 78 & 25/25 & (1,0,42)$\to$(1,0,0,0,0,17,45) & (1,0,39)$\to$(1,0,0,0,0,40,25) & (1,0,1,706)$\to$(1)$^{\le 3}$ \\
+24 & $\hat a$-bad & 75 & 25/25 & (1,0,29)$\to$(1,0,0,0,0,3,27)$^\ast$ & (1,0,29)$\to$(1,0,0,0,0,3,17)$^\ast$ & (1,0,0,745)$\to$(1)$^{\le 3}$$^\ast$ \\
+25 & $\rho$-bad & 18 & 9/25 & (6)$\to$(1,1) & (6)$\to$(1,1) & (2,8)$\to$(1,0,0,1) \\
+26 & $\hat a$-bad & 94 & 25/25 & (1,0,28)$\to$(1)$^{\le 3}$ & (1,0,32,1)$\to$(1)$^{\le 3}$ & (1,0,0,769)$\to$(1)$^{\le 3}$ \\
+27 & $\rho_\pm$-bad & 46 & 25/25 & (1,11)$\to$(1,0,0,1) & (1,8)$\to$(1) & (1,0,137)$\to$(1,0,0,0,39,2) \\
+28 & $\rho$-bad & 11 & 5/25 & (1,11)$\to$(1,0,0,1) & (2)$\to$(2) & (1,19)$\to$(1,0,12,1) \\
+29 & $\hat a$-bad & 105 & 25/25 & (1,0,26,3)$\to$(1)$^{\le 3}$ & (1,0,17,2)$\to$(1)$^{\le 3}$ & (1)$\to$(1)$^{\le 2}$ \\
+\midrule
+\multicolumn{7}{l}{\emph{\texttt{5d-0} on $S_5/F_{20}$}}\\
+0 & $\rho$-bad & 53 & 24/36 & (1,19)$\to$(1,0,12,1) & (1,5)$\to$(1,0,3) & (1,0,289)$\to$(1)$^{\le 3}$ \\
+4 & $\rho$-bad & 49 & 29/36 & (11)$\to$(1,0,10) & (12)$\to$(1,0,12,1) & (2,25)$\to$(1)$^{\le 3}$ \\
+7 & $\rho_\pm$-bad & 74 & 36/36 & (12)$\to$(1,0,12,1) & (12)$\to$(1,0,12,1) & (2,46)$\to$(1)$^{\le 3}$ \\
+9 & $\rho$-bad & 36 & 20/36 & (1,5)$\to$(1,0,3) & (1,19)$\to$(1,0,12,1) & (1,0,101)$\to$(1,0,0,0,41) \\
+12 & $\rho$-bad & 23 & 12/36 & (1,5)$\to$(1,0,5) & (1,1)$\to$(1,1) & (1,0,38)$\to$(1,0,0,0,2) \\
+19 & $\rho$-bad & 44 & 33/36 & (1,15)$\to$(1,0,10) & (1,11)$\to$(1,0,8) & (1,0,170)$\to$(1,0,0,0,160) \\
+23 & $\rho$-bad & 46 & 24/36 & (1,19)$\to$(1,0,41) & (1,5)$\to$(1,0,5) & (1,0,236)$\to$(1,0,0,3,378) \\
+24 & $\rho$-bad & 36 & 16/36 & (1,5)$\to$(1,0,3) & (1,5)$\to$(1,0,3) & (1,0,103)$\to$(1,0,0,0,63) \\
+25 & $\rho$-bad & 31 & 23/36 & (9)$\to$(1,0,6) & (11)$\to$(1,0,10) & (2,12)$\to$(1,0,0,0,64) \\
+28 & $\hat a$-bad & 114 & 36/36 & (1,0,198)$\to$(1)$^{\le 3}$$^\ast$ & (1,0,198)$\to$(1)$^{\le 3}$ & (1)$\to$(1)$^{\le 1}$ \\
+\midrule
+\multicolumn{7}{l}{\emph{sign-standard on $S_5/A_4$}}\\
+1 & $\rho$-bad & 76 & 64/100 & (1,0,66)$\to$(1,0,0,1) & (1,0,44,1)$\to$(1,0,0,1) & (1)$\to$(1)$^{\le 1}$ \\
+4 & $\hat a$-, $\rho$-bad & 50 & 46/100 & (1,0,60)$\to$(1,0,0,0,0,11,30)$^\ast$ & (1,0,67)$\to$(1,0,0,0,0,11,30)$^\ast$ & (1,0,48,307)$\to$(1)$^{\le 3}$$^\ast$ \\
+10 & $\rho$-bad & 58 & 54/100 & (1,0,89)$\to$(1,0,0,1) & (1,0,66)$\to$(1,0,0,1)$^\ast$ & (1,0,13,361)$\to$(1)$^{\le 3}$ \\
+15 & $\hat a$-, $\rho$-bad & 57 & 45/100 & (1,1,20)$\to$(1,0,0,5,2)$^\ast$ & (1,0,72)$\to$(1,0,0,0,8)$^\ast$ & (1,0,16)$\to$(1)$^{\le 2}$$^\ast$ \\
+19 & $\rho$-bad & 45 & 39/100 & (1,11)$\to$(1,0,0,1)$^\ast$ & (1,8)$\to$(1)$^\ast$ & (1,0,32)$\to$(1)$^{\le 3}$$^\ast$ \\
+25 & $\hat a$-, $\rho$-bad & 62 & 56/100 & (1,0,25)$\to$(1,0,0,0,1,10)$^\ast$ & (1,0,0,42)$\to$(1)$^{\le 3}$$^\ast$ & (1,0,33,340)$\to$(1)$^{\le 3}$$^\ast$ \\
+27 & $\rho$-bad & 45 & 42/100 & (1,0,42)$\to$(1,0,0,1)$^\ast$ & (1,0,33)$\to$(1,0,0,1) & (1,0,27,135)$\to$(1)$^{\le 3}$$^\ast$ \\
+\midrule
+\multicolumn{7}{l}{\emph{\texttt{5d-1} on $S_5/(S_3\times S_2)$}}\\
+3 & $\rho$-bad & 65 & 50/100 & (1,4)$\to$(1,0,0,1)$^\ast$ & (1,0,18)$\to$(1,0,0,0,93) & (1,0,6,107)$\to$(1)$^{\le 3}$$^\ast$ \\
+9 & $\rho$-bad & 36 & 31/100 & (8)$\to$(1,0,1)$^\ast$ & (16)$\to$(1,0,0,14)$^\ast$ & (5,12)$\to$(1,0,0,12,26)$^\ast$ \\
+\bottomrule
+\end{tabular}}
+\caption{The efferent complexes of the circuits of \cref{tab:s5_app}, with the same conventions.}
+\label{tab:s5_sub}
+\end{table}
+
+\printbibliography[heading=bibintoc]
+
+\end{document}

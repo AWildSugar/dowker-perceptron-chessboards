@@ -1,0 +1,1 @@
+{"S4": {"App_I_trained": [{"max_dim": 3, "levels": 2, "t_min": 0.9, "bars": [[0, 0.95, null]], "betti": [[1], [1]], "seconds": 28.8}, {"max_dim": 2, "levels": 4, "t_min": 0.8, "bars": [[0, 0.95, null]], "betti": [[1], [1], [1], [1]], "seconds": 5.9}], "Sub_I_trained": []}}

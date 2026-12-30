@@ -1,0 +1,9326 @@
+[
+ {
+  "seed": 0,
+  "kind": "S4",
+  "label": "a-bad",
+  "units": 59,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 14,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    3,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    4,
+    15
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    3,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    4,
+    14
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1,
+    6,
+    5
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    6,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    5,
+    3
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    6,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    5,
+    11
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    55,
+    4
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 3,
+   "agree": null
+  }
+ },
+ {
+  "seed": 0,
+  "kind": "F20",
+  "label": "rho-bad",
+  "units": 53,
+  "cells": 24,
+  "cells_pos": 24,
+  "cells_neg": 24,
+  "n": 6,
+  "App_L": {
+   "top": [
+    1,
+    19
+   ],
+   "bottom": [
+    1,
+    0,
+    12,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    5
+   ],
+   "bottom": [
+    1,
+    0,
+    3
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    0,
+    289
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    19
+   ],
+   "bottom": [
+    1,
+    0,
+    12,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    5
+   ],
+   "bottom": [
+    1,
+    0,
+    3
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    289
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  }
+ },
+ {
+  "seed": 0,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 5,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 0,
+  "kind": "D6/standard",
+  "label": "rho-bad",
+  "units": 4,
+  "cells": 4,
+  "cells_pos": 2,
+  "cells_neg": 2,
+  "n": 10,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    2
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2,
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 0,
+  "kind": "S3/standard",
+  "label": "a-bad+rho-bad",
+  "units": 2,
+  "cells": 2,
+  "cells_pos": 1,
+  "cells_neg": 1,
+  "n": 20,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 1,
+  "kind": "A4",
+  "label": "rho-bad",
+  "units": 76,
+  "cells": 64,
+  "cells_pos": 42,
+  "cells_neg": 30,
+  "n": 10,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    74,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    35,
+    8
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    66
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    44,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  }
+ },
+ {
+  "seed": 1,
+  "kind": "S4",
+  "label": "rho+-bad",
+  "units": 40,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 14,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    0,
+    329
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    8
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    167
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    43,
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  }
+ },
+ {
+  "seed": 1,
+  "kind": "A4/standard",
+  "label": "rho-bad",
+  "units": 2,
+  "cells": 2,
+  "cells_pos": 2,
+  "cells_neg": 0,
+  "n": 10,
+  "App_L": {
+   "top": [
+    4
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 1,
+  "kind": "A5",
+  "label": "rho-bad",
+  "units": 2,
+  "cells": 2,
+  "cells_pos": 2,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 1,
+  "kind": "C6/sign-standard",
+  "label": "single",
+  "units": 1,
+  "cells": null,
+  "cells_pos": null,
+  "cells_neg": null,
+  "n": 20
+ },
+ {
+  "seed": 1,
+  "kind": "S3tw/sign-standard",
+  "label": "single",
+  "units": 1,
+  "cells": null,
+  "cells_pos": null,
+  "cells_neg": null,
+  "n": 20
+ },
+ {
+  "seed": 2,
+  "kind": "S4",
+  "label": "a-bad",
+  "units": 108,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 24,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    0,
+    41
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    101
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    0,
+    26
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    101
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    0,
+    92
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    1,
+    68
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 2,
+   "agree": null
+  }
+ },
+ {
+  "seed": 2,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 8,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 2,
+  "kind": "D6/standard",
+  "label": "a-bad+rho-bad",
+  "units": 7,
+  "cells": 7,
+  "cells_pos": 4,
+  "cells_neg": 3,
+  "n": 10,
+  "App_L": {
+   "top": [
+    1,
+    3
+   ],
+   "bottom": [
+    1,
+    0,
+    3,
+    3
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    3
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1,
+    8
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    15
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 3,
+  "kind": "D6",
+  "label": "rho-bad",
+  "units": 65,
+  "cells": 50,
+  "cells_pos": 34,
+  "cells_neg": 25,
+  "n": 10,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    3
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1,
+    8
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    20,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    109
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 2,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    4
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    18
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    93
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    6,
+    107
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 3,
+   "agree": null
+  }
+ },
+ {
+  "seed": 3,
+  "kind": "S4",
+  "label": "rho+-bad",
+  "units": 55,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 16,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    0,
+    329
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    8
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    197
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": true
+  }
+ },
+ {
+  "seed": 3,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 6,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 4,
+  "kind": "A4",
+  "label": "a-bad+rho-bad",
+  "units": 50,
+  "cells": 46,
+  "cells_pos": 46,
+  "cells_neg": 0,
+  "n": 10,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    66
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    11,
+    30
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    63
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    11,
+    30
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    60
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    11,
+    30
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    67
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    11,
+    30
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    48,
+    307
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 3,
+   "agree": null
+  }
+ },
+ {
+  "seed": 4,
+  "kind": "F20",
+  "label": "rho-bad",
+  "units": 49,
+  "cells": 29,
+  "cells_pos": 24,
+  "cells_neg": 22,
+  "n": 6,
+  "App_L": {
+   "top": [
+    6
+   ],
+   "bottom": [
+    1,
+    0,
+    12,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    6
+   ],
+   "bottom": [
+    1,
+    0,
+    12,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    12
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    10
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    12
+   ],
+   "bottom": [
+    1,
+    0,
+    12,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    2,
+    25
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  }
+ },
+ {
+  "seed": 4,
+  "kind": "S3tw/sign-standard",
+  "label": "a-bad+rho-bad",
+  "units": 6,
+  "cells": 6,
+  "cells_pos": 6,
+  "cells_neg": 0,
+  "n": 20,
+  "App_L": {
+   "top": [
+    2,
+    2
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    2
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    3,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    2,
+    2
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    4
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 4,
+  "kind": "A5",
+  "label": "rho-bad",
+  "units": 2,
+  "cells": 2,
+  "cells_pos": 2,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 5,
+  "kind": "S4",
+  "label": "a-bad",
+  "units": 101,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 25,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    0,
+    56
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    101
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    0,
+    56
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    101
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    0,
+    145
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    0,
+    134
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 2,
+   "agree": null
+  }
+ },
+ {
+  "seed": 5,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 11,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 5,
+  "kind": "D6/standard",
+  "label": "a-bad+rho-bad",
+  "units": 2,
+  "cells": 2,
+  "cells_pos": 2,
+  "cells_neg": 0,
+  "n": 10,
+  "App_L": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 6,
+  "kind": "S4",
+  "label": "well-formed",
+  "units": 72,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 25,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    0,
+    329
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    329
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": true
+  }
+ },
+ {
+  "seed": 6,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 9,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 6,
+  "kind": "D6/standard",
+  "label": "rho-bad",
+  "units": 6,
+  "cells": 6,
+  "cells_pos": 3,
+  "cells_neg": 3,
+  "n": 10,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    6
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    5
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    7
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    5
+   ],
+   "bottom": [
+    1,
+    0,
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 7,
+  "kind": "F20",
+  "label": "rho+-bad",
+  "units": 74,
+  "cells": 36,
+  "cells_pos": 35,
+  "cells_neg": 33,
+  "n": 6,
+  "App_L": {
+   "top": [
+    6
+   ],
+   "bottom": [
+    1,
+    0,
+    12,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    6
+   ],
+   "bottom": [
+    1,
+    0,
+    12,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    12
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    12
+   ],
+   "bottom": [
+    1,
+    0,
+    12,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    12
+   ],
+   "bottom": [
+    1,
+    0,
+    12,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    2,
+    46
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  }
+ },
+ {
+  "seed": 7,
+  "kind": "S4",
+  "label": "rho-bad",
+  "units": 34,
+  "cells": 15,
+  "cells_pos": 15,
+  "cells_neg": 15,
+  "n": 5,
+  "App_L": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    5
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    8
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    6
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    10
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    2,
+    16
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  }
+ },
+ {
+  "seed": 7,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 5,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 7,
+  "kind": "D6/standard",
+  "label": "single",
+  "units": 1,
+  "cells": null,
+  "cells_pos": null,
+  "cells_neg": null,
+  "n": 10
+ },
+ {
+  "seed": 8,
+  "kind": "S4",
+  "label": "a-bad",
+  "units": 112,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 25,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    0,
+    56
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    101
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    0,
+    56
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    101
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    0,
+    146
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    0,
+    92
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  }
+ },
+ {
+  "seed": 8,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 7,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 8,
+  "kind": "D6/standard",
+  "label": "a-bad+rho-bad",
+  "units": 2,
+  "cells": 2,
+  "cells_pos": 2,
+  "cells_neg": 0,
+  "n": 10,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 9,
+  "kind": "S4",
+  "label": "rho-bad",
+  "units": 40,
+  "cells": 24,
+  "cells_pos": 23,
+  "cells_neg": 15,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    0,
+    299
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    165
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    55,
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  }
+ },
+ {
+  "seed": 9,
+  "kind": "D6",
+  "label": "rho-bad",
+  "units": 36,
+  "cells": 31,
+  "cells_pos": 26,
+  "cells_neg": 7,
+  "n": 10,
+  "App_L": {
+   "top": [
+    6
+   ],
+   "bottom": [
+    1,
+    0,
+    7
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    10
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    12
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    16
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    3
+   ],
+   "same_fit": false,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    8
+   ],
+   "bottom": [
+    1,
+    0,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    16
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    14
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    5,
+    12
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    12,
+    26
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  }
+ },
+ {
+  "seed": 9,
+  "kind": "F20",
+  "label": "rho-bad",
+  "units": 36,
+  "cells": 20,
+  "cells_pos": 19,
+  "cells_neg": 14,
+  "n": 6,
+  "App_L": {
+   "top": [
+    1,
+    5
+   ],
+   "bottom": [
+    1,
+    0,
+    3
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    1,
+    19
+   ],
+   "bottom": [
+    1,
+    0,
+    12,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1,
+    0,
+    177
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    100,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    5
+   ],
+   "bottom": [
+    1,
+    0,
+    3
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    19
+   ],
+   "bottom": [
+    1,
+    0,
+    12,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    101
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    41
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  }
+ },
+ {
+  "seed": 9,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 4,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 10,
+  "kind": "A4",
+  "label": "rho-bad",
+  "units": 58,
+  "cells": 54,
+  "cells_pos": 38,
+  "cells_neg": 18,
+  "n": 10,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    89
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    89
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    89
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    66
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    13,
+    361
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  }
+ },
+ {
+  "seed": 10,
+  "kind": "S4",
+  "label": "rho+-bad",
+  "units": 48,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 18,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    0,
+    329
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    224
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": true
+  }
+ },
+ {
+  "seed": 10,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 4,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 10,
+  "kind": "C6/sign-standard",
+  "label": "rho-bad",
+  "units": 2,
+  "cells": 2,
+  "cells_pos": 2,
+  "cells_neg": 0,
+  "n": 20,
+  "App_L": {
+   "top": [
+    4
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 10,
+  "kind": "D6/standard",
+  "label": "rho-bad",
+  "units": 2,
+  "cells": 2,
+  "cells_pos": 1,
+  "cells_neg": 1,
+  "n": 10,
+  "App_L": {
+   "top": [
+    4
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 10,
+  "kind": "S3tw/sign-standard",
+  "label": "single",
+  "units": 1,
+  "cells": null,
+  "cells_pos": null,
+  "cells_neg": null,
+  "n": 20
+ },
+ {
+  "seed": 11,
+  "kind": "S4",
+  "label": "a-bad",
+  "units": 98,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 25,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    20,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    81
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    19
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    93
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    24
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    22
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 2,
+   "agree": null
+  }
+ },
+ {
+  "seed": 11,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 11,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 11,
+  "kind": "D6/standard",
+  "label": "a-bad+rho-bad",
+  "units": 2,
+  "cells": 2,
+  "cells_pos": 2,
+  "cells_neg": 0,
+  "n": 10,
+  "App_L": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 12,
+  "kind": "S4",
+  "label": "a-bad",
+  "units": 74,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 19,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    20,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    61
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    7
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    5
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    19,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    29,
+    44
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    14
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    4
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    5,
+    411
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 3,
+   "agree": null
+  }
+ },
+ {
+  "seed": 12,
+  "kind": "F20",
+  "label": "rho-bad",
+  "units": 23,
+  "cells": 12,
+  "cells_pos": 12,
+  "cells_neg": 11,
+  "n": 6,
+  "App_L": {
+   "top": [
+    1,
+    5
+   ],
+   "bottom": [
+    1,
+    0,
+    5
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    0,
+    43
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    5
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    5
+   ],
+   "bottom": [
+    1,
+    0,
+    5
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    38
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 12,
+  "kind": "C6/sign-standard",
+  "label": "rho-bad",
+  "units": 12,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 20,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 12,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 5,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 12,
+  "kind": "S3/standard",
+  "label": "single",
+  "units": 1,
+  "cells": null,
+  "cells_pos": null,
+  "cells_neg": null,
+  "n": 20
+ },
+ {
+  "seed": 12,
+  "kind": "D6/standard",
+  "label": "single",
+  "units": 1,
+  "cells": null,
+  "cells_pos": null,
+  "cells_neg": null,
+  "n": 10
+ },
+ {
+  "seed": 12,
+  "kind": "V4a/standard",
+  "label": "single",
+  "units": 1,
+  "cells": null,
+  "cells_pos": null,
+  "cells_neg": null,
+  "n": 30
+ },
+ {
+  "seed": 13,
+  "kind": "S4",
+  "label": "well-formed",
+  "units": 83,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 25,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    0,
+    329
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    329
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": true
+  }
+ },
+ {
+  "seed": 13,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 19,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 13,
+  "kind": "D6/standard",
+  "label": "rho-bad",
+  "units": 7,
+  "cells": 7,
+  "cells_pos": 5,
+  "cells_neg": 2,
+  "n": 10,
+  "App_L": {
+   "top": [
+    4
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    11
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    2,
+    2
+   ],
+   "bottom": [
+    1,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    2,
+    6
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    5
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    2,
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 14,
+  "kind": "S4",
+  "label": "a-bad",
+  "units": 104,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 25,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    7
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    5
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    20,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    5,
+    6
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    17
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    3,
+    3
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    15,
+    2
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    2,
+    0,
+    57
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 2,
+   "agree": null
+  }
+ },
+ {
+  "seed": 14,
+  "kind": "D6/standard",
+  "label": "a-bad+rho-bad",
+  "units": 9,
+  "cells": 8,
+  "cells_pos": 4,
+  "cells_neg": 4,
+  "n": 10,
+  "App_L": {
+   "top": [
+    2,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    2
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    3,
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    2,
+    3
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    18
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    4
+   ],
+   "bottom": [
+    1,
+    0,
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 14,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 4,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 15,
+  "kind": "A4",
+  "label": "a-bad+rho-bad",
+  "units": 57,
+  "cells": 45,
+  "cells_pos": 45,
+  "cells_neg": 0,
+  "n": 10,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    21
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    5,
+    2
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    74,
+    4
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    9
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    1,
+    20
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    5,
+    2
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    72
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    8
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    16
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 2,
+   "agree": null
+  }
+ },
+ {
+  "seed": 15,
+  "kind": "S4",
+  "label": "rho+-bad",
+  "units": 38,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 10,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    0,
+    329
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    5
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    110
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    3,
+    27,
+    3
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  }
+ },
+ {
+  "seed": 15,
+  "kind": "S3tw/sign-standard",
+  "label": "rho-bad",
+  "units": 25,
+  "cells": 21,
+  "cells_pos": 21,
+  "cells_neg": 0,
+  "n": 20,
+  "App_L": {
+   "top": [
+    1,
+    10
+   ],
+   "bottom": [
+    1,
+    0,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    1,
+    4,
+    5
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1,
+    3,
+    66,
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    8
+   ],
+   "bottom": [
+    1,
+    0,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    10
+   ],
+   "bottom": [
+    1,
+    0,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    2,
+    25
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    2,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  }
+ },
+ {
+  "seed": 15,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 4,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 16,
+  "kind": "S4",
+  "label": "a-bad",
+  "units": 100,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 25,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    20,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    66
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    20,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    66
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    33,
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    43,
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  }
+ },
+ {
+  "seed": 16,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 12,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 16,
+  "kind": "D6/standard",
+  "label": "a-bad+rho-bad",
+  "units": 7,
+  "cells": 7,
+  "cells_pos": 6,
+  "cells_neg": 1,
+  "n": 10,
+  "App_L": {
+   "top": [
+    1,
+    3
+   ],
+   "bottom": [
+    1,
+    0,
+    2,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1,
+    0,
+    3
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    4
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    27
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    2,
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 17,
+  "kind": "S4",
+  "label": "well-formed",
+  "units": 79,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 25,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    0,
+    329
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    329
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": true
+  }
+ },
+ {
+  "seed": 17,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 11,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 17,
+  "kind": "D6/standard",
+  "label": "rho-bad",
+  "units": 7,
+  "cells": 7,
+  "cells_pos": 6,
+  "cells_neg": 1,
+  "n": 10,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    4
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    3
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    7
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    5
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    4
+   ],
+   "bottom": [
+    1,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    4
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 18,
+  "kind": "S4",
+  "label": "a-bad",
+  "units": 101,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 25,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    20,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    81
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    20,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    81
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    31,
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    27,
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  }
+ },
+ {
+  "seed": 18,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 7,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 18,
+  "kind": "D6/standard",
+  "label": "a-bad+rho-bad",
+  "units": 3,
+  "cells": 3,
+  "cells_pos": 2,
+  "cells_neg": 1,
+  "n": 10,
+  "App_L": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 19,
+  "kind": "A4",
+  "label": "rho-bad",
+  "units": 45,
+  "cells": 39,
+  "cells_pos": 39,
+  "cells_neg": 0,
+  "n": 10,
+  "App_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1,
+    0,
+    134
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    8
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    32
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 3,
+   "agree": null
+  }
+ },
+ {
+  "seed": 19,
+  "kind": "F20",
+  "label": "rho-bad",
+  "units": 44,
+  "cells": 33,
+  "cells_pos": 32,
+  "cells_neg": 11,
+  "n": 6,
+  "App_L": {
+   "top": [
+    1,
+    19
+   ],
+   "bottom": [
+    1,
+    0,
+    12,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    19
+   ],
+   "bottom": [
+    1,
+    0,
+    12,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1,
+    0,
+    651
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    15
+   ],
+   "bottom": [
+    1,
+    0,
+    10
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    8
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    170
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    160
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  }
+ },
+ {
+  "seed": 19,
+  "kind": "S4",
+  "label": "rho-bad",
+  "units": 29,
+  "cells": 15,
+  "cells_pos": 15,
+  "cells_neg": 14,
+  "n": 5,
+  "App_L": {
+   "top": [
+    5
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    8
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    10
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    6
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    2,
+    15
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  }
+ },
+ {
+  "seed": 19,
+  "kind": "A5",
+  "label": "rho-bad",
+  "units": 3,
+  "cells": 3,
+  "cells_pos": 3,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 20,
+  "kind": "S4",
+  "label": "well-formed",
+  "units": 101,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 25,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    0,
+    329
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    329
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": true
+  }
+ },
+ {
+  "seed": 20,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 10,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 20,
+  "kind": "D6/standard",
+  "label": "rho-bad",
+  "units": 5,
+  "cells": 5,
+  "cells_pos": 3,
+  "cells_neg": 2,
+  "n": 10,
+  "App_L": {
+   "top": [
+    6
+   ],
+   "bottom": [
+    1,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    3
+   ],
+   "bottom": [
+    1,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    5
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 21,
+  "kind": "S4",
+  "label": "a-bad",
+  "units": 96,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 25,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    10
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    5
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    16
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    45
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1,
+    0,
+    108,
+    189
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    18
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    4
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    34
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    18
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    0,
+    1852
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  }
+ },
+ {
+  "seed": 21,
+  "kind": "D6/standard",
+  "label": "a-bad+rho-bad",
+  "units": 15,
+  "cells": 14,
+  "cells_pos": 9,
+  "cells_neg": 6,
+  "n": 10,
+  "App_L": {
+   "top": [
+    1,
+    4
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    6
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    4
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    8
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1,
+    8,
+    2
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    2,
+    30,
+    5
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    2,
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    4
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    7,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    7
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  }
+ },
+ {
+  "seed": 21,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 14,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 22,
+  "kind": "S4",
+  "label": "a-bad",
+  "units": 112,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 25,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    15,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    81
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    15,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    81
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    25,
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    23,
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  }
+ },
+ {
+  "seed": 22,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 12,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 22,
+  "kind": "D6/standard",
+  "label": "single",
+  "units": 1,
+  "cells": null,
+  "cells_pos": null,
+  "cells_neg": null,
+  "n": 10
+ },
+ {
+  "seed": 23,
+  "kind": "S4",
+  "label": "a-bad",
+  "units": 78,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 21,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    20,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    101
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    20,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    101
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    42
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    17,
+    45
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    39
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    40,
+    25
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    1,
+    706
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  }
+ },
+ {
+  "seed": 23,
+  "kind": "F20",
+  "label": "rho-bad",
+  "units": 46,
+  "cells": 24,
+  "cells_pos": 22,
+  "cells_neg": 22,
+  "n": 6,
+  "App_L": {
+   "top": [
+    1,
+    19
+   ],
+   "bottom": [
+    1,
+    0,
+    41
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    1,
+    5
+   ],
+   "bottom": [
+    1,
+    0,
+    5
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    0,
+    289
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    611
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    19
+   ],
+   "bottom": [
+    1,
+    0,
+    41
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    5
+   ],
+   "bottom": [
+    1,
+    0,
+    5
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    236
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    3,
+    378
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  }
+ },
+ {
+  "seed": 23,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 4,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 24,
+  "kind": "S4",
+  "label": "a-bad",
+  "units": 75,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 20,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    20,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    81
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    20,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    81
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    29
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    3,
+    27
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    29
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    3,
+    17
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    0,
+    745
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 3,
+   "agree": null
+  }
+ },
+ {
+  "seed": 24,
+  "kind": "F20",
+  "label": "rho-bad",
+  "units": 36,
+  "cells": 16,
+  "cells_pos": 16,
+  "cells_neg": 16,
+  "n": 6,
+  "App_L": {
+   "top": [
+    1,
+    5
+   ],
+   "bottom": [
+    1,
+    0,
+    3
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    1,
+    5
+   ],
+   "bottom": [
+    1,
+    0,
+    3
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    0,
+    103
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    63
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    5
+   ],
+   "bottom": [
+    1,
+    0,
+    3
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    5
+   ],
+   "bottom": [
+    1,
+    0,
+    3
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    103
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    63
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  }
+ },
+ {
+  "seed": 24,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 7,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 24,
+  "kind": "D4/5d-0",
+  "label": "a-bad+rho-bad",
+  "units": 5,
+  "cells": 4,
+  "cells_pos": 3,
+  "cells_neg": 2,
+  "n": 15,
+  "App_L": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    4
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    5
+   ],
+   "bottom": [
+    1,
+    0,
+    3
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    5
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 25,
+  "kind": "A4",
+  "label": "a-bad+rho-bad",
+  "units": 62,
+  "cells": 56,
+  "cells_pos": 56,
+  "cells_neg": 0,
+  "n": 10,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    173,
+    19
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 3,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    94,
+    25
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 3,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    25
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    10
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    0,
+    42
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    33,
+    340
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 3,
+   "agree": null
+  }
+ },
+ {
+  "seed": 25,
+  "kind": "F20",
+  "label": "rho-bad",
+  "units": 31,
+  "cells": 23,
+  "cells_pos": 19,
+  "cells_neg": 11,
+  "n": 6,
+  "App_L": {
+   "top": [
+    5
+   ],
+   "bottom": [
+    1,
+    0,
+    9
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    6
+   ],
+   "bottom": [
+    1,
+    0,
+    12,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    11
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    9
+   ],
+   "bottom": [
+    1,
+    0,
+    6
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    10
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    2,
+    12
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    64
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  }
+ },
+ {
+  "seed": 25,
+  "kind": "S4",
+  "label": "rho-bad",
+  "units": 18,
+  "cells": 9,
+  "cells_pos": 9,
+  "cells_neg": 9,
+  "n": 5,
+  "App_L": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    6
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    6
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    6
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    2,
+    8
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 25,
+  "kind": "A5",
+  "label": "rho-bad",
+  "units": 2,
+  "cells": 2,
+  "cells_pos": 2,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    0
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    0
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 25,
+  "kind": "C6/sign-standard",
+  "label": "single",
+  "units": 1,
+  "cells": null,
+  "cells_pos": null,
+  "cells_neg": null,
+  "n": 20
+ },
+ {
+  "seed": 25,
+  "kind": "D6/standard",
+  "label": "single",
+  "units": 1,
+  "cells": null,
+  "cells_pos": null,
+  "cells_neg": null,
+  "n": 10
+ },
+ {
+  "seed": 26,
+  "kind": "S4",
+  "label": "a-bad",
+  "units": 94,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 25,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    20,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    101
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    20,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    101
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    28
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    32,
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    0,
+    769
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  }
+ },
+ {
+  "seed": 26,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 18,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 26,
+  "kind": "D6/standard",
+  "label": "a-bad+rho-bad",
+  "units": 5,
+  "cells": 4,
+  "cells_pos": 2,
+  "cells_neg": 2,
+  "n": 10,
+  "App_L": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    4
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    7
+   ],
+   "bottom": [
+    1,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    4
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 27,
+  "kind": "S4",
+  "label": "rho+-bad",
+  "units": 46,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 12,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    0,
+    329
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    8
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    137
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    39,
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  }
+ },
+ {
+  "seed": 27,
+  "kind": "A4",
+  "label": "rho-bad",
+  "units": 45,
+  "cells": 42,
+  "cells_pos": 27,
+  "cells_neg": 18,
+  "n": 10,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    89
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    75
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    42
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    33
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    0,
+    27,
+    135
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 3,
+   "agree": null
+  }
+ },
+ {
+  "seed": 27,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 4,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 27,
+  "kind": "D6/standard",
+  "label": "rho-bad",
+  "units": 3,
+  "cells": 3,
+  "cells_pos": 2,
+  "cells_neg": 1,
+  "n": 10,
+  "App_L": {
+   "top": [
+    4
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    6
+   ],
+   "bottom": [
+    1,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    4
+   ],
+   "bottom": [
+    1,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 27,
+  "kind": "C6/sign-standard",
+  "label": "rho-bad",
+  "units": 2,
+  "cells": 2,
+  "cells_pos": 2,
+  "cells_neg": 0,
+  "n": 20,
+  "App_L": {
+   "top": [
+    4
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 27,
+  "kind": "S3tw/sign-standard",
+  "label": "single",
+  "units": 1,
+  "cells": null,
+  "cells_pos": null,
+  "cells_neg": null,
+  "n": 20
+ },
+ {
+  "seed": 28,
+  "kind": "F20",
+  "label": "a-bad",
+  "units": 114,
+  "cells": 36,
+  "cells_pos": 36,
+  "cells_neg": 34,
+  "n": 6,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    203
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    41,
+    77
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    177
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    168,
+    3
+   ],
+   "same_fit": false,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    198
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": false,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    198
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  }
+ },
+ {
+  "seed": 28,
+  "kind": "S4",
+  "label": "rho-bad",
+  "units": 11,
+  "cells": 5,
+  "cells_pos": 5,
+  "cells_neg": 5,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    19
+   ],
+   "bottom": [
+    1,
+    0,
+    12,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    11
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    19
+   ],
+   "bottom": [
+    1,
+    0,
+    12,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  }
+ },
+ {
+  "seed": 28,
+  "kind": "A5",
+  "label": "rho-bad",
+  "units": 2,
+  "cells": 2,
+  "cells_pos": 2,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 29,
+  "kind": "S4",
+  "label": "a-bad",
+  "units": 105,
+  "cells": 25,
+  "cells_pos": 25,
+  "cells_neg": 25,
+  "n": 5,
+  "App_L": {
+   "top": [
+    1,
+    0,
+    20,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    101
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1,
+    0,
+    20,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    101
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 1,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    1,
+    0,
+    26,
+    3
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_R": {
+   "top": [
+    1,
+    0,
+    17,
+    2
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 3,
+   "agree": null
+  },
+  "Sub_I": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": 2,
+   "agree": null
+  }
+ },
+ {
+  "seed": 29,
+  "kind": "A5",
+  "label": "well-formed",
+  "units": 9,
+  "cells": 4,
+  "cells_pos": 4,
+  "cells_neg": 0,
+  "n": 2,
+  "App_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_L": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    2
+   ],
+   "bottom": [
+    2
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    1,
+    1
+   ],
+   "bottom": [
+    1,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ },
+ {
+  "seed": 29,
+  "kind": "D6/standard",
+  "label": "a-bad+rho-bad",
+  "units": 8,
+  "cells": 7,
+  "cells_pos": 4,
+  "cells_neg": 3,
+  "n": 10,
+  "App_L": {
+   "top": [
+    1,
+    2
+   ],
+   "bottom": [
+    1,
+    0,
+    4,
+    3
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "App_R": {
+   "top": [
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    6,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "App_I": {
+   "top": [
+    2,
+    2
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    10
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": null
+  },
+  "Sub_L": {
+   "top": [
+    4
+   ],
+   "bottom": [
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_R": {
+   "top": [
+    3
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  },
+  "Sub_I": {
+   "top": [
+    2,
+    1
+   ],
+   "bottom": [
+    1,
+    0,
+    0,
+    1
+   ],
+   "same_fit": true,
+   "max_dim": null,
+   "agree": true
+  }
+ }
+]
